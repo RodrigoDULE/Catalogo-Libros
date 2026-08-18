@@ -1,0 +1,13 @@
+.contendor-principal{
+    background-color: bisque;
+    padding: 25px;
+}
+
+.button{
+    height: 25px;
+    width: 100px;
+    background-color: brown;
+    color: rgb(255, 255, 255);
+    border: 15px;
+    border-radius: 25px;
+}

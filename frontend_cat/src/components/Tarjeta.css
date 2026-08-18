@@ -1,0 +1,96 @@
+/*.contenedor-principal{
+    border: 25px;
+    border-radius: 50px;
+    color: bisque;
+    background-color: blanchedalmond;
+}
+
+.contenedor-principal:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.precio{
+    size: 25px;
+    color: black;
+}
+
+.autor{
+    font-size: 11px;
+    color: brown;
+}
+
+.imagen{
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.nombre-libro{
+    font-size: 16px;
+    color: black;
+}
+
+.info-libro {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}*/
+
+
+.contenedor-principal {
+   /* width: 550px;*/
+    padding: 12px;
+    border-radius: 16px;
+    background: #fffdf9;
+    color: #1f1f1f;
+    border: 1px solid #e9e1d5;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.contenedor-principal:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.imagen {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.info-libro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.nombre-libro {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1f1f1f;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.autor {
+    font-size: 0.82rem;
+    color: #5a5a5a;
+    margin: 0;
+}
+
+.precio {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f766e;
+    margin: 0;
+}

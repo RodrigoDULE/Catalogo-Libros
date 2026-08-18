@@ -1,0 +1,53 @@
+.contenedor-prin{
+    border-radius: 25px;
+    background-color: rgb(219, 224, 206);
+    border-color: rgb(255, 0, 0);
+    display: flex; /*flexibilizar el display*/
+    justify-content: right; /*alinear a la derecha*/
+    padding: 25px; /*Tamaño del la caja contenedora*/
+    gap: 12px; /*Espacios entre componenetes*/
+}
+
+.barra{
+    height: 35px;
+    width: 250px;
+    background-color: white;
+    color: rgb(0, 0, 0);
+    border: 25px; /*Quita las esquinas feas del html*/
+    border-radius: 50px; /*le da redondes al componente*/
+}
+
+.barra:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+
+.buttom{
+    height: 35px;
+    width: 75px;
+    background-color: rgb(160, 59, 0);
+    color: white;
+    border: 25px;
+    border-radius: 50px;
+}
+
+.buttom:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.imgLogin{
+    border-radius: 50%;
+    object-fit: cover;
+    left: 150px;
+    width: 35px;
+    height: 35px;
+    justify-content: center;
+    margin-right: auto; /*empuja todo lo demas a la derecha*/
+}
+
+.imgLogin:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
