@@ -16,7 +16,7 @@ public class Libro {
     private Long idLibro;
 
     @Column(name = "titulo_Libro", nullable = false, length = 50, unique = true)
-    private String nombreLibro;
+    private String nomLib;
 
     @Column(name = "autor_libro", length = 50)
     private String autorLibro;
@@ -32,8 +32,8 @@ public class Libro {
     }
 
     // 2. Constructor con parámetros (No incluimos idLibro porque se autogenera)
-    public Libro(String nombreLibro, String autorLibro, double precio, String imagen) {
-        this.nombreLibro = nombreLibro;
+    public Libro(String nomLib, String autorLibro, double precio, String imagen) {
+        this.nomLib = nomLib;
         this.autorLibro = autorLibro;
         this.precio = precio;
         this.imagen = imagen;
@@ -48,12 +48,12 @@ public class Libro {
         this.idLibro = idLibro;
     }
 
-    public String getNombreLibro() {
-        return nombreLibro;
+    public String getnomLib() {
+        return nomLib;
     }
 
-    public void setNombreLibro(String nombreLibro) {
-        this.nombreLibro = nombreLibro;
+    public void setnomLib(String nomLib) {
+        this.nomLib = nomLib;
     }
 
     public String getAutorLibro() {

@@ -2,6 +2,7 @@ import './App.css'
 import { Buscador } from './components/BarraBuscadora'
 import { useEffect, useState } from 'react';
 import { recuperaDisponibles } from './service/servicioLibros'
+import { recuperaporCriterio } from './service/servicioLibros'
 import { TarjetaLibro } from './components/Tarjeta'
 
 function App() {
@@ -23,23 +24,26 @@ function App() {
   }, []);
 
 
+
   return (
     <main>
       <Buscador
         textBusqueda={busqueda}
-        textoEntrada={setBusqueda} />
+        textoEntrada={setBusqueda}
+        Enter={() => recuperaporCriterio(busqueda)}
+      />
 
       <div
         className="grid-libros">
 
         {libros.map((libro) => (
           <TarjetaLibro
-            key={libro.idLibro}
-            onClick={() => console.log('Libro seleccionado:', libro.nombreLibro)}
+            key={libro.id}
+            onClick={() => alert('Libro seleccionado:' + libro.titulo)}
             precio={libro.precio}
-            nombreLibro={libro.nombreLibro}
-            imagen={libro.imagen}
-            autor={libro.autorLibro}
+            nombreLibro={libro.titulo}
+            imagen={libro.imaUrl}
+            autor={libro.autor}
           />
         ))}
 

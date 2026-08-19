@@ -4,9 +4,10 @@ import login from '../assets/login.png'
 interface BarraBuscadora {
     textBusqueda: string
     textoEntrada: (texto: string) => void
+    Enter : () => void;
 }
 
-export function Buscador({ textoEntrada, textBusqueda }: BarraBuscadora) {
+export function Buscador({Enter, textoEntrada, textBusqueda }: BarraBuscadora) {
 
 
     const mensaje = () => {
@@ -14,7 +15,7 @@ export function Buscador({ textoEntrada, textBusqueda }: BarraBuscadora) {
 
     }
     const mensaje2 = () => {
-        alert("Has presionado el boton de acceder con usuario: " )
+        alert("Has presionado el boton de acceder con usuario: ")
 
     }
 
@@ -30,6 +31,11 @@ export function Buscador({ textoEntrada, textBusqueda }: BarraBuscadora) {
                 placeholder="Buscar por título o autor..."
                 value={textBusqueda}
                 onChange={(e) => textoEntrada(e.target.value)}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                        Enter(); 
+                    }
+                }}
             />
             <button
                 onClick={mensaje}

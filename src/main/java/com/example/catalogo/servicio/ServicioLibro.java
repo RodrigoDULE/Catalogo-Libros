@@ -1,5 +1,6 @@
 package com.example.catalogo.servicio;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -7,20 +8,48 @@ import org.springframework.stereotype.Service;
 
 import com.example.catalogo.dato.repositorioLibros;
 import com.example.catalogo.servicio.entidades.Libro;
+import com.example.catalogo.servicio.entidades.LibroDTO;
 
 @Service
 public class ServicioLibro {
     private final repositorioLibros repositorioLibros;
 
-    public ServicioLibro(repositorioLibros repositorioLibros){
+    public ServicioLibro(repositorioLibros repositorioLibros) {
         this.repositorioLibros = repositorioLibros;
     }
 
-    public List<Libro> librosDisponibles(){
-        if(repositorioLibros.findAll().isEmpty()){
-            return Collections.emptyList(); //retornamos una lista vacia
+    public List<LibroDTO> librosDisponibles() {
+        List<Libro> disponibles = repositorioLibros.findAll();
+        if (disponibles.isEmpty()) {
+            return Collections.emptyList(); // retornamos una lista vacia
         }
 
-        return repositorioLibros.findAll();
+        List<LibroDTO> librosfrontend = new ArrayList<>();
+
+        disponibles.forEach(lib -> {
+            System.out.println("Libro enviado a la petición: " + lib);
+            // por cada libro que este contenido en libDispon
+            librosfrontend.add(new LibroDTO(lib.getIdLibro(), lib.getnomLib(), lib.getAutorLibro(), lib.getPrecio(),
+                    lib.getImagen()));
+        });
+
+        return librosfrontend;
     }
+
+    public List<LibroDTO> encuentraPorCriterio(String criterio) {
+        List<Libro> disponibles = repositorioLibros.findByNomLibContainingIgnoreCase(criterio);
+        if (disponibles.isEmpty()) {
+            return Collections.emptyList(); // retornamos una lista vacia
+        }
+        List<LibroDTO> librosfrontend = new ArrayList<>();
+        disponibles.forEach(lib -> {
+            System.out.println("Libro enviado a la petición: " + lib);
+            // por cada libro que este contenido en libDispon
+            librosfrontend.add(new LibroDTO(lib.getIdLibro(), lib.getnomLib(), lib.getAutorLibro(), lib.getPrecio(),
+                    lib.getImagen()));
+        });
+
+        return librosfrontend;
+    }
+
 }

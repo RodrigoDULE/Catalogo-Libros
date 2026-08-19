@@ -14,6 +14,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import com.example.catalogo.dato.repositorioLibros;
 import com.example.catalogo.servicio.ServicioLibro;
 import com.example.catalogo.servicio.entidades.Libro;
+import com.example.catalogo.servicio.entidades.LibroDTO;
 
 @ExtendWith(MockitoExtension.class)
 public class ServicioLibrosTest {
@@ -31,7 +32,7 @@ public class ServicioLibrosTest {
         //Collection -->Collections.sort(lista) proporciona metodos estaticos para manipular, ordenar, etc sobre estruturas de datos
         //List.of --> List.of("PENDIENTE", "EN_PROCESO") listas inmutables, se utiliza en un escenario donde se necesitan datos fijos o de lectura que no requiera modificacion 
         //when: voy a recuperar todos los libros dentro de la libreria
-        List<Libro>libDisponibles = servLibros.librosDisponibles();
+        List<LibroDTO>libDisponibles = servLibros.librosDisponibles();
         
         //then: regresa null
         assertEquals(0, libDisponibles.size());
@@ -41,14 +42,44 @@ public class ServicioLibrosTest {
     void librosDisponiblesElementos(){
         //give: hay libros disponibles dentro de la base de datos
         Libro l = new Libro();
-        l.setNombreLibro("100 años de soledad");
+        l.setnomLib("100 años de soledad");
         when(repoLibro.findAll()).thenReturn(List.of(l)); //no existe nada dentro del repositorio
     
         //when: voya recuperar los libros dentro de la bd
-        List<Libro> libros = servLibros.librosDisponibles();
+        List<LibroDTO> libros = servLibros.librosDisponibles();
         
         //then: se retorna una lista con elementos
         assertEquals(1, libros.size());
     }
+
+    @Test
+    void encuentraPorCriterioVacio(){
+        //given: no hay libros disponibles segun el criterio que mande 
+        String criterio = "Alp";
+        when(repoLibro.findByNomLibContainingIgnoreCase(criterio)).thenReturn(List.of());
+        
+        //when: voy a recuperar los libros el sistema manda una lista vacia
+        List<LibroDTO> libro = servLibros.encuentraPorCriterio(criterio);
+
+        //then: retorna una lista vacia
+        assertEquals(0, libro.size());
     
+    }
+
+    
+    @Test
+    void encuentraPorCriterioDisponibles(){
+        //given: no hay libros disponibles segun el criterio que mande 
+        String criterio = "Alp";
+        Libro lib = new Libro();
+        lib.setnomLib("alpa");
+        when(repoLibro.findByNomLibContainingIgnoreCase(criterio)).thenReturn(List.of(lib));
+        
+        //when: voy a recuperar los libros el sistema manda una lista vacia
+        List<LibroDTO> libro = servLibros.encuentraPorCriterio(criterio);
+
+        //then: retorna una lista vacia
+        assertEquals(1, libro.size());
+    
+    }
 }
