@@ -52,4 +52,14 @@ public class ServicioLibro {
         return librosfrontend;
     }
 
+    public LibroDTO encuentraDetallesLibro(long id){
+        Libro libroDetalle = repositorioLibros.findByIdLibro(id);
+
+        if(libroDetalle == null){
+            return null;
+        }
+
+        return new LibroDTO(libroDetalle.getIdLibro(),libroDetalle.getnomLib(), libroDetalle.getAutorLibro(), libroDetalle.getPrecio(),libroDetalle.getImagen());
+    }
+
 }

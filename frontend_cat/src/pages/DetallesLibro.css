@@ -1,0 +1,12 @@
+.contenedor-grande{
+    background-color: antiquewhite;
+    display: flex;
+    gap: 12;
+    justify-content: center;
+}
+
+.tarjeta-imagen{
+    border-radius: 50px;
+    height: 550px;
+    width: 550px;
+}

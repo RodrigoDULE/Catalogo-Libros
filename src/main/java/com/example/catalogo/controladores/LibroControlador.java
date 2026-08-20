@@ -43,4 +43,10 @@ public class LibroControlador {
 
         return libDispon;
     }
+
+    @GetMapping("/seleccionado")
+    public LibroDTO obtenerDetallesLibro(@RequestParam("idLibro") String id) {
+        return servicioLibro.encuentraDetallesLibro(Long.parseLong(id));
+    }
+    
 }

@@ -10,10 +10,6 @@ interface tarjetaProps{
 
 export const TarjetaLibro = ({onClick, precio, nombreLibro, imagen, autor}: tarjetaProps)  => {
 
-    /*const mesnaje = () =>{
-        alert("Presionaste una tarjeta; " + nombreLibro)
-    }*/
-
     return(
         <div className="contenedor-principal" onClick={onClick}> {/*podemos dar click sobre la tarjeta*/}
             <img src={imagen} className="imagen"/>

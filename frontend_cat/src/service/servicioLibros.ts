@@ -18,9 +18,23 @@ export async function recuperaporCriterio(criterio: string) {
             }
         });
 
-        return respuesta;
+        return respuesta.data;
 
     } catch (error) {
         console.error("Error en la peticion", error)
+    }
+}
+
+export async function DetallesLibroBack(id: string){
+    try {
+        const detalleLibro = await axios.get("http://localhost:8080/api/controladorLibros/seleccionado", {
+            params: {
+                idLibro: id
+            }
+        })
+
+        return detalleLibro.data;
+    } catch (error) {
+        alert("ubo un error en la recuperacion de detalles del Libro con ID: " + id +", "+ error)
     }
 }

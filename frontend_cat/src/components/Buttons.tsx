@@ -1,16 +1,15 @@
 import './Buttons.css'
 
 interface ButtonProps {
-  onClick: () => void;
+    nombreBoton: string
+    onClick: () => void;
 }
 
-export function Boton1({onClick}: ButtonProps){
+export function Boton1({ onClick, nombreBoton }: ButtonProps) {
 
-    return(
-        <div className="contendor-principal">
-            <button className="button" onClick={onClick}>
-                Seleccionar
-            </button>
-        </div>
+    return (
+        <button className="button" onClick={onClick}>
+            {nombreBoton}
+        </button>
     )
 }

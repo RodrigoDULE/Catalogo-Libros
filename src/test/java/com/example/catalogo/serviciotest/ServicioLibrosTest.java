@@ -1,6 +1,7 @@
 package com.example.catalogo.serviciotest;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.when;
 
 import java.util.List;
@@ -81,5 +82,26 @@ public class ServicioLibrosTest {
         //then: retorna una lista vacia
         assertEquals(1, libro.size());
     
+    }
+
+    @Test
+    void encuentraDetallesLibroVacio(){
+        long id = 1L;
+        when(repoLibro.findByIdLibro(id)).thenReturn(null);
+
+        LibroDTO lib =  servLibros.encuentraDetallesLibro(id);
+
+        assertNull(lib);
+    }
+
+    @Test
+    void encuentraDetallesLibro(){
+        long id = 1L;
+        Libro l = new Libro();
+        when(repoLibro.findByIdLibro(id)).thenReturn(l);
+
+        LibroDTO lib =  servLibros.encuentraDetallesLibro(id);
+
+        assertEquals(1, lib);
     }
 }

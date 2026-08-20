@@ -4,8 +4,17 @@ import { useEffect, useState } from 'react';
 import { recuperaDisponibles } from './service/servicioLibros'
 import { recuperaporCriterio } from './service/servicioLibros'
 import { TarjetaLibro } from './components/Tarjeta'
+import { Boton1 } from './components/Buttons'
+import login from './assets/login.png'
+import { DetallesLibro } from './pages/DetallesLibro'
 
-function App() {
+//ponemos los siguientes imports para poder cambiar de pantalla
+import { Routes, Route, useNavigate } from 'react-router-dom';
+
+export function App() {
+  //instanciamos navigate 
+  const navigate = useNavigate()
+
   const [busqueda, setBusqueda] = useState('')
 
   // 1. Nuevo estado para guardar el arreglo de libros
@@ -23,33 +32,59 @@ function App() {
     cargarLibros();
   }, []);
 
-
-
   return (
     <main>
-      <Buscador
-        textBusqueda={busqueda}
-        textoEntrada={setBusqueda}
-        Enter={() => recuperaporCriterio(busqueda)}
-      />
+      <Routes>
 
-      <div
-        className="grid-libros">
+        {/* === PANTALLA PRINCIPAL === */}
+        {/* Le decimos que dibuje TODO esto cuando la URL sea "/" */}
+        <Route path="/" element={
+          <>
+            <div className="contenedor-prin">
 
-        {libros.map((libro) => (
-          <TarjetaLibro
-            key={libro.id}
-            onClick={() => alert('Libro seleccionado:' + libro.titulo)}
-            precio={libro.precio}
-            nombreLibro={libro.titulo}
-            imagen={libro.imaUrl}
-            autor={libro.autor}
-          />
-        ))}
+              <img src={login} className="img-login" onClick={() => alert("login presionado")} />
 
-      </div>
+              <Buscador
+                textBusqueda={busqueda}
+                textoEntrada={setBusqueda}
+                Enter={async () => {
+                  const data = await recuperaporCriterio(busqueda);
+                  if (data) setLibros(data);
+                }}
+              />
+
+              <Boton1
+                nombreBoton="Buscador"
+                onClick={async () => {
+                  const data = await recuperaporCriterio(busqueda);
+                  if (data) setLibros(data);
+                }}
+              />
+            </div>
+
+            <div className="grid-libros">
+              {libros.map((libro) => (
+                <TarjetaLibro
+                  key={libro.id}
+                  precio={libro.precio}
+                  // Aquí navegas a los detalles del libro
+                  onClick={() => navigate('/libros/' + libro.id)}
+                  nombreLibro={libro.titulo}
+                  imagen={libro.imaUrl}
+                  autor={libro.autor}
+                />
+              ))}
+            </div>
+          </>
+        } />
+
+        {/* === PANTALLA DE DETALLES === */}
+        {/* Cuando la URL cambie, React quitará lo de arriba y pondrá esto */}
+        <Route path="/libros/:id" element={<DetallesLibro />} />
+
+      </Routes>
     </main>
-  )
+  );
 }
 
 export default App

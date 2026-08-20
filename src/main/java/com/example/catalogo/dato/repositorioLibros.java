@@ -8,4 +8,5 @@ import java.util.List;
 
 public interface repositorioLibros extends JpaRepository<Libro, Long>{
     List<Libro> findByNomLibContainingIgnoreCase(String criterio);
+    Libro findByIdLibro(Long idLibro);
 }
