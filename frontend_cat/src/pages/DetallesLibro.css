@@ -1,12 +1,154 @@
-.contenedor-grande{
-    background-color: antiquewhite;
-    display: flex;
-    gap: 12;
-    justify-content: center;
+.pagina-detalles {
+    min-height: 100vh;
+    padding: 24px clamp(16px, 4vw, 64px) 64px;
+    background: linear-gradient(145deg, #f7f5ed 0%, #eef1e9 100%);
+    color: #363236;
 }
 
-.tarjeta-imagen{
-    border-radius: 50px;
-    height: 550px;
-    width: 550px;
+.contenedor-barra-busqueda {
+    align-items: center;
+    background-color: rgb(219, 224, 206);
+    border: 1px solid rgba(54, 50, 54, 0.1);
+    border-radius: 16px;
+    display: flex;
+    gap: 14px;
+    margin: 0 auto 48px;
+    max-width: 1120px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 24px rgba(54, 50, 54, 0.08);
+}
+
+.contenedor-tarjetas {
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(54, 50, 54, 0.1);
+    border-radius: 16px;
+    display: flex;
+    gap: clamp(24px, 4vw, 56px);
+    margin: 0 auto;
+    max-width: 1120px;
+    padding: clamp(20px, 4vw, 56px);
+    box-shadow: 0 20px 48px rgba(54, 50, 54, 0.1);
+}
+
+.contenedor-portada {
+    flex: 0 1 360px;
+    padding: 16px;
+    border-radius: 12px;
+    background-color: rgb(219, 224, 206);
+}
+
+.tarjeta-descripcion {
+    flex: 1 1 320px;
+    padding: 12px 0;
+}
+
+.etiqueta-detalle {
+    color: #8b4c35;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.tarjeta-descripcion h1 {
+    margin: 10px 0 12px;
+    color: rgb(54, 50, 54);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.05;
+}
+
+.autor-detalle {
+    margin: 0 0 24px;
+    color: #716b69;
+    font-size: 1.08rem;
+}
+
+.precio-detalle {
+    display: inline-block;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgb(54, 50, 54);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.tarjeta-botones {
+    flex: 0 1 220px;
+    padding: 20px;
+    border-left: 1px solid rgba(54, 50, 54, 0.12); /*Dibuja una linea vertical a la izquierda del componente*/
+}
+
+.texto-compra {
+    margin: 0 0 8px;
+    color: #716b69;
+    font-size: 0.9rem;
+}
+
+.total-detalle {
+    margin: 0 0 18px;
+    color: rgb(54, 50, 54);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.imagen-descripcion {
+    display: block;
+    width: 100%;
+    max-height: 520px;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 10px 14px 22px rgba(54, 50, 54, 0.16);
+}
+
+.seccion-sinopsis {
+    max-width: 1120px;
+    margin: 32px auto 0;
+    padding: 24px 0;
+    border-top: 1px solid rgba(54, 50, 54, 0.14);
+}
+
+.seccion-sinopsis h2 {
+    margin: 0 0 8px;
+    color: rgb(54, 50, 54);
+}
+
+.seccion-sinopsis p {
+    margin: 0;
+    color: #716b69;
+}
+
+@media (max-width: 820px) {
+    .contenedor-tarjetas {
+        flex-wrap: wrap;
+    }
+
+    .contenedor-portada,
+    .tarjeta-descripcion,
+    .tarjeta-botones {
+        flex-basis: 100%;
+    }
+
+    .tarjeta-botones {
+        border-top: 1px solid rgba(54, 50, 54, 0.12);
+        border-left: 0;
+    }
+}
+
+@media (max-width: 560px) {
+    .contenedor-barra-busqueda {
+        flex-wrap: wrap;
+    }
+
+    .contenedor-barra-busqueda .barra {
+        order: 3;
+        width: 100%;
+    }
+}
+
+.mas-libros{
+    color:#716b69;
+    border-top: 1px solid rgba(54, 50, 54, 0.14);
 }

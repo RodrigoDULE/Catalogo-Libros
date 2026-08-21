@@ -9,16 +9,39 @@ import login from './assets/login.png'
 import { DetallesLibro } from './pages/DetallesLibro'
 
 //ponemos los siguientes imports para poder cambiar de pantalla
-import { Routes, Route, useNavigate } from 'react-router-dom';
+import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 
 export function App() {
-  //instanciamos navigate 
-  const navigate = useNavigate()
-
   const [busqueda, setBusqueda] = useState('')
 
+  const location = useLocation()
+  //instanciamos navigate 
+  const navigate = useNavigate()
   // 1. Nuevo estado para guardar el arreglo de libros
   const [libros, setLibros] = useState<any[]>([]);
+
+  /*
+  GENERAN CONDICION DE CARRERA, YA QUE AMBOS BUSCAN MODIFICAR LA VARIABLE DE ESTADO SETBUSQUEDA
+
+  useEffect(() => {
+    const miDato = location.state as { busqueda?: string } | null;
+    const busquedaRecibida = miDato?.busqueda;
+
+    if (!busquedaRecibida) { return; }
+
+    setBusqueda(busquedaRecibida);
+
+    const buscarLibros = async () => {
+      const data = await recuperaporCriterio(busquedaRecibida);
+
+
+      if (data) {
+        setLibros(data);
+      }
+    }
+
+    buscarLibros();
+  }, [])
 
   useEffect(() => {
     // 2. Función asíncrona interna para poder usar el await
@@ -30,7 +53,37 @@ export function App() {
     };
 
     cargarLibros();
-  }, []);
+  }, [location.state]);*/
+
+  useEffect(() => {
+    // 1. Leemos si nos mandaron una búsqueda por el navigate
+    const miDato = location.state as { busqueda?: string } | null;
+    const busquedaRecibida = miDato?.busqueda;
+
+    // 2. Creamos una función asíncrona interna para decidir qué buscar
+    const obtenerDatos = async () => {
+        if (busquedaRecibida) {
+            // Si SÍ hay texto, actualizamos la barrita y buscamos filtrado
+            setBusqueda(busquedaRecibida);
+            const data = await recuperaporCriterio(busquedaRecibida);
+            if (data) {
+                setLibros(data);
+            }
+        } else {
+            // Si NO hay texto (entró normal a la página), traemos todos
+            const data = await recuperaDisponibles();
+            if (data) {
+                setLibros(data);
+            }
+        }
+    };
+
+    // 3. Ejecutamos la función
+    obtenerDatos();
+
+// 4. Agregamos location.state a las dependencias para que vuelva a 
+// ejecutarse si el usuario hace otra búsqueda desde la barra superior.
+}, [location.state]);
 
   return (
     <main>

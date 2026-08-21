@@ -227,17 +227,16 @@ main {
 
 
 .contenedor-prin {
-  border-radius: 25px;
-  background-color: rgb(219, 224, 206);
-  border-color: rgb(255, 0, 0);
-  display: flex;
-  /*flexibilizar el display*/
-  justify-content: right;
-  /*alinear a la derecha*/
-  padding: 25px;
-  /*Tamaño del la caja contenedora*/
-  gap: 12px;
-  /*Espacios entre componenetes*/
+  align-items: center;
+    background-color: rgb(219, 224, 206);
+    border: 1px solid rgba(54, 50, 54, 0.1);
+    border-radius: 16px;
+    display: flex;
+    gap: 14px;
+    margin: 0 auto 48px;
+    max-width: 1120px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 24px rgba(54, 50, 54, 0.08);
 }
 
 .img-login {

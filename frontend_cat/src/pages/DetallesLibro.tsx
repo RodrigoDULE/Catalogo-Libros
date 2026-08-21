@@ -6,7 +6,7 @@ import login from '../assets/login.png'
 import './DetallesLibro.css'
 import { DetallesLibroBack } from '../service/servicioLibros'
 import { useEffect, useState } from 'react';
-import {useNavigate} from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 
 export function DetallesLibro() {
     //obtiene el id del libro directamente de la url
@@ -28,38 +28,72 @@ export function DetallesLibro() {
 
         recuperaDetallesLibro()
     }, [id]);
+
+
+    const [busqueda, setBusqueda] = useState('');
+
+
     //agregamos una ruta de configuracion al la ventana
     return (
-        <div>
+        <div className="pagina-detalles">
 
-            <div className="contenedor-prin">
+            <div className="contenedor-barra-busqueda">
                 <p className="parrafo" onClick={() => navigate('/')}> Mi Sitio Web </p>
 
                 <img src={login} className="img-login" onClick={() => navigate('/')} />
 
                 <Buscador
-                    textBusqueda={"busqueda"}
-                    textoEntrada={() => alert("Hola mundo")}
+                    textBusqueda={busqueda}
+                    textoEntrada={setBusqueda}
 
-                    Enter={() => alert("Has persionado algo dento de la barra de busqueda")}
+                    Enter={() => {
+                        navigate('/', { state: { busqueda } }) /*Nos posisionamos en la vista principal de la pagina */
+
+                    }}
                 />
 
                 <Boton1
                     nombreBoton="Buscador"
-                    onClick={() => alert("Boton presionado")}
+                    onClick={() => navigate('/', { state: { busqueda } })}
                 />
             </div>
 
+            {seleccionado && (
+                <section className="contenedor-tarjetas">
+                    <div className="contenedor-portada">
+                        <img
+                            src={seleccionado.imaUrl}
+                            alt={`Portada de ${seleccionado.titulo}`}
+                            className="imagen-descripcion"
+                        />
+                    </div>
 
-                {seleccionado && (
-                        <div className="tarjeta-imagen">
-                            <img src={seleccionado.imaUrl} className="tarjeta-imagen" />
-                            <p>Nombre: {seleccionado.titulo}</p>
-                            <p>Nombre: {seleccionado.autor}</p>
-                            <p>Nombre: {seleccionado.precio}</p>
-                        </div>
-                )}
+                    <div className="tarjeta-descripcion">
+                        <span className="etiqueta-detalle">Detalle del libro</span>
+                        <h1>{seleccionado.titulo}</h1>
+                        <p className="autor-detalle">Por {seleccionado.autor}</p>
+                        <p className="precio-detalle">${seleccionado.precio} MXN</p>
+                    </div>
 
+                    <div className="tarjeta-botones">
+                        <p className="texto-compra">Disponible para compra</p>
+                        <p className="total-detalle">Total: ${seleccionado.precio} MXN</p>
+                        <Boton1
+                            nombreBoton="Pagar"
+                            onClick={() => alert("Cliente presiono el boton de pagar")}
+                        />
+                    </div>
+                </section>
+            )}
+
+            <section className="seccion-sinopsis">
+                <h2>Sinopsis</h2>
+                <p>Conoce más sobre este título y descubre por qué puede ser tu próxima lectura.</p>
+            </section>
+
+            <section className="mas-libros">
+                <h2>Conoce mas de nuetros libros</h2>
+            </section>
         </div>
     )
 }
