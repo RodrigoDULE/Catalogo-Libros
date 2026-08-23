@@ -8,6 +8,7 @@ import com.example.catalogo.servicio.entidades.FavoritoDTO;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import com.example.catalogo.servicio.ServicioFavorito;
 
 
 @RestController
@@ -15,10 +16,20 @@ import org.springframework.web.bind.annotation.RequestBody;
 @CrossOrigin(origins = "http://localhost:5173")
 public class FavoritoControlador {
     
+    private final ServicioFavorito servicioFavorito;
+ 
+    public FavoritoControlador(ServicioFavorito servicioFavorito){
+        this.servicioFavorito = servicioFavorito;
+    } 
+ 
     @PostMapping("/libfav")
     public boolean agregarLibroFavorito(@RequestBody FavoritoDTO entity) {
         
-        return true;
+        System.out.println("Dato recibido: " + entity.idLibroAgregar());
+        System.out.println("Dato recibido: " + entity.emailCliente());
+
+
+        return servicioFavorito.agregaLibroFavorito(entity);
     }
     
 }

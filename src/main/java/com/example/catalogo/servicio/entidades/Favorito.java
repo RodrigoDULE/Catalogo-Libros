@@ -1,5 +1,6 @@
 package com.example.catalogo.servicio.entidades;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.Column;
@@ -22,7 +23,7 @@ public class Favorito {
     private int total_libros;
     
     @OneToMany
-    private List<Libro> libros;
+    private List<Libro> libros = new ArrayList<>();
 
     public Favorito() {
     }
@@ -45,15 +46,20 @@ public class Favorito {
         return total_libros;
     }
 
+    //Solo se puede agregar/borrar un libro a la vez
     public void setTotal_libros(int total_libros) {
-        this.total_libros = total_libros;
+        this.total_libros += total_libros;
     }
 
     public List<Libro> getLibros() {
         return libros;
     }
 
-    public void setLibros(List<Libro> libros) {
-        this.libros = libros;
+    public void setLibros(Libro libros) {
+        this.libros.add(libros);
+    }
+
+    public boolean existeDentro(Libro libroFav){
+        return (libros.contains(libroFav)) ? true : false;
     }
 }

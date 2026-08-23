@@ -12,7 +12,6 @@ import { guardarenBD } from './service/ServicioCliente'
 
 //ponemos los siguientes imports para poder cambiar de pantalla
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
-import { SignUp } from '@clerk/clerk-react';
 
 export function App() {
   const [busqueda, setBusqueda] = useState('')

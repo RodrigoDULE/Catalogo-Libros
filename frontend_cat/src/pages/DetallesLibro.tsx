@@ -7,7 +7,11 @@ import { DetallesLibroBack } from '../service/servicioLibros'
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom'
 import { TarjetaLibro } from '../components/Tarjeta'
-import {recuperaDisponibles} from '../service/servicioLibros'
+import { recuperaDisponibles } from '../service/servicioLibros'
+import { AgregarLibFavorito } from '../service/SerrvicioFavorito'
+
+//usamos el contexto que nos da AUTH0
+import { useAuth0 } from '@auth0/auth0-react'
 
 export function DetallesLibro() {
     //obtiene el id del libro directamente de la url
@@ -35,16 +39,30 @@ export function DetallesLibro() {
 
     const [librosAutor, setLibrosAutor] = useState<any[]>([]);
 
+    //ve si hay usuario autenticado
+
     useEffect(() => {
-        const librosRecomendados =async  () => {
+        const librosRecomendados = async () => {
             const respuesta = await recuperaDisponibles()
-            if(respuesta){
+            if (respuesta) {
                 setLibrosAutor(respuesta)
             }
         }
 
         librosRecomendados()
     }, []);
+
+    const { user, isAuthenticated } = useAuth0();
+
+    const revisaAutenticacion = () => {
+        if (!isAuthenticated) {
+            alert("No puedes agregar libros a favoritos, por favor, registrate")
+            return false;
+        }
+
+        return true;
+    };
+
     //agregamos una ruta de configuracion al la ventana
     return (
         <div className="pagina-detalles">
@@ -89,7 +107,26 @@ export function DetallesLibro() {
                     <div className="tarjeta-botones">
                         <p className="texto-compra">Disponible para compra</p>
                         <p className="total-detalle">Total: ${seleccionado.precio} MXN</p>
+                        <Boton1
+                            nombreBoton="Agregar a Favorito"
+                            onClick={() => {
+                                // 1. Verificamos la autenticación
+                                const estaAutenticado = revisaAutenticacion();
 
+                                if (estaAutenticado) {
+                                    // 2. Si está autenticado, llamamos a la función
+                                    // Asegúrate de usar llaves {} si la función espera un objeto
+                                    AgregarLibFavorito({
+                                        idLibroAgregar: seleccionado.id, // Usa ':' en lugar de '='
+                                        emailCliente: user?.email || ""
+                                    });
+                                    // Opcional: navigate('/ruta-de-exito') si quieres redirigir después de agregar
+                                } else {
+                                    // 3. Si NO está autenticado, no hace falta hacer nada aquí 
+                                    // porque la función revisaAutenticacion ya lanzó el 'alert'
+                                }
+                            }}
+                        />
                         <Boton1
                             nombreBoton="Agregar al Carrito"
                             onClick={() => alert("Cliente presiono el boton de pagar")}
