@@ -5,5 +5,6 @@ public record LibroDTO(
     String titulo,
     String autor,
     double precio,
-    String imaUrl
+    String imaUrl,
+    String sinopsis
 ) {}

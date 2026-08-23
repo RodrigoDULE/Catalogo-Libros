@@ -27,19 +27,34 @@ public class Libro {
     @Column(name = "url_imagen")
     private String imagen;
 
+
+    @Column(name= "sinopsis_libro")
+    private String sinopsis;
+
+
     // 1. Constructor vacío obligatorio para JPA
     public Libro() {
     }
 
     // 2. Constructor con parámetros (No incluimos idLibro porque se autogenera)
-    public Libro(String nomLib, String autorLibro, double precio, String imagen) {
+    public Libro(String nomLib, String autorLibro, double precio, String imagen, String sinopsis) {
         this.nomLib = nomLib;
         this.autorLibro = autorLibro;
         this.precio = precio;
         this.imagen = imagen;
+        this.sinopsis = sinopsis;
     }
 
     // 3. Getters y Setters
+
+    public String getSinopsis(){
+        return sinopsis;
+    }
+    
+    public void setSinopsis(String sinopsis){
+        this.sinopsis = sinopsis;
+    }
+
     public Long getIdLibro() {
         return idLibro;
     }

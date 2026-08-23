@@ -29,8 +29,7 @@ public class ServicioLibro {
         disponibles.forEach(lib -> {
             System.out.println("Libro enviado a la petición: " + lib);
             // por cada libro que este contenido en libDispon
-            librosfrontend.add(new LibroDTO(lib.getIdLibro(), lib.getnomLib(), lib.getAutorLibro(), lib.getPrecio(),
-                    lib.getImagen()));
+            librosfrontend.add(new LibroDTO(lib.getIdLibro(), lib.getnomLib(), lib.getAutorLibro(), lib.getPrecio(), lib.getImagen(), lib.getSinopsis()));
         });
 
         return librosfrontend;
@@ -46,7 +45,7 @@ public class ServicioLibro {
             System.out.println("Libro enviado a la petición: " + lib);
             // por cada libro que este contenido en libDispon
             librosfrontend.add(new LibroDTO(lib.getIdLibro(), lib.getnomLib(), lib.getAutorLibro(), lib.getPrecio(),
-                    lib.getImagen()));
+                    lib.getImagen(), lib.getSinopsis()));
         });
 
         return librosfrontend;
@@ -59,7 +58,7 @@ public class ServicioLibro {
             return null;
         }
 
-        return new LibroDTO(libroDetalle.getIdLibro(),libroDetalle.getnomLib(), libroDetalle.getAutorLibro(), libroDetalle.getPrecio(),libroDetalle.getImagen());
+        return new LibroDTO(libroDetalle.getIdLibro(),libroDetalle.getnomLib(), libroDetalle.getAutorLibro(), libroDetalle.getPrecio(),libroDetalle.getImagen(), libroDetalle.getSinopsis());
     }
 
 }

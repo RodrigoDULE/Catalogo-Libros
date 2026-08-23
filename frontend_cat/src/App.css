@@ -262,6 +262,7 @@ main {
   font-size: 25px;
   color: rgb(54, 50, 54);
   font-weight: bold;
+  margin-right: auto;
 }
 
 .parrafo:hover {

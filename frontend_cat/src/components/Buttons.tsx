@@ -8,7 +8,7 @@ interface ButtonProps {
 export function Boton1({ onClick, nombreBoton }: ButtonProps) {
 
     return (
-        <button className="button" onClick={onClick}>
+        <button className="bttons" onClick={onClick}>
             {nombreBoton}
         </button>
     )
