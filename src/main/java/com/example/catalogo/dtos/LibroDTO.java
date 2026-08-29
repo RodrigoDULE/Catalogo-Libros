@@ -1,4 +1,4 @@
-package com.example.catalogo.servicio.entidades;
+package com.example.catalogo.dtos;
 
 public record LibroDTO(
     Long id,
@@ -6,5 +6,6 @@ public record LibroDTO(
     String autor,
     double precio,
     String imaUrl,
-    String sinopsis
+    String sinopsis,
+    int disponibles
 ) {}

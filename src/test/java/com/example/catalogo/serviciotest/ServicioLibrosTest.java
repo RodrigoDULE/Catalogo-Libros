@@ -14,9 +14,9 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.example.catalogo.dato.repositorioLibros;
+import com.example.catalogo.dtos.LibroDTO;
 import com.example.catalogo.servicio.ServicioLibro;
 import com.example.catalogo.servicio.entidades.Libro;
-import com.example.catalogo.servicio.entidades.LibroDTO;
 
 @ExtendWith(MockitoExtension.class)
 public class ServicioLibrosTest {

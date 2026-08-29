@@ -46,9 +46,22 @@
    /* width: 550px;*/
     padding: 12px;
     border-radius: 16px;
-    background: #fffdf9;
+    background: #e6f7d7;
     color: #1f1f1f;
-    border: 1px solid #e9e1d5;
+    border: 1px solid #a7f8b8;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.contenedor-principal2 {
+   /* width: 550px;*/
+    padding: 12px;
+    border-radius: 16px;
+    background: #f8b4ab;
+    color: #1f1f1f;
+    border: 1px solid #e64545;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     cursor: pointer;

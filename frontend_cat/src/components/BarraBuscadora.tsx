@@ -12,7 +12,7 @@ export function Buscador({ Enter, textoEntrada, textBusqueda }: BarraBuscadora) 
         <input
             className="barra"
             type="text"
-            placeholder="Buscar por título o autor..."
+            placeholder="Buscar por título..."
             value={textBusqueda}
             onChange={(e) => textoEntrada(e.target.value)}
             onKeyDown={(e) => {

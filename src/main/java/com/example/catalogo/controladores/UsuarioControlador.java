@@ -4,8 +4,9 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.catalogo.dtos.UsuarioDTO;
 import com.example.catalogo.servicio.ServicioUsuario;
-import com.example.catalogo.servicio.entidades.UsuarioDTO;
+
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -24,6 +25,7 @@ public class UsuarioControlador {
     //porque voy a meter un usuario dentro de la bd
     @PostMapping("/registro")
     public boolean getMethodName(@RequestBody UsuarioDTO param) {
+        System.out.println("Parametro: " + param.auth0ID()); 
         System.out.println("Parametro: " + param.nombreUsuario()); 
         System.out.println("Parametro: " + param.correoElectronico()); 
         System.out.println("Parametro: " + param.rolUsuario()); 

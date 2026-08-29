@@ -1,7 +1,7 @@
 import './App.css'
 import { Buscador } from './components/BarraBuscadora'
 import { useEffect, useState } from 'react';
-import { recuperaDisponibles } from './service/servicioLibros'
+import { recuperaDisponiblesPaginacion } from './service/servicioLibros'
 import { recuperaporCriterio } from './service/servicioLibros'
 import { TarjetaLibro } from './components/Tarjeta'
 import { Boton1 } from './components/Buttons'
@@ -9,7 +9,11 @@ import loginimg from './assets/login.png'
 import { DetallesLibro } from './pages/DetallesLibro'
 import { useAuth0 } from "@auth0/auth0-react";
 import { guardarenBD } from './service/ServicioCliente'
-
+import favoritos from './assets/favoritos.png'
+import carritoCompra from './assets/carrito.png'
+import { Mostrarfavorito } from './pages/Favorito'
+import { Paginacion } from './components/Paginacion'
+import { CarritoCompra } from './pages/CarritoCompra'
 //ponemos los siguientes imports para poder cambiar de pantalla
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 
@@ -20,7 +24,11 @@ export function App() {
   //instanciamos navigate 
   const navigate = useNavigate()
   // 1. Nuevo estado para guardar el arreglo de libros
+  
+  const [paginacion, setPaginacion] = useState(0);
   const [libros, setLibros] = useState<any[]>([]);
+
+
 
   /*
   GENERAN CONDICION DE CARRERA, YA QUE AMBOS BUSCAN MODIFICAR LA VARIABLE DE ESTADO SETBUSQUEDA
@@ -71,13 +79,7 @@ export function App() {
         if (data) {
           setLibros(data);
         }
-      } else {
-        // Si NO hay texto (entró normal a la página), traemos todos
-        const data = await recuperaDisponibles();
-        if (data) {
-          setLibros(data);
-        }
-      }
+      } 
     };
 
     // 3. Ejecutamos la función
@@ -100,17 +102,17 @@ export function App() {
     user, // User profile
   } = useAuth0();
 
-   useEffect(() => {
-  if (isAuthenticated && user && user.sub && user.email && user.name) {
-    // Aquí mandamos a llamar tu función importada, pasándole el objeto que armamos
-    guardarenBD({
-      id: user.sub,
-      correoElectronico: user.email,
-      nombreUsuario: user.name,
-      rolUsuario: 'Administrador'
-    }).catch(error => console.error("Error al guardar:", error));
-  }
-}, [isAuthenticated, user]);
+  useEffect(() => {
+    if (isAuthenticated && user && user.sub && user.email && user.name) {
+      // Aquí mandamos a llamar tu función importada, pasándole el objeto que armamos
+      guardarenBD({
+        auth0ID: user.sub,
+        correoElectronico: user.email,
+        nombreUsuario: user.name,
+        rolUsuario: 'Administrador'
+      }).catch(error => console.error("Error al guardar:", error));
+    }
+  }, [isAuthenticated, user]);
 
   const signup = () =>
     login({ authorizationParams: { screen_hint: "signup" } });
@@ -127,7 +129,7 @@ export function App() {
     if (isAuthenticated && user) {
       return (<>
         <p>Bienvenido {user.email}</p>
-       { /*<h1>User Profile</h1>
+        { /*<h1>User Profile</h1>
 
         <pre>{JSON.stringify(user, null, 2)}</pre>*/}
 
@@ -142,8 +144,21 @@ export function App() {
     }
   }
 
+
+  async function recuperaPaginacion(pagina: number){
+    const response = await recuperaDisponiblesPaginacion(
+      {
+        numeroPagina: pagina,
+        numeroLibros: 10
+      })
+
+      if(response){
+        setLibros(response.content)
+      }
+  }
+
   return (
-    <main style={{backgroundColor: 'white'}}>
+    <main style={{ backgroundColor: 'white' }}>
       <Routes>
 
         {/* === PANTALLA PRINCIPAL === */}
@@ -153,7 +168,7 @@ export function App() {
 
             <div className="contenedor-prin">
 
-              <div style={{marginRight: 'auto',color:'black'}}>
+              <div style={{ marginRight: 'auto', color: 'black' }}>
                 {usuarioExistente()}
               </div>
 
@@ -173,11 +188,28 @@ export function App() {
                   if (data) setLibros(data);
                 }}
               />
+              <img src={favoritos} className="img-fav" onClick={() => {
+                if (isAuthenticated && user) {
+                  navigate("/favoritos")
+                } else {
+                  alert("Registrate para entrar en este apartado...")
+                }
+              }} />
+
+              <img src={carritoCompra} className="img-fav" onClick={() => {
+                if (isAuthenticated && user) {
+                  navigate("/carritoCompra")
+                } else {
+                  alert("Registrate para entrar en este apartado...")
+                }
+              }} />
+
             </div>
 
             <div className="grid-libros">
               {libros.map((libro) => (
                 <TarjetaLibro
+                  numeroDisponible={libro.disponibles}
                   key={libro.id}
                   precio={libro.precio}
                   // Aquí navegas a los detalles del libro
@@ -188,6 +220,22 @@ export function App() {
                 />
               ))}
             </div>
+
+            <Paginacion
+              numeroPagina={paginacion}
+              botonRetroceso={async () => {
+                const pagina = paginacion-1;
+                setPaginacion(pagina)
+                recuperaPaginacion(paginacion)
+              }}
+              botonSiguiente={async () => {
+                const pagina = paginacion+1;
+
+                setPaginacion(pagina)
+                recuperaPaginacion(paginacion)
+              }}
+            />
+
           </>
 
         } />
@@ -195,6 +243,8 @@ export function App() {
         {/* === PANTALLA DE DETALLES === */}
         {/* Cuando la URL cambie, React quitará lo de arriba y pondrá esto */}
         <Route path="/libros/:id" element={<DetallesLibro />} />
+        <Route path="/carritoCompra" element={<CarritoCompra />} />
+        <Route path="/favoritos" element={<Mostrarfavorito />} />
 
       </Routes>
     </main>

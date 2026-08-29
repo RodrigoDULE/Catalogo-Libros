@@ -3,8 +3,8 @@ package com.example.catalogo.servicio;
 import org.springframework.stereotype.Service;
 
 import com.example.catalogo.dato.RepositorioUsuario;
+import com.example.catalogo.dtos.UsuarioDTO;
 import com.example.catalogo.servicio.entidades.Usuario;
-import com.example.catalogo.servicio.entidades.UsuarioDTO;
 
 @Service
 public class ServicioUsuario {
@@ -17,7 +17,7 @@ public class ServicioUsuario {
     public boolean guardarUsuarioBD(UsuarioDTO parametro) {
         try {
             repositarioUsuario.save(
-                    new Usuario(parametro.nombreUsuario(), parametro.correoElectronico(), parametro.rolUsuario()));
+                    new Usuario(parametro.nombreUsuario(), parametro.correoElectronico(), parametro.rolUsuario(), parametro.auth0ID()));
             return true;
         } catch (Exception e) {
 

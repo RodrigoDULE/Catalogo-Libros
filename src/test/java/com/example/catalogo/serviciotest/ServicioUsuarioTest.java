@@ -13,9 +13,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.times;
 import com.example.catalogo.dato.RepositorioUsuario;
+import com.example.catalogo.dtos.UsuarioDTO;
 import com.example.catalogo.servicio.ServicioUsuario;
 import com.example.catalogo.servicio.entidades.Usuario;
-import com.example.catalogo.servicio.entidades.UsuarioDTO;
 
 @ExtendWith(MockitoExtension.class)
 public class ServicioUsuarioTest {
@@ -28,7 +28,7 @@ public class ServicioUsuarioTest {
     @Test
     void guardarUsuarioInvalido() {
         // given: hay un usuario que quiere ser registrado en la base de datos
-        UsuarioDTO usuario1 = new UsuarioDTO( null, "juan", null);
+        UsuarioDTO usuario1 = new UsuarioDTO(null, null, "juan", null);
         
         // Le decimos a Mockito: "No importa qué usuario intenten guardar, simula que la
         // BD explota"
@@ -48,10 +48,10 @@ public class ServicioUsuarioTest {
 @Test
 void guardarUsuarioExitoso() {
     // given: Tenemos un DTO con datos correctos
-    UsuarioDTO usuarioNuevo = new UsuarioDTO( "maria", "maria@email.com", "USER");
+    UsuarioDTO usuarioNuevo = new UsuarioDTO(null, "maria", "maria@email.com", "USER");
     
     // Creamos el objeto que simulará ser el resultado de la base de datos
-    Usuario usuarioSimulado = new Usuario("maria", "maria@email.com", "USER");
+    Usuario usuarioSimulado = new Usuario(null, "maria", "maria@email.com", "USER");
     
     // Configuramos Mockito: Si guardan cualquier Usuario, responde con el simulado (sin errores)
     when(repositorioUsuario.save(any(Usuario.class))).thenReturn(usuarioSimulado);

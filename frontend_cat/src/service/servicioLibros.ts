@@ -1,8 +1,12 @@
 import axios from 'axios'
 
-export async function recuperaDisponibles() {
+export async function recuperaDisponiblesPaginacion(pagina: {
+    numeroPagina: number
+    numeroLibros: number
+}
+) {
     try {
-        const lisbrosRes = axios.get("http://localhost:8080/api/controladorLibros");
+        const lisbrosRes = axios.get("http://localhost:8080/api/controladorLibros", {params: pagina});
 
         return (await lisbrosRes).data;
     } catch (error) {
@@ -37,4 +41,13 @@ export async function DetallesLibroBack(id: string){
     } catch (error) {
         alert("ubo un error en la recuperacion de detalles del Libro con ID: " + id +", "+ error)
     }
+}
+
+export async function librosPorAutor(Autor:{
+    nombreAutor: string
+    cantidadLibros: number;
+}) {
+    
+    const res = await axios.get("http://localhost:8080/api/controladorLibros/filtroxautor", {params: Autor})
+    return res.data;
 }

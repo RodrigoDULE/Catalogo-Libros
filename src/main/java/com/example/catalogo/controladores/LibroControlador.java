@@ -2,6 +2,7 @@ package com.example.catalogo.controladores;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
 //import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -9,8 +10,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.catalogo.dtos.LibroDTO;
 import com.example.catalogo.servicio.ServicioLibro;
-import com.example.catalogo.servicio.entidades.LibroDTO;
 
 @RestController //regresa unicamente formato JSON 
 @RequestMapping("/api/controladorLibros")
@@ -27,9 +28,12 @@ public class LibroControlador {
     }
 
     @GetMapping
-    public List<LibroDTO> obtenerLibros(){
-        System.out.println("Peticion recibida");
-        List<LibroDTO> libDispon = servicioLibro.librosDisponibles();
+    public Page<LibroDTO> obtenerLibros(@RequestParam int numeroPagina, @RequestParam int numeroLibros){
+
+        System.out.println("numero pagina: " + numeroPagina);
+        System.out.println("numero de libros: "+ numeroLibros);
+
+        Page<LibroDTO> libDispon = servicioLibro.librosDisponibles(numeroPagina, numeroLibros);
 
         return libDispon;
 
@@ -48,5 +52,11 @@ public class LibroControlador {
     public LibroDTO obtenerDetallesLibro(@RequestParam("idLibro") String id) {
         return servicioLibro.encuentraDetallesLibro(Long.parseLong(id));
     }
+
+    @GetMapping("/filtroxautor")
+    public Page<LibroDTO> getMethodName(@RequestParam String nombreAutor, @RequestParam int cantidadLibros) {
+        return servicioLibro.recuperaLibrosAutor(nombreAutor, cantidadLibros);
+    }
+    
     
 }

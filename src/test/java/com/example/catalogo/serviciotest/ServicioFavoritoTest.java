@@ -13,9 +13,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import com.example.catalogo.dato.RepositorioFavorito;
 import com.example.catalogo.dato.RepositorioUsuario;
 import com.example.catalogo.dato.repositorioLibros;
+import com.example.catalogo.dtos.FavoritoDTO;
 import com.example.catalogo.servicio.ServicioFavorito;
 import com.example.catalogo.servicio.entidades.Favorito;
-import com.example.catalogo.servicio.entidades.FavoritoDTO;
 import com.example.catalogo.servicio.entidades.Libro;
 import com.example.catalogo.servicio.entidades.Usuario;
 
@@ -40,7 +40,7 @@ public class ServicioFavoritoTest {
         Favorito fav = new Favorito();
         Libro lib1 = new Libro();
 
-        when(repositorioUsuario.findByCorreoElectronico("juan")).thenReturn(user);
+        when(repositorioUsuario.findByauth0ID("juan")).thenReturn(user);
         when(repositorioLibros.findByIdLibro(1)).thenReturn(lib1);
         // org.mockito.exceptions.misusing.UnnecessaryStubbingException: exception de
         // simulacion inncesaria, regaño de mockito
@@ -61,7 +61,7 @@ public class ServicioFavoritoTest {
         // given: dado que soy neuvo usuarioy deseao agregar un libro a mis favoritos
         FavoritoDTO fav1 = new FavoritoDTO("1", "juan");
         Usuario user = new Usuario();
-        when(repositorioUsuario.findByCorreoElectronico("juan")).thenReturn(user);
+        when(repositorioUsuario.findByauth0ID("juan")).thenReturn(user);
 
         // when
         boolean ver = seriviciofavorito.agregaLibroFavorito(fav1);
@@ -79,7 +79,7 @@ public class ServicioFavoritoTest {
         Favorito fav = new Favorito();
         Libro lib1 = new Libro();
 
-        when(repositorioUsuario.findByCorreoElectronico("juan")).thenReturn(user);
+        when(repositorioUsuario.findByauth0ID("juan")).thenReturn(user);
         when(repositorioLibros.findByIdLibro(1)).thenReturn(lib1);
         // org.mockito.exceptions.misusing.UnnecessaryStubbingException: exception de
         // simulacion inncesaria, regaño de mockito

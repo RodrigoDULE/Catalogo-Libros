@@ -4,11 +4,14 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import com.example.catalogo.dato.repositorioLibros;
+import com.example.catalogo.dtos.LibroDTO;
 import com.example.catalogo.servicio.entidades.Libro;
-import com.example.catalogo.servicio.entidades.LibroDTO;
 
 @Service
 public class ServicioLibro {
@@ -18,20 +21,29 @@ public class ServicioLibro {
         this.repositorioLibros = repositorioLibros;
     }
 
-    public List<LibroDTO> librosDisponibles() {
-        List<Libro> disponibles = repositorioLibros.findAll();
-        if (disponibles.isEmpty()) {
-            return Collections.emptyList(); // retornamos una lista vacia
-        }
+    public Page<LibroDTO> librosDisponibles(int pagina, int numeroPaginas) {
 
-        List<LibroDTO> librosfrontend = new ArrayList<>();
+        // 1. Declaramos la configuración de la paginación
+        Pageable configuracion = PageRequest.of(pagina, numeroPaginas);
 
-        disponibles.forEach(lib -> {
+        // 2. Obtenemos la página original desde la base de datos
+        Page<Libro> disponibles = repositorioLibros.findAll(configuracion);
+
+        // 3. Convertimos la Page<Libro> a Page<LibroDTO> usando .map()
+        Page<LibroDTO> librosfrontend = disponibles.map(lib -> {
             System.out.println("Libro enviado a la petición: " + lib);
-            // por cada libro que este contenido en libDispon
-            librosfrontend.add(new LibroDTO(lib.getIdLibro(), lib.getnomLib(), lib.getAutorLibro(), lib.getPrecio(), lib.getImagen(), lib.getSinopsis()));
+
+            return new LibroDTO(
+                    lib.getIdLibro(),
+                    lib.getnomLib(),
+                    lib.getAutorLibro(),
+                    lib.getPrecio(),
+                    lib.getImagen(),
+                    lib.getSinopsis(),
+                    lib.getDisponibles());
         });
 
+        // 4. Retornamos la nueva página
         return librosfrontend;
     }
 
@@ -45,20 +57,41 @@ public class ServicioLibro {
             System.out.println("Libro enviado a la petición: " + lib);
             // por cada libro que este contenido en libDispon
             librosfrontend.add(new LibroDTO(lib.getIdLibro(), lib.getnomLib(), lib.getAutorLibro(), lib.getPrecio(),
-                    lib.getImagen(), lib.getSinopsis()));
+                    lib.getImagen(), lib.getSinopsis(), lib.getDisponibles()));
         });
 
         return librosfrontend;
     }
 
-    public LibroDTO encuentraDetallesLibro(long id){
+    public LibroDTO encuentraDetallesLibro(long id) {
         Libro libroDetalle = repositorioLibros.findByIdLibro(id);
 
-        if(libroDetalle == null){
+        if (libroDetalle == null) {
             return null;
         }
 
-        return new LibroDTO(libroDetalle.getIdLibro(),libroDetalle.getnomLib(), libroDetalle.getAutorLibro(), libroDetalle.getPrecio(),libroDetalle.getImagen(), libroDetalle.getSinopsis());
+        return new LibroDTO(libroDetalle.getIdLibro(), libroDetalle.getnomLib(), libroDetalle.getAutorLibro(),
+                libroDetalle.getPrecio(), libroDetalle.getImagen(), libroDetalle.getSinopsis(),
+                libroDetalle.getDisponibles());
     }
 
+    public Page<LibroDTO> recuperaLibrosAutor(String nombreAutor, int cantidadLibros) {
+        Pageable configuracion = PageRequest.ofSize(cantidadLibros);
+        Page<Libro> disponibles = repositorioLibros.findByAutorLibroContainingIgnoreCase(configuracion, nombreAutor);
+
+        Page<LibroDTO> librosfrontend = disponibles.map(lib -> {
+            System.out.println("Libro enviado a la petición: " + lib);
+
+            return new LibroDTO(
+                    lib.getIdLibro(),
+                    lib.getnomLib(),
+                    lib.getAutorLibro(),
+                    lib.getPrecio(),
+                    lib.getImagen(),
+                    lib.getSinopsis(), lib.getDisponibles());
+        });
+
+        // 4. Retornamos la nueva página
+        return librosfrontend;
+    }
 }

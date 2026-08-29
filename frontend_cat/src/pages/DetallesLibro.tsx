@@ -7,8 +7,9 @@ import { DetallesLibroBack } from '../service/servicioLibros'
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom'
 import { TarjetaLibro } from '../components/Tarjeta'
-import { recuperaDisponibles } from '../service/servicioLibros'
 import { AgregarLibFavorito } from '../service/SerrvicioFavorito'
+import { librosPorAutor } from '../service/servicioLibros'
+import { AgregarItemCarrito } from '../service/ServicioAgregarCarrito'
 
 //usamos el contexto que nos da AUTH0
 import { useAuth0 } from '@auth0/auth0-react'
@@ -41,16 +42,40 @@ export function DetallesLibro() {
 
     //ve si hay usuario autenticado
 
+    /* esto espera la respuesta del back de forma sincrona por eso no funciona, el back funciona de manera asincrona
     useEffect(() => {
-        const librosRecomendados = async () => {
-            const respuesta = await recuperaDisponibles()
+
+        async function encuentraRecomendados(nombreAutor: string) {
+
+            const respuesta = await librosPorAutor(
+                { nombreAutor: nombreAutor, cantidadLibros: 3 }
+            )
             if (respuesta) {
-                setLibrosAutor(respuesta)
+                setLibrosAutor(respuesta.content)
             }
         }
 
-        librosRecomendados()
-    }, []);
+        seleccionado && (
+            encuentraRecomendados(seleccionado.autor)
+        )
+
+    }, [])*/
+    useEffect(() => {
+        if (!seleccionado?.autor) return;
+
+        async function encuentraRecomendados() {
+            const respuesta = await librosPorAutor({
+                nombreAutor: seleccionado.autor,
+                cantidadLibros: 3
+            });
+
+            if (respuesta) {
+                setLibrosAutor(respuesta.content);
+            }
+        }
+
+        encuentraRecomendados();
+    }, [seleccionado?.autor]);
 
     const { user, isAuthenticated } = useAuth0();
 
@@ -109,17 +134,24 @@ export function DetallesLibro() {
                         <p className="total-detalle">Total: ${seleccionado.precio} MXN</p>
                         <Boton1
                             nombreBoton="Agregar a Favorito"
-                            onClick={() => {
+                            onClick={async () => {
                                 // 1. Verificamos la autenticación
                                 const estaAutenticado = revisaAutenticacion();
 
                                 if (estaAutenticado) {
                                     // 2. Si está autenticado, llamamos a la función
                                     // Asegúrate de usar llaves {} si la función espera un objeto
-                                    AgregarLibFavorito({
+                                    const response = AgregarLibFavorito({
                                         idLibroAgregar: seleccionado.id, // Usa ':' en lugar de '='
-                                        emailCliente: user?.email || ""
+                                        auth0ID: user?.sub || ""
                                     });
+
+                                    if ((await response).data) {
+                                        alert("Libro agregado correctamente")
+                                    } else {
+                                        alert("ERROR: El libro ya existe dentro de tus favoritos")
+
+                                    }
                                     // Opcional: navigate('/ruta-de-exito') si quieres redirigir después de agregar
                                 } else {
                                     // 3. Si NO está autenticado, no hace falta hacer nada aquí 
@@ -127,9 +159,35 @@ export function DetallesLibro() {
                                 }
                             }}
                         />
+
                         <Boton1
                             nombreBoton="Agregar al Carrito"
-                            onClick={() => alert("Cliente presiono el boton de pagar")}
+                            onClick={async () => {
+                                // 1. Verificamos la autenticación
+                                const estaAutenticado = revisaAutenticacion();
+
+                                if (estaAutenticado) {
+                                    // 2. Si está autenticado, llamamos a la función
+                                    // Asegúrate de usar llaves {} si la función espera un objeto
+                                    const response = await AgregarItemCarrito({
+                                        idUsuario: user?.sub || "",
+                                        idLibro: seleccionado.id,
+                                        cantidadxUnidad: 3,
+                                        precioXUnidad: seleccionado.precio
+                                    });
+
+                                    if (response) {
+                                        alert("Libro agregado correctamente")
+                                    } else {
+                                        alert("ERROR: El libro ya existe dentro de tu carrito de compras")
+
+                                    }
+                                    // Opcional: navigate('/ruta-de-exito') si quieres redirigir después de agregar
+                                } else {
+                                    // 3. Si NO está autenticado, no hace falta hacer nada aquí 
+                                    // porque la función revisaAutenticacion ya lanzó el 'alert'
+                                }
+                            }}
                         />
                     </div>
                 </section>
@@ -146,8 +204,10 @@ export function DetallesLibro() {
                         <h2>Conoce mas de: {seleccionado.autor}</h2>
 
                         <div className="grid-libros">
+
                             {librosAutor.map((libro) => (
                                 <TarjetaLibro
+                                    numeroDisponible={libro.disponibles}
                                     key={libro.id}
                                     precio={libro.precio}
                                     // Aquí navegas a los detalles del libro

@@ -1,0 +1,9 @@
+.paginacion-contenedor{
+    display: flex;
+    justify-content: center;
+    background-color: rgb(255, 255, 255);
+    border: 50px;   
+    padding: 20px; /*tamaño del espacio que tomara [] */
+    border-top: 1px solid rgba(54, 50, 54, 0.14);
+    margin-top: 20px; /*espacio que deja con el componente de arriba*/
+}

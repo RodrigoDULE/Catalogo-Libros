@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -31,18 +32,21 @@ public class Libro {
     @Column(name= "sinopsis_libro")
     private String sinopsis;
 
-
+    @Column(name="enStock")
+    private int disponibles;
+    
     // 1. Constructor vacío obligatorio para JPA
     public Libro() {
     }
 
     // 2. Constructor con parámetros (No incluimos idLibro porque se autogenera)
-    public Libro(String nomLib, String autorLibro, double precio, String imagen, String sinopsis) {
+    public Libro(String nomLib, String autorLibro, double precio, String imagen, String sinopsis, int disponibles) {
         this.nomLib = nomLib;
         this.autorLibro = autorLibro;
         this.precio = precio;
         this.imagen = imagen;
         this.sinopsis = sinopsis;
+        this.disponibles=disponibles;
     }
 
     // 3. Getters y Setters
@@ -93,5 +97,13 @@ public class Libro {
 
     public void setImagen(String imagen) {
         this.imagen = imagen;
+    }
+
+    public int getDisponibles() {
+        return disponibles;
+    }
+
+    public void setDispnibles(int disponibles) {
+        this.disponibles = disponibles;
     }
 }

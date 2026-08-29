@@ -16,10 +16,14 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long idUsuario;
 
+    
+    @Column(name="auth0ID", nullable = false, unique = true)
+    private String auth0ID;  //sirve si despues el usuario desa actualizar su emai u otra cosa y no se borren los datos que el mismo contiene
+
     @Column(name="nombre_Usuario", nullable = false)
     private String nombreUsuario;
     
-    @Column(name= "correo_Usuario", nullable = false, unique = true)
+    @Column(name= "correo_Usuario", nullable = false)
     private String correoElectronico;
 
     @Column(name = "rolUsuario", nullable = false)
@@ -28,13 +32,25 @@ public class Usuario {
     @OneToOne
     private Favorito favorito;
 
+    @OneToOne
+    private CarritoCompras carrito;
+
     public Usuario() {
     }
 
-    public Usuario(String nombreUsuario, String correoElectronico, String rolUsuario) {
+    public Usuario(String nombreUsuario, String correoElectronico, String rolUsuario, String auth0ID) {
         this.nombreUsuario = nombreUsuario;
         this.correoElectronico = correoElectronico;
         this.rolUsuario = rolUsuario;
+        this.auth0ID = auth0ID;
+    }
+
+    public CarritoCompras getCarritoCompra(){
+        return carrito;
+    }
+
+    public void setCarritoCompra(CarritoCompras carrito){
+        this.carrito = carrito;
     }
 
     public Favorito getFavorito(){
@@ -75,6 +91,14 @@ public class Usuario {
 
     public void setRolUsuario(String rolUsuario) {
         this.rolUsuario = rolUsuario;
+    }
+
+    public String getauth0id(){
+        return auth0ID;
+    }
+
+    public void setauth0ID(String auth0ID){
+        this.auth0ID = auth0ID;
     }
 
     
