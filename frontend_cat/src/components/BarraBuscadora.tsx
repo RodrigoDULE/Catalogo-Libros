@@ -6,6 +6,11 @@ interface BarraBuscadora {
     Enter: () => void;
 }
 
+interface cantidadSeleccionado {
+    textBusqueda: number
+    textoEntrada: (texto: number) => void
+}
+
 export function Buscador({ Enter, textoEntrada, textBusqueda }: BarraBuscadora) {
 
     return (
@@ -20,6 +25,19 @@ export function Buscador({ Enter, textoEntrada, textBusqueda }: BarraBuscadora) 
                     Enter();
                 }
             }}
+        />
+    )
+}
+export function CantidadProducto({textoEntrada, textBusqueda }: cantidadSeleccionado) {
+
+    return (
+        <input
+            className="barra"
+            type="number"
+            placeholder="Selecciona una cantidad valida..."
+            value={textBusqueda}
+            onChange={(e) => textoEntrada(Number(e.target.value))}
+            
         />
     )
 }

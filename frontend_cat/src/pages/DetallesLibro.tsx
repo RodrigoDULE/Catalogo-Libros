@@ -10,7 +10,7 @@ import { TarjetaLibro } from '../components/Tarjeta'
 import { AgregarLibFavorito } from '../service/SerrvicioFavorito'
 import { librosPorAutor } from '../service/servicioLibros'
 import { AgregarItemCarrito } from '../service/ServicioAgregarCarrito'
-
+import { CantidadProducto } from '../components/BarraBuscadora'
 //usamos el contexto que nos da AUTH0
 import { useAuth0 } from '@auth0/auth0-react'
 
@@ -20,6 +20,27 @@ export function DetallesLibro() {
     const navigate = useNavigate()
 
     const [seleccionado, setSeleccionado] = useState<any>(null);
+
+    const [busqueda, setBusqueda] = useState('');
+
+    const [librosAutor, setLibrosAutor] = useState<any[]>([]);
+
+    const [cantSeleccionado, setCantSeleccionado] = useState(0);
+
+    useEffect(() => {
+        if (cantSeleccionado < 1 || seleccionado.disponibles < cantSeleccionado) {
+            alert("Lo sentimos, selecciona un valor mayor al seleccionado")
+            setCantSeleccionado(1);
+            return;
+        }
+
+        if (cantSeleccionado > seleccionado.disponibles) {
+            alert("lo sentimos, selecciona un valor menor al seleccionado")
+            setCantSeleccionado(seleccionado.disponibles);
+        }
+
+    }, [cantSeleccionado, seleccionado])
+
 
     useEffect(() => {
         async function recuperaDetallesLibro() {
@@ -35,31 +56,8 @@ export function DetallesLibro() {
         recuperaDetallesLibro()
     }, [id]);
 
-
-    const [busqueda, setBusqueda] = useState('');
-
-    const [librosAutor, setLibrosAutor] = useState<any[]>([]);
-
     //ve si hay usuario autenticado
 
-    /* esto espera la respuesta del back de forma sincrona por eso no funciona, el back funciona de manera asincrona
-    useEffect(() => {
-
-        async function encuentraRecomendados(nombreAutor: string) {
-
-            const respuesta = await librosPorAutor(
-                { nombreAutor: nombreAutor, cantidadLibros: 3 }
-            )
-            if (respuesta) {
-                setLibrosAutor(respuesta.content)
-            }
-        }
-
-        seleccionado && (
-            encuentraRecomendados(seleccionado.autor)
-        )
-
-    }, [])*/
     useEffect(() => {
         if (!seleccionado?.autor) return;
 
@@ -88,6 +86,7 @@ export function DetallesLibro() {
         return true;
     };
 
+
     //agregamos una ruta de configuracion al la ventana
     return (
         <div className="pagina-detalles">
@@ -102,7 +101,6 @@ export function DetallesLibro() {
 
                     Enter={() => {
                         navigate('/', { state: { busqueda } }) /*Nos posisionamos en la vista principal de la pagina */
-
                     }}
                 />
 
@@ -160,6 +158,17 @@ export function DetallesLibro() {
                             }}
                         />
 
+                        <div>
+
+                            <CantidadProducto
+                                textBusqueda={cantSeleccionado}
+                                textoEntrada={setCantSeleccionado}
+                            />
+
+                            <p>Cantidad disponible dentro de stock {seleccionado.disponibles}</p>
+                        </div>
+
+
                         <Boton1
                             nombreBoton="Agregar al Carrito"
                             onClick={async () => {
@@ -172,7 +181,7 @@ export function DetallesLibro() {
                                     const response = await AgregarItemCarrito({
                                         idUsuario: user?.sub || "",
                                         idLibro: seleccionado.id,
-                                        cantidadxUnidad: 3,
+                                        cantidadxUnidad: cantSeleccionado,
                                         precioXUnidad: seleccionado.precio
                                     });
 

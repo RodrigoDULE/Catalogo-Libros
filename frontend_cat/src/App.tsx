@@ -1,8 +1,6 @@
 import './App.css'
 import { Buscador } from './components/BarraBuscadora'
 import { useEffect, useState } from 'react';
-import { recuperaDisponiblesPaginacion } from './service/servicioLibros'
-import { recuperaporCriterio } from './service/servicioLibros'
 import { TarjetaLibro } from './components/Tarjeta'
 import { Boton1 } from './components/Buttons'
 import loginimg from './assets/login.png'
@@ -16,6 +14,7 @@ import { Paginacion } from './components/Paginacion'
 import { CarritoCompra } from './pages/CarritoCompra'
 //ponemos los siguientes imports para poder cambiar de pantalla
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { useTodosLibros } from './hooks/useLibro';
 
 export function App() {
   const [busqueda, setBusqueda] = useState('')
@@ -23,70 +22,22 @@ export function App() {
   const location = useLocation()
   //instanciamos navigate 
   const navigate = useNavigate()
-  // 1. Nuevo estado para guardar el arreglo de libros
   
+  // 1. Nuevo estado para guardar el arreglo de libros
+  const [criterio, setCriterio] = useState("");
   const [paginacion, setPaginacion] = useState(0);
-  const [libros, setLibros] = useState<any[]>([]);
-
-
-
-  /*
-  GENERAN CONDICION DE CARRERA, YA QUE AMBOS BUSCAN MODIFICAR LA VARIABLE DE ESTADO SETBUSQUEDA
-
-  useEffect(() => {
-    const miDato = location.state as { busqueda?: string } | null;
-    const busquedaRecibida = miDato?.busqueda;
-
-    if (!busquedaRecibida) { return; }
-
-    setBusqueda(busquedaRecibida);
-
-    const buscarLibros = async () => {
-      const data = await recuperaporCriterio(busquedaRecibida);
-
-
-      if (data) {
-        setLibros(data);
-      }
-    }
-
-    buscarLibros();
-  }, [])
-
-  useEffect(() => {
-    // 2. Función asíncrona interna para poder usar el await
-    const cargarLibros = async () => {
-      const data = await recuperaDisponibles();
-      if (data) {
-        setLibros(data); // Guardamos los datos recibidos en el estado
-      }
-    };
-
-    cargarLibros();
-  }, [location.state]);*/
-
+  const libros = useTodosLibros(paginacion, criterio);
+  
   useEffect(() => {
     // 1. Leemos si nos mandaron una búsqueda por el navigate
     const miDato = location.state as { busqueda?: string } | null;
     const busquedaRecibida = miDato?.busqueda;
 
-    // 2. Creamos una función asíncrona interna para decidir qué buscar
-    const obtenerDatos = async () => {
-      if (busquedaRecibida) {
-        // Si SÍ hay texto, actualizamos la barrita y buscamos filtrado
-        setBusqueda(busquedaRecibida);
-        const data = await recuperaporCriterio(busquedaRecibida);
-        if (data) {
-          setLibros(data);
-        }
-      } 
-    };
 
-    // 3. Ejecutamos la función
-    obtenerDatos();
+    if(busquedaRecibida){
+      setCriterio(busquedaRecibida)
+    }
 
-    // 4. Agregamos location.state a las dependencias para que vuelva a 
-    // ejecutarse si el usuario hace otra búsqueda desde la barra superior.
   }, [location.state]);
 
 
@@ -144,19 +95,6 @@ export function App() {
     }
   }
 
-
-  async function recuperaPaginacion(pagina: number){
-    const response = await recuperaDisponiblesPaginacion(
-      {
-        numeroPagina: pagina,
-        numeroLibros: 10
-      })
-
-      if(response){
-        setLibros(response.content)
-      }
-  }
-
   return (
     <main style={{ backgroundColor: 'white' }}>
       <Routes>
@@ -176,16 +114,14 @@ export function App() {
                 textBusqueda={busqueda}
                 textoEntrada={setBusqueda}
                 Enter={async () => {
-                  const data = await recuperaporCriterio(busqueda);
-                  if (data) setLibros(data);
+                  setCriterio(busqueda)
                 }}
-              />
+                />
 
               <Boton1
                 nombreBoton="Buscador"
                 onClick={async () => {
-                  const data = await recuperaporCriterio(busqueda);
-                  if (data) setLibros(data);
+                  setCriterio(busqueda)
                 }}
               />
               <img src={favoritos} className="img-fav" onClick={() => {
@@ -207,7 +143,7 @@ export function App() {
             </div>
 
             <div className="grid-libros">
-              {libros.map((libro) => (
+              {libros?.map((libro) => (
                 <TarjetaLibro
                   numeroDisponible={libro.disponibles}
                   key={libro.id}
@@ -223,16 +159,15 @@ export function App() {
 
             <Paginacion
               numeroPagina={paginacion}
-              botonRetroceso={async () => {
-                const pagina = paginacion-1;
-                setPaginacion(pagina)
-                recuperaPaginacion(paginacion)
-              }}
-              botonSiguiente={async () => {
-                const pagina = paginacion+1;
 
+              botonRetroceso={async () => {
+                const pagina = paginacion - 1;
                 setPaginacion(pagina)
-                recuperaPaginacion(paginacion)
+              }}
+
+              botonSiguiente={async () => {
+                const pagina = paginacion + 1;
+                setPaginacion(pagina)
               }}
             />
 

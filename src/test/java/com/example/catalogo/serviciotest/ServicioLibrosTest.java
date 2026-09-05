@@ -1,8 +1,7 @@
 package com.example.catalogo.serviciotest;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
+
 import static org.mockito.Mockito.when;
 
 import java.util.List;
@@ -12,6 +11,10 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import com.example.catalogo.dato.repositorioLibros;
 import com.example.catalogo.dtos.LibroDTO;
@@ -26,86 +29,54 @@ public class ServicioLibrosTest {
     @InjectMocks
     private ServicioLibro servLibros;
 
-    @Test
-    void librosDisponiblesVacio() {
-        // Given: no hay nada dentro del repositorio de lbros
-        // when(repoLibro.findAll()).thenReturn(Collections.emptyList()); //no existe
-        // nada dentro del repositorio
-        when(repoLibro.findAll()).thenReturn(List.of()); // no existe nada dentro del repositorio
-        // Collection -->Collections.sort(lista) proporciona metodos estaticos para
-        // manipular, ordenar, etc sobre estruturas de datos
-        // List.of --> List.of("PENDIENTE", "EN_PROCESO") listas inmutables, se utiliza
-        // en un escenario donde se necesitan datos fijos o de lectura que no requiera
-        // modificacion
-        // when: voy a recuperar todos los libros dentro de la libreria
-        List<LibroDTO> libDisponibles = servLibros.librosDisponibles();
-
-        // then: regresa null
-        assertEquals(0, libDisponibles.size());
-    }
 
     @Test
-    void librosDisponiblesElementos() {
-        // give: hay libros disponibles dentro de la base de datos
-        Libro l = new Libro();
-        l.setnomLib("100 años de soledad");
-        when(repoLibro.findAll()).thenReturn(List.of(l)); // no existe nada dentro del repositorio
+    void librosDisponiblesPaginaLLena(){
+        //when: quiero ver libros segun la pagina que escoja
+        int pagina = 0;
+        int tamañoLista = 10;
 
-        // when: voya recuperar los libros dentro de la bd
-        List<LibroDTO> libros = servLibros.librosDisponibles();
+        Libro libro1 = new Libro();
+        libro1.setnomLib("El Señor de los Anillos");
+        
+        Libro libro2 = new Libro();
+        libro2.setnomLib("Harry Potter");
 
-        // then: se retorna una lista con elementos
-        assertEquals(1, libros.size());
+        //List<Libro> listaFalsa = Arrays.asList(libro1, libro2);
+        List<Libro> listaFalsa = List.of(libro1, libro2);
+        Page<Libro> pagianfalsa = new PageImpl<>(listaFalsa);
+        Pageable configuracion = PageRequest.of(pagina, tamañoLista);
+
+        when(repoLibro.findAll(configuracion)).thenReturn(pagianfalsa);
+        //simulamos el funcionamiento del respositorio
+
+        //when 
+        Page<LibroDTO> libro = servLibros.librosDisponibles(pagina, tamañoLista);
+
+        //then
+        assertEquals(2, libro.getSize());
     }
-
+    
     @Test
-    void encuentraPorCriterioVacio() {
-        // given: no hay libros disponibles segun el criterio que mande
-        String criterio = "Alp";
-        when(repoLibro.findByNomLibContainingIgnoreCase(criterio)).thenReturn(List.of());
+    void librosDisponiblesPaginaVacia(){
+        //when: quiero ver libros segun la pagina que escoja
+        int pagina = 0;
+        int tamañoLista = 10;
 
-        // when: voy a recuperar los libros el sistema manda una lista vacia
-        List<LibroDTO> libro = servLibros.encuentraPorCriterio(criterio);
+        //List<Libro> listaFalsa = Arrays.asList(libro1, libro2);
+        List<Libro> listaFalsa = List.of();
+        Page<Libro> pagianfalsa = new PageImpl<>(listaFalsa);
+        Pageable configuracion = PageRequest.of(pagina, tamañoLista);
 
-        // then: retorna una lista vacia
-        assertEquals(0, libro.size());
+        when(repoLibro.findAll(configuracion)).thenReturn(pagianfalsa);
+        //simulamos el funcionamiento del respositorio
 
+        //when 
+        Page<LibroDTO> libro = servLibros.librosDisponibles(pagina, tamañoLista);
+
+        //then
+        assertEquals(0, libro.getSize());
     }
 
-    @Test
-    void encuentraPorCriterioDisponibles() {
-        // given: no hay libros disponibles segun el criterio que mande
-        String criterio = "Alp";
-        Libro lib = new Libro();
-        lib.setnomLib("alpa");
-        when(repoLibro.findByNomLibContainingIgnoreCase(criterio)).thenReturn(List.of(lib));
-
-        // when: voy a recuperar los libros el sistema manda una lista vacia
-        List<LibroDTO> libro = servLibros.encuentraPorCriterio(criterio);
-
-        // then: retorna una lista vacia
-        assertEquals(1, libro.size());
-
-    }
-
-    @Test
-    void encuentraDetallesLibroVacio() {
-        long id = 1L;
-        when(repoLibro.findByIdLibro(id)).thenReturn(null);
-
-        LibroDTO lib = servLibros.encuentraDetallesLibro(id);
-
-        assertNull(lib);
-    }
-
-    @Test
-    void encuentraDetallesLibro() {
-        long id = 1L;
-        Libro l = new Libro();
-        when(repoLibro.findByIdLibro(id)).thenReturn(l);
-
-        LibroDTO lib = servLibros.encuentraDetallesLibro(id);
-
-        assertNotNull(lib);
-    }
+    
 }

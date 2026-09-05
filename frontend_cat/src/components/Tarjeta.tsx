@@ -7,17 +7,28 @@ interface tarjetaProps {
     nombreLibro: string
     imagen: string
     autor?: string
-    numeroDisponible ?: number
+    numeroDisponible?: number
+}
+
+interface tarjetaCarrito {
+    imagen: string
+    titulo: string
+    autor: string
+    precio: number
+    disponibles: number
+    cantidadSeleccionada: number
+    subtotal: number
+    borra: () => void
 }
 
 export const TarjetaLibro = ({ onClick, precio, nombreLibro, imagen, autor, numeroDisponible }: tarjetaProps) => {
 
-    function colorTerjeta(){
-        if(numeroDisponible == undefined){
+    function colorTerjeta() {
+        if (numeroDisponible == undefined) {
             return "contenedor-principal"
         }
 
-        if(numeroDisponible < 1){
+        if (numeroDisponible < 1) {
             return "contenedor-principal2"
         }
 
@@ -49,10 +60,43 @@ export function TarjetaLibroFavorito({ onClick, precio, nombreLibro, imagen, aut
             </div>
 
             <Boton1
-            nombreBoton="Eliminar de Favoritos"
-            onClick={() => onClick()}
+                nombreBoton="Eliminar de Favoritos"
+                onClick={() => onClick()}
             />
         </div>
 
+    )
+}
+
+export function TarjetaCarrito({ borra, imagen, titulo, autor, precio, disponibles, cantidadSeleccionada, subtotal }: tarjetaCarrito) {
+
+    return (
+        <div className="contenedor-padre-carrito">
+
+            <div className="contenedor-carrito">
+                <img src={imagen} className="imagen-carrito" />
+                <div className="contenedor-caracteristicas">
+                    <p>{titulo}</p>
+                    <p>{autor}</p>
+                    <p>Piezas disponibles: {disponibles}</p>
+                    <p>Piezas seleccionadas: {cantidadSeleccionada}</p>
+                </div>
+
+                <div className="contenedor-caracteristicas">
+                    <p>Precio Unitario</p>
+                    <p>{precio}</p>
+                </div>
+
+                <div className="contenedor-caracteristicas">
+                    <p>Subtotal Calculado</p>
+                    <p>{subtotal}</p>
+                    <Boton1
+                        nombreBoton="Borrar"
+                        onClick={() => borra()}
+                    />
+                </div>
+            </div>
+
+        </div>
     )
 }

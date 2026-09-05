@@ -1,16 +1,17 @@
-import { useEffect, useState } from 'react';
-import { RecuperaLibrosCarrito } from '../service/ServicioAgregarCarrito'
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth0 } from '@auth0/auth0-react';
 import { Buscador } from '../components/BarraBuscadora'
 import { Boton1 } from '../components/Buttons'
+import { useCarrito } from '../hooks/useCarrito'
+import { TarjetaCarrito } from '../components/Tarjeta'
+import { borraItemCarrito } from '../service/ServicioAgregarCarrito'
 import './CarritoCompra.css'
 import '../App.css'
 
 
 export function CarritoCompra() {
     const navigate = useNavigate()
-    const [librosCarrito, setLibrosCarrito] = useState<any[]>([]);
     const { isAuthenticated, user } = useAuth0();
     const [busqueda, setBusqueda] = useState("")
     // const[paginacion, setPaginacion] = useState(0);
@@ -18,17 +19,32 @@ export function CarritoCompra() {
         navigate("/")
     }
 
-    useEffect(() => {
-        async function recuperaLibros() {
-            const response = await RecuperaLibrosCarrito({ Auth0ID: user?.sub || "", pagina: 0, size: 10 })
-            if (response) {
-                setLibrosCarrito(response.content)
-            }
+    if (!isAuthenticated) {
+        navigate("/")
+    }
+
+    const { items, total, loading, error, recargar } = useCarrito(user?.sub || "", 0, 10);
+    const cantidadTotal = items.reduce((cantidad, item) => cantidad + item.cantidadSeleccionada, 0);
+    const formatoMoneda = (valor: number) =>
+        new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(valor);
+
+    //NOTA: usar {} y () son completamente diferentes, con las llaves estamos abriendo codigo, lo cual no retorna nada si no se codifica de forma explicaita
+    //los parentesis hacen el retorno implicito, es decir le dice a JS evalua lo que hay deentro del parentesis y devuelvelo inmediatamente
+    async function borra(idLibro: number) {
+
+        console.log("el id del libro es: " + idLibro)
+        const response = await borraItemCarrito({
+            Auth0ID: user?.sub || "",
+            idLibro: idLibro
+        })
+
+        if (response) {
+            recargar()
+            alert("Libro borrado correctamente de carrito")
+        } else {
+            alert("ERROR: No se pudo borrar el libro del carrito")
         }
-
-        recuperaLibros();
-    }, []);
-
+    }
 
     return (
         <div className="contenedor-principal-carrito">
@@ -53,60 +69,68 @@ export function CarritoCompra() {
                 />
             </div>
 
-            <div className="tarjeta-productos">
+            <div className="carrito-encabezado">
+                <div>
+                    <span className="carrito-etiqueta">Resumen de compra</span>
+                    <h1>Tu carrito</h1>
+                    <p>Revisa tus libros antes de continuar.</p>
+                </div>
+                <span className="carrito-contador">{cantidadTotal} {cantidadTotal === 1 ? 'artículo' : 'artículos'}</span>
+            </div>
 
-                <div className="lista-productos">
-                    <div className="cabecera-lista">
-                        <h1>Productos seleccionados</h1>
-                        <span>{librosCarrito.length} artículos</span>
-                    </div>
-
-                    {librosCarrito.length > 0 ? librosCarrito.map((libro) => (
-                        <article className="producto-carrito" key={libro.id}>
-                            <button
-                                className="producto-enlace"
-                                onClick={() => navigate('/libros/' + libro.id)}
-                                aria-label={`Ver detalles de ${libro.titulo}`}
-                            >
-                                <img src={libro.imaUrl} className="imagen-producto" alt={libro.titulo} />
-                                <span className="datos-producto">
-                                    <strong>{libro.titulo}</strong>
-                                    <small>{libro.autor || 'Autor no disponible'}</small>
-                                    <small className="disponibilidad">
-                                        {libro.disponibles > 0 ? 'Disponible' : 'Agotado'}
-                                    </small>
-                                </span>
-                            </button>
-                            <span className="cantidad-producto">1 unidad</span>
-                            <strong className="precio-producto">${Number(libro.precio || 0).toFixed(2)} MXN</strong>
-                        </article>
-                    )) : (
-                        <div className="carrito-vacio">
+            <div className="contenedor-prodCarrito">
+                <section className="lista-carrito" aria-label="Productos del carrito">
+                    {loading && <p className="estado-carrito">Cargando tu carrito...</p>}
+                    {error && <p className="estado-carrito estado-error">{error}</p>}
+                    {!loading && !error && items.length === 0 && (
+                        <div className="estado-carrito">
                             <h2>Tu carrito está vacío</h2>
-                            <p>Busca un libro en el catálogo para comenzar tu compra.</p>
-                            <Boton1 nombreBoton="Ver catálogo" onClick={() => navigate('/')} />
+                            <p>Explora el catálogo y encuentra tu próxima lectura.</p>
+                            <Boton1
+                                nombreBoton="Ver catálogo"
+                                onClick={() => navigate('/')}
+                            />
                         </div>
                     )}
-                </div>
+                    {!loading && !error && items.map(lib => (
+                        <TarjetaCarrito
+                            key={lib.id}
+                            imagen={lib.imagen}
+                            titulo={lib.titulo}
+                            autor={lib.autor}
+                            precio={lib.precioUnitario}
+                            disponibles={lib.disponibles}
+                            cantidadSeleccionada={lib.cantidadSeleccionada}
+                            subtotal={lib.subtotal}
+                            borra={() => borra(lib.id)}
+                        />
+                    ))}
+                </section>
 
-                <div className="caja-total">
-                    <h2>Resumen de compra</h2>
-                    <div className="linea-total">
-                        <span>Productos</span>
-                        <strong>${librosCarrito.reduce((total, libro) => total + (Number(libro.precio) || 0), 0).toFixed(2)} MXN</strong>
+                <aside className="contenedor-total" aria-label="Resumen del carrito">
+                    <div className="resumen-cabecera">
+                        <span className="resumen-kicker">Tu pedido</span>
+                        <h2>Resumen</h2>
                     </div>
-                    <div className="linea-total envio-total">
+                    <div className="resumen-linea">
+                        <span>Productos ({cantidadTotal})</span>
+                        <strong>{formatoMoneda(total)}</strong>
+                    </div>
+                    <div className="resumen-linea">
                         <span>Envío</span>
-                        <strong>Por calcular</strong>
+                        <strong className="envio-gratis">Gratis</strong>
                     </div>
-                    <div className="total-final">
-                        <span>Total estimado</span>
-                        <strong>${librosCarrito.reduce((total, libro) => total + (Number(libro.precio) || 0), 0).toFixed(2)} MXN</strong>
+                    <div className="resumen-separador" />
+                    <div className="resumen-total">
+                        <span>Total</span>
+                        <strong>{formatoMoneda(total)}</strong>
                     </div>
-                    <button className="boton-pago" disabled={librosCarrito.length === 0}>
-                        Continuar compra
-                    </button>
-                </div>
+                    <p className="resumen-nota">El envío se confirmará al finalizar tu compra.</p>
+                    <Boton1
+                        nombreBoton="Continuar comprando"
+                        onClick={() => navigate('/')}
+                    />
+                </aside>
             </div>
         </div>
     )

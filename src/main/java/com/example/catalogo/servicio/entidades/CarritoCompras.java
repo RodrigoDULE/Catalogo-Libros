@@ -2,7 +2,6 @@ package com.example.catalogo.servicio.entidades;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -68,11 +67,13 @@ public class CarritoCompras {
         this.intermedia.add(cantidadTotalLibros);
     }
 
-    public void estaDentroCarrito(Libro libro) {
-        if (intermedia.contains(libro)) {
-            System.out.println("Esta dentro de intermedia");
-        }
-
-        System.out.println("No esta dentro de intermedia");
+    public boolean estaDentroCarrito(Libro libro) {
+        return intermedia.stream().anyMatch(item -> item.getlibroInter().getIdLibro().equals(libro.getIdLibro()));
     }
+
+    public boolean borrarLibro(Libro libro) {
+    return intermedia.removeIf(item ->
+        item.getlibroInter().getIdLibro().equals(libro.getIdLibro())
+    );
+}
 }

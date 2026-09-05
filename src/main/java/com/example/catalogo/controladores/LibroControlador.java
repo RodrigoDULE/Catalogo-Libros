@@ -54,7 +54,7 @@ public class LibroControlador {
     }
 
     @GetMapping("/filtroxautor")
-    public Page<LibroDTO> getMethodName(@RequestParam String nombreAutor, @RequestParam int cantidadLibros) {
+    public Page<LibroDTO> obtenerFiltroxAutor(@RequestParam String nombreAutor, @RequestParam int cantidadLibros) {
         return servicioLibro.recuperaLibrosAutor(nombreAutor, cantidadLibros);
     }
     

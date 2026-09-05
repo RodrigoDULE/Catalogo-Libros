@@ -1,9 +1,5 @@
 package com.example.catalogo.servicio;
 
-import java.util.List;
-import java.util.stream.Collector;
-import java.util.stream.Collectors;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -13,7 +9,7 @@ import com.example.catalogo.dato.RepositorioUsuario;
 import com.example.catalogo.dato.RepositorioUsuarioCarrito;
 import com.example.catalogo.dato.repositorioLibros;
 import com.example.catalogo.dtos.CarritoComprasDTO;
-import com.example.catalogo.dtos.LibroDTO;
+import com.example.catalogo.dtos.UsuarioCarritoDTO;
 import com.example.catalogo.servicio.entidades.CarritoCompras;
 import com.example.catalogo.servicio.entidades.Libro;
 import com.example.catalogo.servicio.entidades.Usuario;
@@ -89,39 +85,70 @@ public class ServicioCarritoCompras {
         intermedia.setSubtotal(entity.cantidadxUnidad(), entity.precioXUnidad());
 
         repositorioUsuarioCarrito.save(intermedia);
-        carritoUsuario.setUsuarioCarrito(intermedia); //solo es prueba
+        carritoUsuario.setUsuarioCarrito(intermedia); // solo es prueba
 
         repositorioCarritoCompras.save(carritoUsuario);
 
         return true;
     }
 
-    public Page<LibroDTO> recuperaLibrosCarrito(String Auth0ID, int paginal, int size){
+    public Page<UsuarioCarritoDTO> recuperaLibrosCarrito(String Auth0ID, int paginal, int size) {
 
-        //recuperamos el usuario
+        // recuperamos el usuario
         Usuario user = repositorioUsuario.findByauth0ID(Auth0ID);
         CarritoCompras car = user.getCarritoCompra();
 
-        //recuperamos todos lo carritos de la tabla intermedia los cuales contendran el id del carrito
+        // recuperamos todos lo carritos de la tabla intermedia los cuales contendran el
+        // id del carrito
         Pageable configuracion = PageRequest.of(paginal, size);
-        Page<UsuarioCarrito> carritoUsuario = repositorioUsuarioCarrito.findByCarritoInterIdCarrito(car.getIdCarrito(), configuracion);
+        Page<UsuarioCarrito> carritoUsuario = repositorioUsuarioCarrito.findByCarritoInterIdCarrito(car.getIdCarrito(),
+                configuracion);
 
-        Page<Libro> disponibles = carritoUsuario.map(libro -> libro.getlibroInter());
+        /*
+         * Page<Libro> disponibles = carritoUsuario.map(libro -> libro.getlibroInter());
+         * 
+         * Page<UsuarioCarritoDTO> librosfrontend = disponibles.map(lib -> {
+         * System.out.println("Libro enviado a la petición: " + lib);
+         * 
+         * return new UsuarioCarritoDTO(
+         * lib.getIdLibro(),
+         * lib.getnomLib(),
+         * lib.getAutorLibro(),
+         * lib.getPrecio()
+         * lib.getImagen(),
+         * lib.getDisponibles(),
+         * );
+         * });
+         */
 
-        Page<LibroDTO> librosfrontend = disponibles.map(lib -> {
-            System.out.println("Libro enviado a la petición: " + lib);
-
-            return new LibroDTO(
-                    lib.getIdLibro(),
-                    lib.getnomLib(),
-                    lib.getAutorLibro(),
-                    lib.getPrecio(),
-                    lib.getImagen(),
-                    lib.getSinopsis(),
-                    lib.getDisponibles());
+        Page<UsuarioCarritoDTO> librosfrontend = carritoUsuario.map(item -> {
+            return new UsuarioCarritoDTO(
+                    item.getlibroInter().getIdLibro(),
+                    item.getlibroInter().getnomLib(),
+                    item.getlibroInter().getAutorLibro(),
+                    item.getlibroInter().getPrecio(),
+                    item.getlibroInter().getImagen(),
+                    item.getlibroInter().getDisponibles(),
+                    item.getCatidadxUnidad(),
+                    item.getSubtotal());
         });
 
         // 4. Retornamos la nueva página
         return librosfrontend;
+    }
+
+    public boolean removerItemCarrito(String Auth0ID, long idLibro) {
+        // recuperamos al usuario
+        Usuario user = repositorioUsuario.findByauth0ID(Auth0ID);
+        Libro lib = repositorioLibros.findByIdLibro(idLibro);
+        CarritoCompras carrito = user.getCarritoCompra();
+
+        if(carrito.borrarLibro(lib)){
+            repositorioCarritoCompras.save(carrito);
+            repositorioUsuarioCarrito.deleteByIdLibroInter(lib);
+            return true;
+        }
+
+        return false;
     }
 }
