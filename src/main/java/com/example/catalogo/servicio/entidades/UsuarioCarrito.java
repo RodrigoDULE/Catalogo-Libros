@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
@@ -17,11 +18,11 @@ public class UsuarioCarrito {
     private long idIntermedia;
 
     @ManyToOne
-    //@Column(name = "carritoInter", nullable = false)
+    @JoinColumn (name = "fk_carrito") //le dice a hibernet, dentro de mi bd, quiero que la columna que funciona como llave foranea sea llamada asi, no importa como se llame
     private CarritoCompras carritoInter;
-
+    
     @ManyToOne
-    //@Column(name = "libroInter", nullable = false)
+    @JoinColumn (name = "fk_libro")
     private Libro libroInter;
 
     @Column(name = "catidadxUnidad", nullable = false)

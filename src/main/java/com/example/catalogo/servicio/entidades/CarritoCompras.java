@@ -2,6 +2,8 @@ package com.example.catalogo.servicio.entidades;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -24,7 +26,11 @@ public class CarritoCompras {
     @Column(name = "Catidad_libros")
     private int cantidadTotalLibros;
 
-    @OneToMany
+    @OneToMany(mappedBy = "carritoInter", cascade = CascadeType.ALL, orphanRemoval = true) // mapeara la clase de la
+                                                                                           // tabla intermedia, la cual
+                                                                                           // usara como tabla
+                                                                                           // intermedia y evitara crear
+                                                                                           // tablas de mas
     private List<UsuarioCarrito> intermedia = new ArrayList<>();
 
     public CarritoCompras() {
@@ -56,7 +62,7 @@ public class CarritoCompras {
     }
 
     public void setCantidadTotalLibros(int cantidadTotalLibros) {
-        this.cantidadTotalLibros = cantidadTotalLibros;
+        this.cantidadTotalLibros += cantidadTotalLibros;
     }
 
     public List<UsuarioCarrito> getUsuarioCarritos() {
@@ -72,8 +78,6 @@ public class CarritoCompras {
     }
 
     public boolean borrarLibro(Libro libro) {
-    return intermedia.removeIf(item ->
-        item.getlibroInter().getIdLibro().equals(libro.getIdLibro())
-    );
-}
+        return intermedia.removeIf(item -> item.getlibroInter().getIdLibro().equals(libro.getIdLibro()));
+    }
 }
