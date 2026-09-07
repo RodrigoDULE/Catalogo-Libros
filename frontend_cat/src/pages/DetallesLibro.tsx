@@ -28,7 +28,8 @@ export function DetallesLibro() {
     const [cantSeleccionado, setCantSeleccionado] = useState(0);
 
     useEffect(() => {
-        if (cantSeleccionado < 1 || seleccionado.disponibles < cantSeleccionado) {
+
+        if (cantSeleccionado < 1) {
             alert("Lo sentimos, selecciona un valor mayor al seleccionado")
             setCantSeleccionado(1);
             return;
@@ -178,6 +179,7 @@ export function DetallesLibro() {
                                 if (estaAutenticado) {
                                     // 2. Si está autenticado, llamamos a la función
                                     // Asegúrate de usar llaves {} si la función espera un objeto
+                                    console.log("Enviando peticion al backend")
                                     const response = await AgregarItemCarrito({
                                         idUsuario: user?.sub || "",
                                         idLibro: seleccionado.id,

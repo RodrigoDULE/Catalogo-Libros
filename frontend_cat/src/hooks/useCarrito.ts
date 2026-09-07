@@ -6,6 +6,8 @@ export function useCarrito(auth0Id: string, pagina: number, size: number) {
   const [items, setItems] = useState<CarritoItemDTO[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  
+  //agregamos este para poder ejecutar el hook cada que la version cambie de valor
   const [version, setVersion] = useState(0);
 
   useEffect(() => {

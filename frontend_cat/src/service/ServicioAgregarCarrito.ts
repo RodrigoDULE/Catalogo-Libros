@@ -19,13 +19,10 @@ export async function RecuperaLibrosCarrito(carrito: {
     pagina: number,
     size:number
 }){
-    const response =await axios.get("http://localhost:8080/api/carritoCompra/recuperaCarrito", {params: carrito})
+    const response =await axios.get("http://localhost:8080/api/carritoCompra/recuperaLibros", {params: carrito})
 
     return response.data;
 }
-
-// ...existing code...
-
 
 export const carritoService = {
   async obtenerItems(auth0Id: string, pagina: number, size: number): Promise<CarritoItemDTO[]> {
@@ -35,7 +32,7 @@ export const carritoService = {
       size 
     });
 
-    const rawItems = response?.content ?? [];
+    const rawItems = response ?? [];
     return CarritoMapper.mapItems(rawItems);
   },
 
