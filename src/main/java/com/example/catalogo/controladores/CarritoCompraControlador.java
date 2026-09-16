@@ -2,7 +2,6 @@ package com.example.catalogo.controladores;
 
 import java.util.List;
 
-import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

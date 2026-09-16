@@ -3,7 +3,6 @@ import '../App.css'
 import { Buscador } from '../components/BarraBuscadora'
 import { Boton1, } from '../components/Buttons'
 import './DetallesLibro.css'
-import { DetallesLibroBack } from '../service/servicioLibros'
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom'
 import { TarjetaLibro } from '../components/Tarjeta'
@@ -13,22 +12,24 @@ import { AgregarItemCarrito } from '../service/ServicioAgregarCarrito'
 import { CantidadProducto } from '../components/BarraBuscadora'
 //usamos el contexto que nos da AUTH0
 import { useAuth0 } from '@auth0/auth0-react'
+import { useDetallesLibro } from '../hooks/useLibro'
 
 export function DetallesLibro() {
     //obtiene el id del libro directamente de la url
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate()
-
-    const [seleccionado, setSeleccionado] = useState<any>(null);
+    const seleccionado = useDetallesLibro(id || "");
 
     const [busqueda, setBusqueda] = useState('');
 
     const [librosAutor, setLibrosAutor] = useState<any[]>([]);
 
-    const [cantSeleccionado, setCantSeleccionado] = useState(0);
+    const [cantSeleccionado, setCantSeleccionado] = useState(1);
+
+
 
     useEffect(() => {
-
+        if (!seleccionado) return;
         if (cantSeleccionado < 1) {
             alert("Lo sentimos, selecciona un valor mayor al seleccionado")
             setCantSeleccionado(1);
@@ -41,21 +42,6 @@ export function DetallesLibro() {
         }
 
     }, [cantSeleccionado, seleccionado])
-
-
-    useEffect(() => {
-        async function recuperaDetallesLibro() {
-            if (!id) return;
-
-            const answer = await DetallesLibroBack(id)
-
-            if (answer) {
-                setSeleccionado(answer)
-            }
-        }
-
-        recuperaDetallesLibro()
-    }, [id]);
 
     //ve si hay usuario autenticado
 

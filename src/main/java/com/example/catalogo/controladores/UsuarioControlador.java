@@ -9,6 +9,9 @@ import com.example.catalogo.servicio.ServicioUsuario;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 
@@ -31,5 +34,11 @@ public class UsuarioControlador {
         System.out.println("Parametro: " + param.rolUsuario()); 
         return servicioUsuario.guardarUsuarioBD(param);
     }
+
+    @GetMapping("/recuperaUsuario")
+    public UsuarioDTO getMethodName(@RequestParam String idUsuario) {
+        return servicioUsuario.recuperaUsuario(idUsuario);
+    }
+    
     
 }

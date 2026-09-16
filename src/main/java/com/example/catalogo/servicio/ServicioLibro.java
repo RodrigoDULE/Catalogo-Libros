@@ -94,4 +94,13 @@ public class ServicioLibro {
         // 4. Retornamos la nueva página
         return librosfrontend;
     }
+
+    public boolean agregaLibroAdmin(LibroDTO entity){
+        if(entity== null) return false;
+
+        Libro nuevo = new Libro(entity.titulo(),entity.autor(), entity.precio(), entity.imaUrl(), entity.sinopsis(), entity.disponibles());
+        repositorioLibros.save(nuevo);
+
+        return true;
+    }
 }

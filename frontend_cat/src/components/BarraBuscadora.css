@@ -12,3 +12,21 @@
     transform: translateY(-3px);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
 }
+
+.barraNumerica{
+    margin-top: 10px;
+    height: 35px;
+    width: 250px;
+    background-color: white;
+    color: black;
+    border: 25px; /*Quita las esquinas feas del html*/
+    border-radius: 50px; /*le da redondes al componente*/
+    border-width: 2px;
+    border-style: solid;
+    border-color: rgb(168, 168, 168);
+}
+
+.barraNumerica:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}

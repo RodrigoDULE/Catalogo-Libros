@@ -28,11 +28,12 @@ export function Buscador({ Enter, textoEntrada, textBusqueda }: BarraBuscadora) 
         />
     )
 }
+
 export function CantidadProducto({textoEntrada, textBusqueda }: cantidadSeleccionado) {
 
     return (
         <input
-            className="barra"
+            className="barraNumerica"
             type="number"
             placeholder="Selecciona una cantidad valida..."
             value={textBusqueda}

@@ -105,4 +105,10 @@ public class LibroControladorIntergationTest {
                 .andExpect(jsonPath("$.content", hasSize(3)))
                 .andExpect(jsonPath("$.content[0].autor").value("Juan"));
     }
+
+    @Test 
+    void AgregarLibroAdministrador(){
+
+
+    }
 }

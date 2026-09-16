@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { recuperaDisponiblesPaginacion, recuperaporCriterio } from "../service/servicioLibros";
-
+import { DetallesLibroBack } from '../service/servicioLibros'
+import { type LibroDTO } from '../models/LibroDTO'
 export function useTodosLibros(paginacion: number, criterio: string) {
     const [libros, setLibros] = useState<any[]>([]);
 
@@ -35,4 +36,29 @@ export function useTodosLibros(paginacion: number, criterio: string) {
 
 
     return libros;
+}
+
+export function useDetallesLibro(id: string){
+    const [seleccionado, setSeleccionado] = useState<any>(null);
+
+    useEffect(() => {
+        async function recuperaDetallesLibro() {
+            if (!id) return;
+
+            const answer = await DetallesLibroBack(id)
+
+            if (answer) {
+                setSeleccionado(answer)
+            }
+        }
+
+        recuperaDetallesLibro()
+    }, [id]);
+
+
+    return seleccionado;
+}
+
+export function AgregarLibro(libro: LibroDTO){
+
 }

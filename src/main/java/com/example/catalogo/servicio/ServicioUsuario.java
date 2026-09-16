@@ -25,4 +25,10 @@ public class ServicioUsuario {
             return false;
         }
     }
+
+    public UsuarioDTO recuperaUsuario(String idUsuario){
+        Usuario user = repositarioUsuario.findByauth0ID(idUsuario);
+
+        return new UsuarioDTO(user.getauth0id(), user.getNombreUsuario(), user.getCorreoElectronico(), user.getRolUsuario());
+    }
 }

@@ -1,7 +1,7 @@
 package com.example.catalogo.serviciotest;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
 import java.util.List;
@@ -76,6 +76,15 @@ public class ServicioLibrosTest {
 
         //then
         assertEquals(0, libro.getSize());
+    }
+
+    @Test 
+    void agregarLibroAdministrador(){
+        LibroDTO nuevo = new LibroDTO(null, "Romeo y JUlieta", "Perez", 10," null", "Un dia se casaron y vivieron felices para siempre", 10);
+
+        boolean agregado = servLibros.agregaLibroAdmin(nuevo);
+
+        assertTrue(agregado);
     }
 
     

@@ -12,6 +12,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.catalogo.dtos.LibroDTO;
 import com.example.catalogo.servicio.ServicioLibro;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 @RestController //regresa unicamente formato JSON 
 @RequestMapping("/api/controladorLibros")
@@ -56,6 +59,11 @@ public class LibroControlador {
     @GetMapping("/filtroxautor")
     public Page<LibroDTO> obtenerFiltroxAutor(@RequestParam String nombreAutor, @RequestParam int cantidadLibros) {
         return servicioLibro.recuperaLibrosAutor(nombreAutor, cantidadLibros);
+    }
+    
+    @PostMapping("/agregarLibroAdmin")
+    public boolean postMethodName(@RequestBody LibroDTO entity) {
+        return servicioLibro.agregaLibroAdmin(entity);
     }
     
     

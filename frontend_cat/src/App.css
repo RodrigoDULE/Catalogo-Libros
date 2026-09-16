@@ -62,9 +62,19 @@
 /*Codigo generado por la IA*/
 main {
   width: 100%;
-  max-width: 1400px;
+  max-width: none;
   margin: 0 auto;
   padding: 20px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.pantalla-principal {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 25%);
+  gap: 24px;
+  align-items: start;
 }
 
 .grid-libros {
@@ -228,15 +238,28 @@ main {
 
 .contenedor-prin {
   align-items: center;
-    background-color: rgb(219, 224, 206);
-    border: 1px solid rgba(54, 50, 54, 0.1);
-    border-radius: 16px;
-    display: flex;
-    gap: 14px;
-    margin: 0 auto 48px;
-    max-width: 1120px;
-    padding: 16px 20px;
-    box-shadow: 0 10px 24px rgba(54, 50, 54, 0.08);
+  background-color: rgb(219, 224, 206);
+  border: 1px solid rgba(54, 50, 54, 0.1);
+  border-radius: 16px;
+  display: flex;
+  gap: 14px;
+  margin: 0 auto 48px;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 16px 20px;
+  box-shadow: 0 10px 24px rgba(54, 50, 54, 0.08);
+}
+
+@media (max-width: 800px) {
+  .pantalla-principal {
+    grid-template-columns: 1fr;
+  }
+
+  .contenedor-prin {
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
 }
 
 .img-login {
@@ -250,12 +273,12 @@ main {
   /*empuja todo lo demas a la derecha*/
 }
 
-.img-login:hover{
+.img-login:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
 }
 
-.img-fav{
+.img-fav {
   border-radius: 50%;
   object-fit: cover;
   left: 150px;
@@ -264,7 +287,7 @@ main {
   justify-content: center;
 }
 
-.img-fav:hover{
+.img-fav:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
 }
@@ -282,4 +305,13 @@ main {
 .parrafo:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.pantalla-principal {
+  display: flex;
+}
+
+.contenedor-todoo{
+  width: 100%;
+  height: auto;
 }

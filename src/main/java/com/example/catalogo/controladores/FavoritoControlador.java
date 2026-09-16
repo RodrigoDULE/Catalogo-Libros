@@ -37,7 +37,6 @@ public class FavoritoControlador {
 
     @GetMapping("/recupera")
     public List<LibroDTO> recuperaFavoritos(@RequestParam("auth0ID") String cliente) {
-        // TODO: process POST request
         System.out.println("Email del cliente: " + cliente);
         return servicioFavorito.recuperaFavoritos(cliente);
     }

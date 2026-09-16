@@ -19,7 +19,7 @@ import com.example.catalogo.servicio.entidades.UsuarioCarrito;
 public class ServicioCarritoCompras {
     private final RepositorioCarritoCompras repositorioCarritoCompras;
     private final RepositorioUsuario repositorioUsuario;
-    private final RepositorioUsuarioCarrito repositorioUsuarioCarrito;
+    //private final RepositorioUsuarioCarrito repositorioUsuarioCarrito;
     private final repositorioLibros repositorioLibros;
 
     public ServicioCarritoCompras(RepositorioCarritoCompras repositorioCarritoCompras,
@@ -28,7 +28,7 @@ public class ServicioCarritoCompras {
             repositorioLibros repositorioLibros) {
         this.repositorioCarritoCompras = repositorioCarritoCompras;
         this.repositorioUsuario = repositorioUsuario;
-        this.repositorioUsuarioCarrito = repositorioUsuarioCarrito;
+        //this.repositorioUsuarioCarrito = repositorioUsuarioCarrito;
         this.repositorioLibros = repositorioLibros;
     }
 

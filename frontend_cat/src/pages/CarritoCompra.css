@@ -1,5 +1,6 @@
 .contenedor-prodCarrito {
     display: flex;
+    justify-content: center;
 
     .contenedor-principal-carrito {
         min-height: 100vh;
