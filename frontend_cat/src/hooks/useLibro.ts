@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { recuperaDisponiblesPaginacion, recuperaporCriterio } from "../service/servicioLibros";
+import { agregarLibroAdministrador, recuperaDisponiblesPaginacion, recuperaporCriterio } from "../service/servicioLibros";
 import { DetallesLibroBack } from '../service/servicioLibros'
 import { type LibroDTO } from '../models/LibroDTO'
 export function useTodosLibros(paginacion: number, criterio: string) {
@@ -59,6 +59,6 @@ export function useDetallesLibro(id: string){
     return seleccionado;
 }
 
-export function AgregarLibro(libro: LibroDTO){
-
+export async function addLibroAdmin(libro: LibroDTO) {
+    return agregarLibroAdministrador(libro);
 }

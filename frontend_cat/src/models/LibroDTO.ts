@@ -1,9 +1,8 @@
 export type LibroDTO = {
-    idLibro: string
-    tituloLibro: string
+    titulo: string
     autor: string
     precio: number
-    imgrl: string
+    imaUrl: string
     sinopsis: string
     disponibles: number
 }

@@ -36,7 +36,7 @@ export const TarjetaLibro = ({ onClick, precio, nombreLibro, imagen, autor, nume
     }
 
     return (
-        <div className={colorTerjeta()} onClick={onClick}> {/*podemos dar click sobre la tarjeta*/}
+        <div className={colorTerjeta()} onClick={onClick} > {/*podemos dar click sobre la tarjeta*/}
             <img src={imagen} className="imagen" />
             <div className="info-libro">
                 <h3 className="nombre-libro">{nombreLibro}</h3>

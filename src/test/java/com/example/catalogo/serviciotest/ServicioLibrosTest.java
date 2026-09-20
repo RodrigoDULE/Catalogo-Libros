@@ -17,6 +17,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
 import com.example.catalogo.dato.repositorioLibros;
+import com.example.catalogo.dtos.LibroAgregarAdmin;
 import com.example.catalogo.dtos.LibroDTO;
 import com.example.catalogo.servicio.ServicioLibro;
 import com.example.catalogo.servicio.entidades.Libro;
@@ -80,7 +81,7 @@ public class ServicioLibrosTest {
 
     @Test 
     void agregarLibroAdministrador(){
-        LibroDTO nuevo = new LibroDTO(null, "Romeo y JUlieta", "Perez", 10," null", "Un dia se casaron y vivieron felices para siempre", 10);
+        LibroAgregarAdmin nuevo = new LibroAgregarAdmin("Romeo y JUlieta", "Perez", 10," null", "Un dia se casaron y vivieron felices para siempre", 10);
 
         boolean agregado = servLibros.agregaLibroAdmin(nuevo);
 

@@ -1,4 +1,5 @@
 import axios from 'axios'
+import type { LibroDTO } from '../models/LibroDTO';
 
 export async function recuperaDisponiblesPaginacion(pagina: {
     numeroPagina: number
@@ -50,4 +51,10 @@ export async function librosPorAutor(Autor:{
     
     const res = await axios.get("http://localhost:8080/api/controladorLibros/filtroxautor", {params: Autor})
     return res.data;
+}
+
+export async function agregarLibroAdministrador(Libro:LibroDTO) {
+    const response = await axios.post("http://localhost:8080/api/controladorLibros/agregarLibroAdmin", Libro);
+
+    return response.data;
 }

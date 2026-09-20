@@ -26,11 +26,9 @@ public class CarritoCompras {
     @Column(name = "Catidad_libros")
     private int cantidadTotalLibros;
 
-    @OneToMany(mappedBy = "carritoInter", cascade = CascadeType.ALL, orphanRemoval = true) // mapeara la clase de la
-                                                                                           // tabla intermedia, la cual
-                                                                                           // usara como tabla
-                                                                                           // intermedia y evitara crear
-                                                                                           // tablas de mas
+    // mapeara la clase de la tabla intermedia, la cual usara como tabla intermedia y evitara crear tablas de mas
+    @OneToMany(mappedBy = "carritoInter", cascade = CascadeType.ALL, orphanRemoval = true) 
+
     private List<UsuarioCarrito> intermedia = new ArrayList<>();
 
     public CarritoCompras() {

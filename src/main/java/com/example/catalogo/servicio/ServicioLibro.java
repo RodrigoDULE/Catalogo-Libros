@@ -10,6 +10,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import com.example.catalogo.dato.repositorioLibros;
+import com.example.catalogo.dtos.LibroAgregarAdmin;
 import com.example.catalogo.dtos.LibroDTO;
 import com.example.catalogo.servicio.entidades.Libro;
 
@@ -95,7 +96,7 @@ public class ServicioLibro {
         return librosfrontend;
     }
 
-    public boolean agregaLibroAdmin(LibroDTO entity){
+    public boolean agregaLibroAdmin(LibroAgregarAdmin entity){
         if(entity== null) return false;
 
         Libro nuevo = new Libro(entity.titulo(),entity.autor(), entity.precio(), entity.imaUrl(), entity.sinopsis(), entity.disponibles());
