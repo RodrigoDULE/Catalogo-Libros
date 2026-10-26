@@ -1,4 +1,4 @@
-import './App.css'
+import './App2.css'
 import { Buscador } from './components/BarraBuscadora'
 import { useEffect, useState } from 'react';
 import { TarjetaLibro } from './components/Tarjeta'
@@ -84,10 +84,15 @@ export function App() {
 
     if (isAuthenticated && user) {
       return (<>
-        <p>Bienvenido {user.email}</p>
+        {/*<p>Bienvenido {user.email}</p>*/}
         { /*<h1>User Profile</h1>
 
         <pre>{JSON.stringify(user, null, 2)}</pre>*/}
+        {/* Aquí muestras la foto de perfil */}
+        <img
+          src={user?.picture || "https://via.placeholder.com/40"}
+          className="usuario_loggeado "
+        />
 
         <Boton1 onClick={() => logout()} nombreBoton="Salir" />
       </>);
@@ -122,58 +127,76 @@ export function App() {
         {/* === PANTALLA PRINCIPAL === */}
         {/* Le decimos que dibuje TODO esto cuando la URL sea "/" */}
         <Route path="/" element={
-          <>
-            <div className="pantalla-principal">
-              {Identificador()}
+          <div className="raiz-imagen">
 
+
+            {/*barra de busqueda */}
+            <div className="contenedor-barra"> 
+
+              <div className="acciones-cabecera">
+                <div className="marca-libreria">
+                  <span>Rodrigo Duque</span>
+                  <small>CATÁLOGO DE LIBROS</small>
+                </div>
+                {usuarioExistente()}
+
+                <img src={favoritos} className="img-fav" onClick={() => {
+                  if (isAuthenticated && user) {
+                    navigate("/favoritos")
+                  } else {
+                    alert("Registrate para entrar en este apartado...")
+                  }
+                }} />
+
+                <img src={carritoCompra} className="img-fav" onClick={() => {
+                  if (isAuthenticated && user) {
+                    navigate("/carritoCompra")
+                  } else {
+                    alert("Registrate para entrar en este apartado...")
+                  }
+                }} />
+              </div>
+
+              <div>
+                <Buscador
+                  textBusqueda={busqueda}
+                  textoEntrada={setBusqueda}
+                  Enter={async () => {
+                    setCriterio(busqueda)
+                  }}
+                />
+
+                <Boton1
+                  nombreBoton="Buscador"
+                  onClick={async () => {
+                    setCriterio(busqueda)
+                  }}
+                />
+              </div>
+
+
+
+            </div>
+
+            <div className="contenedor-libro-panel-administrador">
+              {Identificador()}
               <div className="contenedor-todoo">
 
-                <div className="contenedor-prin">
-
-                  <div style={{ marginRight: 'auto', color: 'black' }}>
-                    {usuarioExistente()}
-                  </div>
-
-                  <Buscador
-                    textBusqueda={busqueda}
-                    textoEntrada={setBusqueda}
-                    Enter={async () => {
-                      setCriterio(busqueda)
-                    }}
-                  />
-
-                  <Boton1
-                    nombreBoton="Buscador"
-                    onClick={async () => {
-                      setCriterio(busqueda)
-                    }}
-                  />
-                  <img src={favoritos} className="img-fav" onClick={() => {
-                    if (isAuthenticated && user) {
-                      navigate("/favoritos")
-                    } else {
-                      alert("Registrate para entrar en este apartado...")
-                    }
-                  }} />
-
-                  <img src={carritoCompra} className="img-fav" onClick={() => {
-                    if (isAuthenticated && user) {
-                      navigate("/carritoCompra")
-                    } else {
-                      alert("Registrate para entrar en este apartado...")
-                    }
-                  }} />
-
-                </div>
+                <header className="encabezado-coleccion">
+                  <span className="etiqueta-coleccion">UN LUGAR PARA CADA HISTORIA</span>
+                  <h1>Encuentra tu próxima lectura</h1>
+                  <p>Explora nuestra colección y déjate llevar por una nueva historia.</p>
+                </header>
 
                 <div className="grid-libros">
                   {libros?.map((libro) => (
                     <TarjetaLibro
                       numeroDisponible={libro.disponibles}
-                      key={libro.id}
+                      key={libro.idLibro}
                       precio={libro.precio}
+                      stockDisponible={libro.disponibles}
                       // Aquí navegas a los detalles del libro
-                      onClick={() => navigate('/libros/' + libro.id)}
+                      onClick={() => navigate('/libros/' + libro.idLibro)}
                       nombreLibro={libro.titulo}
                       imagen={libro.imaUrl}
                       autor={libro.autor}
@@ -199,7 +222,7 @@ export function App() {
               </div>
 
             </div>
-          </>
+          </div>
 
         } />
 

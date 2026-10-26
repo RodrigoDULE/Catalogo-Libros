@@ -1,7 +1,7 @@
 package com.example.catalogo.dtos;
 
 public record LibroDTO(
-    Long id,
+    Long idLibro,
     String titulo,
     String autor,
     double precio,

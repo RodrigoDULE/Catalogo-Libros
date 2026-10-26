@@ -47,19 +47,19 @@ export function CarritoCompra() {
     }
 
     return (
-        <div className="contenedor-principal-carrito">
+        <main className="contenedor-principal-carrito">
 
-            <div className="contenedor-barra-busqueda">
-                <p className="parrafo" onClick={() => navigate('/')}> Mi Sitio Web </p>
-
+            <div className="cabecera-carrito">
+                <button className="marca-carrito" onClick={() => navigate('/')} type="button">
+                    <span>Librería &amp; Co.</span>
+                    <small>CATÁLOGO DE LIBROS</small>
+                </button>
 
                 <Buscador
                     textBusqueda={busqueda}
                     textoEntrada={setBusqueda}
-
                     Enter={() => {
-                        navigate('/', { state: { busqueda } }) /*Nos posisionamos en la vista principal de la pagina */
-
+                        navigate('/', { state: { busqueda } })
                     }}
                 />
 
@@ -71,9 +71,9 @@ export function CarritoCompra() {
 
             <div className="carrito-encabezado">
                 <div>
-                    <span className="carrito-etiqueta">Resumen de compra</span>
+                    <span className="carrito-etiqueta">TU SELECCIÓN PERSONAL</span>
                     <h1>Tu carrito</h1>
-                    <p>Revisa tus libros antes de continuar.</p>
+                    <p>Revisa tus libros antes de continuar con tu compra.</p>
                 </div>
                 <span className="carrito-contador">{cantidadTotal} {cantidadTotal === 1 ? 'artículo' : 'artículos'}</span>
             </div>
@@ -94,7 +94,7 @@ export function CarritoCompra() {
                     )}
                     {!loading && !error && items.map(lib => (
                         <TarjetaCarrito
-                            key={lib.id}
+                            key={lib.idLibro}
                             imagen={lib.imagen}
                             titulo={lib.titulo}
                             autor={lib.autor}
@@ -102,7 +102,7 @@ export function CarritoCompra() {
                             disponibles={lib.disponibles}
                             cantidadSeleccionada={lib.cantidadSeleccionada}
                             subtotal={lib.subtotal}
-                            borra={() => borra(lib.id)}
+                            borra={() => borra(lib.idLibro)}
                         />
                     ))}
                 </section>
@@ -132,6 +132,6 @@ export function CarritoCompra() {
                     />
                 </aside>
             </div>
-        </div>
+        </main>
     )
 }

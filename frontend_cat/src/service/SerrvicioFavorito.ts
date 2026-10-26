@@ -1,4 +1,5 @@
  import axios from 'axios'
+ import { mapearLibro } from '../mappers/LibroMapper'
 
 export function AgregarLibFavorito(LibroDTO: {
     idLibroAgregar: string
@@ -27,4 +28,20 @@ export async function borraLibroFavorito(LibroDTO:{
          {params: LibroDTO})
 
     return response.data;
+}
+
+//implementacion de mapper en este servicio
+
+export const mappearLibrosfavoritos = {
+    async mapearLibro(auth0ID: string){
+        console.log("Enviando peticion de recuperar libros al back")
+        const response = await recuperaFavortios({auth0ID});
+
+        response.map((ddsf: any) => {
+            console.log("La respuesta del bakc es: " + ddsf);
+        })
+
+        const elementos = response ?? [];
+        return mapearLibro.mappearItems(elementos);
+    }
 }

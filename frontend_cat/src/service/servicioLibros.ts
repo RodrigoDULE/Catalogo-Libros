@@ -1,5 +1,6 @@
 import axios from 'axios'
 import type { LibroDTO } from '../models/LibroDTO';
+import {mapearLibro} from '../mappers/LibroMapper'
 
 export async function recuperaDisponiblesPaginacion(pagina: {
     numeroPagina: number
@@ -40,7 +41,7 @@ export async function DetallesLibroBack(id: string){
 
         return detalleLibro.data;
     } catch (error) {
-        alert("ubo un error en la recuperacion de detalles del Libro con ID: " + id +", "+ error)
+        alert("Hubo un error en la recuperacion de detalles del Libro con ID: " + id +", "+ error)
     }
 }
 
@@ -58,3 +59,43 @@ export async function agregarLibroAdministrador(Libro:LibroDTO) {
 
     return response.data;
 }
+
+export const mappearLibrosDTO = {
+
+    async recuperaLibrosDTO(numeroPagina: number, numeroLibros: number) {
+        const response = await recuperaDisponiblesPaginacion({numeroPagina, numeroLibros});
+        
+        const elementos = response ?? [];
+        return mapearLibro.mappearItems(elementos.content);
+    },
+
+    async recuperaLibrosCriterioDTO(criterio: string){
+        const response = await recuperaporCriterio(criterio);
+
+        const elementos = response ?? [];
+        return mapearLibro.mappearItems(elementos);
+    },
+    
+    async recuperaDetallesLibroDTO(id: string){
+        if(id == null){
+            alert("Lo sentimos, el id del libro seleccionado no es valido.")
+            return;
+        }
+        const response = await DetallesLibroBack(id);
+        
+        const libroDatelle = response ?? [];
+        return mapearLibro.LibroMapper(libroDatelle);
+    },
+
+    async recuperaXAutor(nombreAutor: string){
+        if(nombreAutor == "" || nombreAutor == null){
+            return;
+        }
+        
+        const response = await librosPorAutor({ nombreAutor: nombreAutor, cantidadLibros: 3 });
+        
+        const elementos = response ?? [];
+        return mapearLibro.mappearItems(elementos.content);
+
+    }
+};

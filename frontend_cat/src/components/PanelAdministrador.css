@@ -4,30 +4,30 @@
     height: auto;
     background-color: rgb(255, 255, 255);
     box-sizing: border-box;
-
     padding: 12px;
-    border-width: 2px;
-    border-style: solid;
-    /* ¡Indispensable para que border-color se vea! */
-    border-color: rgb(247, 220, 180);
+    border: 1px solid #d267fc56;
+    box-shadow: 1px solid rgba(0, 0, 0, 0.178);
+
 }
 
 .panel-informacion {
     border: 50px;
     border-radius: 5px;
-    background-color: rgb(236, 236, 236);
+    background-color: rgba(80, 4, 110, 0.178);
     margin-top: 20px;
     padding: 12px;
+    border: 1px solid #d267fc56;
 }
 
 .boton-agregar-libro {
     border: 50px;
-    border-radius: 50px;
+    border-radius: 5px;
     height: 30px;
-    width: 80px;
-    background-color: rgb(247, 148, 0);
+    width: 100%;
+    background-color: rgb(86, 18, 112);
     border-color: aqua;
-    color: black;
+    margin-top: 10px;
+    color: rgb(253, 253, 253);
 }
 
 

@@ -13,7 +13,7 @@ import { CantidadProducto } from '../components/BarraBuscadora'
 //usamos el contexto que nos da AUTH0
 import { useAuth0 } from '@auth0/auth0-react'
 import { useDetallesLibro } from '../hooks/useLibro'
-
+import {mappearLibrosDTO} from '../service/servicioLibros'
 export function DetallesLibro() {
     //obtiene el id del libro directamente de la url
     const { id } = useParams<{ id: string }>();
@@ -49,13 +49,10 @@ export function DetallesLibro() {
         if (!seleccionado?.autor) return;
 
         async function encuentraRecomendados() {
-            const respuesta = await librosPorAutor({
-                nombreAutor: seleccionado.autor,
-                cantidadLibros: 3
-            });
+            const respuesta = await mappearLibrosDTO.recuperaXAutor(seleccionado.autor);
 
             if (respuesta) {
-                setLibrosAutor(respuesta.content);
+                setLibrosAutor(respuesta);
             }
         }
 
@@ -79,7 +76,10 @@ export function DetallesLibro() {
         <div className="pagina-detalles">
 
             <div className="contenedor-barra-busqueda">
-                <p className="parrafo" onClick={() => navigate('/')}> Mi Sitio Web </p>
+                <button className="marca-detalles" onClick={() => navigate('/')} type="button">
+                    <span>Librería &amp; Co.</span>
+                    <small>CATÁLOGO DE LIBROS</small>
+                </button>
 
 
                 <Buscador
@@ -116,7 +116,8 @@ export function DetallesLibro() {
 
                     <div className="tarjeta-botones">
                         <p className="texto-compra">Disponible para compra</p>
-                        <p className="total-detalle">Total: ${seleccionado.precio} MXN</p>
+                        <p className="total-detalle">Precio por unidad</p>
+                        <p className="precio-compra">${seleccionado.precio} MXN</p>
                         <Boton1
                             nombreBoton="Agregar a Favorito"
                             onClick={async () => {
@@ -127,7 +128,7 @@ export function DetallesLibro() {
                                     // 2. Si está autenticado, llamamos a la función
                                     // Asegúrate de usar llaves {} si la función espera un objeto
                                     const response = AgregarLibFavorito({
-                                        idLibroAgregar: seleccionado.id, // Usa ':' en lugar de '='
+                                        idLibroAgregar: seleccionado.idLibro, // Usa ':' en lugar de '='
                                         auth0ID: user?.sub || ""
                                     });
 
@@ -145,14 +146,15 @@ export function DetallesLibro() {
                             }}
                         />
 
-                        <div>
+                        <div className="control-cantidad">
+                            <p className="etiqueta-cantidad">Cantidad</p>
 
                             <CantidadProducto
                                 textBusqueda={cantSeleccionado}
                                 textoEntrada={setCantSeleccionado}
                             />
 
-                            <p>Cantidad disponible dentro de stock {seleccionado.disponibles}</p>
+                            <p className="stock-disponible">{seleccionado.disponibles} disponibles</p>
                         </div>
 
 
@@ -168,7 +170,7 @@ export function DetallesLibro() {
                                     console.log("Enviando peticion al backend")
                                     const response = await AgregarItemCarrito({
                                         idUsuario: user?.sub || "",
-                                        idLibro: seleccionado.id,
+                                        idLibro: seleccionado.idLibro,
                                         cantidadxUnidad: cantSeleccionado,
                                         precioXUnidad: seleccionado.precio
                                     });
@@ -192,13 +194,14 @@ export function DetallesLibro() {
 
             {seleccionado && (
                 <>
-                    < section className="seccion-sinopsis">
+                    <section className="seccion-sinopsis">
                         <h2>Sinopsis</h2>
                         <p>{seleccionado.sinopsis}</p>
                     </section>
 
                     <section className="mas-libros">
-                        <h2>Conoce mas de: {seleccionado.autor}</h2>
+                        <span className="etiqueta-detalle">SIGUE EXPLORANDO</span>
+                        <h2>Más libros de {seleccionado.autor}</h2>
 
                         <div className="grid-libros">
 
@@ -207,8 +210,9 @@ export function DetallesLibro() {
                                     numeroDisponible={libro.disponibles}
                                     key={libro.id}
                                     precio={libro.precio}
+                                    stockDisponible={libro.disponibles}
                                     // Aquí navegas a los detalles del libro
-                                    onClick={() => navigate('/libros/' + libro.id)}
+                                    onClick={() => navigate('/libros/' + libro.idLibro)}
                                     nombreLibro={libro.titulo}
                                     imagen={libro.imaUrl}
                                     autor={libro.autor}

@@ -57,8 +57,6 @@
 }
 
 
-
-
 /*Codigo generado por la IA*/
 main {
   width: 100%;
@@ -71,7 +69,6 @@ main {
 
 .pantalla-principal {
   width: 100%;
-  display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 25%);
   gap: 24px;
   align-items: start;
