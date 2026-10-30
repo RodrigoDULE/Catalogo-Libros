@@ -31,7 +31,7 @@ public class LibroControlador {
         this.servicioLibro = servicioLibro;
     }
 
-    @GetMapping
+    @GetMapping("/api/publica/todos")
     public Page<LibroDTO> obtenerLibros(@RequestParam int numeroPagina, @RequestParam int numeroLibros) {
 
         System.out.println("numero pagina: " + numeroPagina);
@@ -43,7 +43,7 @@ public class LibroControlador {
 
     }
 
-    @GetMapping("/buscar")
+    @GetMapping("/api/publica/buscar")
     public List<LibroDTO> obtenerLibrosporCriterio(@RequestParam("criterio") String criterio) {
         System.out.println("Criterio: " + criterio + " recibido.");
         List<LibroDTO> libDispon = servicioLibro.encuentraPorCriterio(criterio);
@@ -51,12 +51,12 @@ public class LibroControlador {
         return libDispon;
     }
 
-    @GetMapping("/seleccionado")
+    @GetMapping("/api/publica/seleccionado")
     public LibroDTO obtenerDetallesLibro(@RequestParam("idLibro") String id) {
         return servicioLibro.encuentraDetallesLibro(Long.parseLong(id));
     }
 
-    @GetMapping("/filtroxautor")
+    @GetMapping("/api/publica/filtroxautor")
     public Page<LibroDTO> obtenerFiltroxAutor(@RequestParam String nombreAutor, @RequestParam int cantidadLibros) {
         return servicioLibro.recuperaLibrosAutor(nombreAutor, cantidadLibros);
     }

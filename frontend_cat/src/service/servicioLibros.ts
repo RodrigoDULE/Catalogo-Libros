@@ -8,7 +8,7 @@ export async function recuperaDisponiblesPaginacion(pagina: {
 }
 ) {
     try {
-        const lisbrosRes = axios.get("http://localhost:8080/api/controladorLibros", {params: pagina});
+        const lisbrosRes = axios.get("http://localhost:8080/api/controladorLibros/api/publica/todos", {params: pagina});
 
         return (await lisbrosRes).data;
     } catch (error) {
@@ -18,7 +18,7 @@ export async function recuperaDisponiblesPaginacion(pagina: {
 
 export async function recuperaporCriterio(criterio: string) {
     try {
-        const respuesta = await axios.get("http://localhost:8080/api/controladorLibros/buscar", {
+        const respuesta = await axios.get("http://localhost:8080/api/controladorLibros/api/publica/buscar", {
             params: {
                 criterio: criterio
             }
@@ -33,7 +33,7 @@ export async function recuperaporCriterio(criterio: string) {
 
 export async function DetallesLibroBack(id: string){
     try {
-        const detalleLibro = await axios.get("http://localhost:8080/api/controladorLibros/seleccionado", {
+        const detalleLibro = await axios.get("http://localhost:8080/api/controladorLibros/api/publica/seleccionado", {
             params: {
                 idLibro: id
             }
@@ -50,7 +50,7 @@ export async function librosPorAutor(Autor:{
     cantidadLibros: number;
 }) {
     
-    const res = await axios.get("http://localhost:8080/api/controladorLibros/filtroxautor", {params: Autor})
+    const res = await axios.get("http://localhost:8080/api/controladorLibros/api/publica/filtroxautor", {params: Autor})
     return res.data;
 }
 
