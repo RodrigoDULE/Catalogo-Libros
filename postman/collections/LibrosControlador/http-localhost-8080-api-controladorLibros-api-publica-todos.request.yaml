@@ -1,0 +1,15 @@
+$kind: http-request
+name: http://localhost:8080/api/controladorLibros/api/publica/todos
+description: ""
+url: http://localhost:8080/api/controladorLibros/api/publica/todos?numeroPagina=0&numeroLibros=10
+method: GET
+queryParams:
+  - key: numeroPagina
+    value: "0"
+    disabled: false
+    description: ""
+  - key: numeroLibros
+    value: "10"
+    disabled: false
+    description: ""
+order: 1000

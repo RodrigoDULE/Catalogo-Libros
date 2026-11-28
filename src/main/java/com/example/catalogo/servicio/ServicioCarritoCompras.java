@@ -35,6 +35,10 @@ public class ServicioCarritoCompras {
     public boolean agregaItemCarrito(CarritoComprasDTO itemCarrito) {
         // recuperamos al usuario, recuperamos el libro
         Usuario user = repositorioUsuario.findByauth0ID(itemCarrito.idUsuario());
+        //Optional es como una caja, puede o no contener datos dentro de ella, en este caso, si contiene el dato se guarda dentro de la variable usuario,
+        //.orElse hace que se guarde un valor nulo si no contiene nada dentro, la IA me recomendaba usar .orElseThrow pero eso unicamente lanza la esception,
+        //Y no pasa dentro de las condiciones como if(user == null) porque nunca la variable tomara null como valor 
+        
         Libro libro = repositorioLibros.findByIdLibro(itemCarrito.idLibro());
         CarritoCompras carrito = user.getCarritoCompra();
 

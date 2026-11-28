@@ -20,8 +20,9 @@ export async function recuperaporCriterio(criterio: string) {
     try {
         const respuesta = await axios.get("http://localhost:8080/api/controladorLibros/api/publica/buscar", {
             params: {
-                criterio: criterio
+                criterio: criterio,
             }
+
         });
 
         return respuesta.data;
@@ -33,6 +34,7 @@ export async function recuperaporCriterio(criterio: string) {
 
 export async function DetallesLibroBack(id: string){
     try {
+
         const detalleLibro = await axios.get("http://localhost:8080/api/controladorLibros/api/publica/seleccionado", {
             params: {
                 idLibro: id
@@ -49,13 +51,19 @@ export async function librosPorAutor(Autor:{
     nombreAutor: string
     cantidadLibros: number;
 }) {
-    
+
     const res = await axios.get("http://localhost:8080/api/controladorLibros/api/publica/filtroxautor", {params: Autor})
     return res.data;
 }
 
-export async function agregarLibroAdministrador(Libro:LibroDTO) {
-    const response = await axios.post("http://localhost:8080/api/controladorLibros/agregarLibroAdmin", Libro);
+
+//necesitamos agregarle logica de administrador
+export async function agregarLibroAdministrador(Libro: LibroDTO, accessToken: string) {
+    const response = await axios.post(
+        "http://localhost:8080/api/controladorLibros/agregarLibroAdmin",
+        Libro,
+        { headers: { Authorization: `Bearer ${accessToken}` } }
+    );
 
     return response.data;
 }
@@ -64,7 +72,7 @@ export const mappearLibrosDTO = {
 
     async recuperaLibrosDTO(numeroPagina: number, numeroLibros: number) {
         const response = await recuperaDisponiblesPaginacion({numeroPagina, numeroLibros});
-        
+
         const elementos = response ?? [];
         return mapearLibro.mappearItems(elementos.content);
     },
@@ -75,14 +83,14 @@ export const mappearLibrosDTO = {
         const elementos = response ?? [];
         return mapearLibro.mappearItems(elementos);
     },
-    
+
     async recuperaDetallesLibroDTO(id: string){
         if(id == null){
             alert("Lo sentimos, el id del libro seleccionado no es valido.")
             return;
         }
         const response = await DetallesLibroBack(id);
-        
+
         const libroDatelle = response ?? [];
         return mapearLibro.LibroMapper(libroDatelle);
     },
@@ -91,9 +99,9 @@ export const mappearLibrosDTO = {
         if(nombreAutor == "" || nombreAutor == null){
             return;
         }
-        
+
         const response = await librosPorAutor({ nombreAutor: nombreAutor, cantidadLibros: 3 });
-        
+
         const elementos = response ?? [];
         return mapearLibro.mappearItems(elementos.content);
 

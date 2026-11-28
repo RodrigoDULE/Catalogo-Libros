@@ -3,14 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth0 } from '@auth0/auth0-react';
 import { Buscador } from '../components/BarraBuscadora'
 import { Boton1 } from '../components/Buttons'
-import { useCarrito } from '../hooks/useCarrito'
+import { useAgregarCarrito, useCarrito } from '../hooks/useCarrito'
 import { TarjetaCarrito } from '../components/Tarjeta'
-import { borraItemCarrito } from '../service/ServicioAgregarCarrito'
 import './CarritoCompra.css'
 import '../App.css'
 
 
 export function CarritoCompra() {
+
+    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
     const navigate = useNavigate()
     const { isAuthenticated, user } = useAuth0();
     const [busqueda, setBusqueda] = useState("")
@@ -19,32 +20,17 @@ export function CarritoCompra() {
         navigate("/")
     }
 
+
     if (!isAuthenticated) {
         navigate("/")
     }
 
+    const { useEliminarItemCarrito } = useAgregarCarrito();
     const { items, total, loading, error, recargar } = useCarrito(user?.sub || "", 0, 10);
     const cantidadTotal = items.reduce((cantidad, item) => cantidad + item.cantidadSeleccionada, 0);
     const formatoMoneda = (valor: number) =>
         new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(valor);
 
-    //NOTA: usar {} y () son completamente diferentes, con las llaves estamos abriendo codigo, lo cual no retorna nada si no se codifica de forma explicaita
-    //los parentesis hacen el retorno implicito, es decir le dice a JS evalua lo que hay deentro del parentesis y devuelvelo inmediatamente
-    async function borra(idLibro: number) {
-
-        console.log("el id del libro es: " + idLibro)
-        const response = await borraItemCarrito({
-            Auth0ID: user?.sub || "",
-            idLibro: idLibro
-        })
-
-        if (response) {
-            recargar()
-            alert("Libro borrado correctamente de carrito")
-        } else {
-            alert("ERROR: No se pudo borrar el libro del carrito")
-        }
-    }
 
     return (
         <main className="contenedor-principal-carrito">
@@ -102,7 +88,11 @@ export function CarritoCompra() {
                             disponibles={lib.disponibles}
                             cantidadSeleccionada={lib.cantidadSeleccionada}
                             subtotal={lib.subtotal}
-                            borra={() => borra(lib.idLibro)}
+                            borra={async() => {
+                                useEliminarItemCarrito(lib.idLibro)
+                                await sleep(90); //espere hasta que el proceso de eliminar libro se complete
+                                recargar()}}
+                           // borra={() => borra(lib.idLibro)}
                         />
                     ))}
                 </section>

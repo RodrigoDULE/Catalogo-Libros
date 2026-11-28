@@ -11,6 +11,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
 import com.example.catalogo.dato.RepositorioCarritoCompras;
 import com.example.catalogo.dato.RepositorioUsuario;
@@ -39,6 +40,21 @@ public class CarritoControladorTest {
     private RepositorioUsuarioCarrito repositorioUsuarioCarrito;
     @Autowired
     private MockMvc mockMvc;
+
+    @Test
+    void agregaLibroCarritoRequiereAutenticacion() throws Exception {
+        mockMvc.perform(post("/api/carritoCompra/agregaCarrito")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {
+                          "idUsuario": "1",
+                          "idLibro": 1,
+                          "cantidadxUnidad": 1,
+                          "precioXUnidad": 1.0
+                        }
+                        """))
+                .andExpect(status().isUnauthorized());
+    }
 
     @Test
     void borraLibroCarritoTest() throws Exception{

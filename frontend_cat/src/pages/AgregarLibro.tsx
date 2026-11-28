@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useAuth0 } from '@auth0/auth0-react';
 import { type LibroDTO } from '../models/LibroDTO'
 import { addLibroAdmin } from '../hooks/useLibro'
 import guardarLibro from  '../assets/guardarLibro.jpg'
@@ -15,10 +16,12 @@ const libroInicial: LibroDTO = {
 
 export function AgregarLibro() {
     const [libroEnviar, setLibroEnviar] = useState<LibroDTO>(libroInicial);
+    const { getAccessTokenSilently } = useAuth0();
 
     async function handle() {
         try {
-            const agregado = await addLibroAdmin(libroEnviar);
+            const accessToken = await getAccessTokenSilently();
+            const agregado = await addLibroAdmin(libroEnviar, accessToken);
             if (agregado) {
                 alert("Libro agregado correctamente");
             }

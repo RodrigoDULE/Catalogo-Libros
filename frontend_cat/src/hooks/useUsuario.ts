@@ -42,6 +42,7 @@ export function useIniciarSesion() {
     } = useAuth0();
 
     useEffect(() => {
+        //aqui podemos cambiarlo despues si es que el usuario esta autenticado para que no se trate de registrar mas de una vez dentro de la bd
         if (isAuthenticated && user && user.sub && user.email && user.name) {
             // Aquí mandamos a llamar tu función importada, pasándole el objeto que armamos
             guardarUsuarioBD({
@@ -58,7 +59,8 @@ export function useIniciarSesion() {
         try {
             return await getAccessTokenSilently();
         } catch (error) {
-            return error
+            console.error(error);
+            return ""; // Regresamos un string para que TypeScript sea feliz
         }
     }
 
@@ -80,6 +82,3 @@ async function guardarUsuarioBD(usuario: {
         console.log("Usuario asignado a la base de datos correctamente");
     }
 }
-
-
-
