@@ -7,6 +7,7 @@ interface tarjetaProps {
     nombreLibro: string
     imagen: string
     autor?: string
+    stockDisponible: number
     numeroDisponible?: number
 }
 
@@ -21,7 +22,7 @@ interface tarjetaCarrito {
     borra: () => void
 }
 
-export const TarjetaLibro = ({ onClick, precio, nombreLibro, imagen, autor, numeroDisponible }: tarjetaProps) => {
+export const TarjetaLibro = ({ onClick, precio, nombreLibro, imagen, autor, numeroDisponible, stockDisponible }: tarjetaProps) => {
 
     function colorTerjeta() {
         if (numeroDisponible == undefined) {
@@ -41,6 +42,9 @@ export const TarjetaLibro = ({ onClick, precio, nombreLibro, imagen, autor, nume
             <div className="info-libro">
                 <h3 className="nombre-libro">{nombreLibro}</h3>
                 <p className="autor"> {autor}</p>
+                <div style={{borderRadius: "5px", background: "#cbbefa", border: "1px solid #b0a0f8", width: "150px", marginLeft: "30%"}}>
+                    <p > Disponibles: {stockDisponible}</p>
+                </div>
                 <p className="precio">${precio} MXN</p>
             </div>
         </div>

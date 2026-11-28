@@ -3,14 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth0 } from '@auth0/auth0-react';
 import { Buscador } from '../components/BarraBuscadora'
 import { Boton1 } from '../components/Buttons'
-import { useCarrito } from '../hooks/useCarrito'
+import { useAgregarCarrito, useCarrito } from '../hooks/useCarrito'
 import { TarjetaCarrito } from '../components/Tarjeta'
-import { borraItemCarrito } from '../service/ServicioAgregarCarrito'
 import './CarritoCompra.css'
 import '../App.css'
 
 
 export function CarritoCompra() {
+
+    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
     const navigate = useNavigate()
     const { isAuthenticated, user } = useAuth0();
     const [busqueda, setBusqueda] = useState("")
@@ -19,47 +20,32 @@ export function CarritoCompra() {
         navigate("/")
     }
 
+
     if (!isAuthenticated) {
         navigate("/")
     }
 
+    const { useEliminarItemCarrito } = useAgregarCarrito();
     const { items, total, loading, error, recargar } = useCarrito(user?.sub || "", 0, 10);
     const cantidadTotal = items.reduce((cantidad, item) => cantidad + item.cantidadSeleccionada, 0);
     const formatoMoneda = (valor: number) =>
         new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(valor);
 
-    //NOTA: usar {} y () son completamente diferentes, con las llaves estamos abriendo codigo, lo cual no retorna nada si no se codifica de forma explicaita
-    //los parentesis hacen el retorno implicito, es decir le dice a JS evalua lo que hay deentro del parentesis y devuelvelo inmediatamente
-    async function borra(idLibro: number) {
-
-        console.log("el id del libro es: " + idLibro)
-        const response = await borraItemCarrito({
-            Auth0ID: user?.sub || "",
-            idLibro: idLibro
-        })
-
-        if (response) {
-            recargar()
-            alert("Libro borrado correctamente de carrito")
-        } else {
-            alert("ERROR: No se pudo borrar el libro del carrito")
-        }
-    }
 
     return (
-        <div className="contenedor-principal-carrito">
+        <main className="contenedor-principal-carrito">
 
-            <div className="contenedor-barra-busqueda">
-                <p className="parrafo" onClick={() => navigate('/')}> Mi Sitio Web </p>
-
+            <div className="cabecera-carrito">
+                <button className="marca-carrito" onClick={() => navigate('/')} type="button">
+                    <span>Librería &amp; Co.</span>
+                    <small>CATÁLOGO DE LIBROS</small>
+                </button>
 
                 <Buscador
                     textBusqueda={busqueda}
                     textoEntrada={setBusqueda}
-
                     Enter={() => {
-                        navigate('/', { state: { busqueda } }) /*Nos posisionamos en la vista principal de la pagina */
-
+                        navigate('/', { state: { busqueda } })
                     }}
                 />
 
@@ -71,9 +57,9 @@ export function CarritoCompra() {
 
             <div className="carrito-encabezado">
                 <div>
-                    <span className="carrito-etiqueta">Resumen de compra</span>
+                    <span className="carrito-etiqueta">TU SELECCIÓN PERSONAL</span>
                     <h1>Tu carrito</h1>
-                    <p>Revisa tus libros antes de continuar.</p>
+                    <p>Revisa tus libros antes de continuar con tu compra.</p>
                 </div>
                 <span className="carrito-contador">{cantidadTotal} {cantidadTotal === 1 ? 'artículo' : 'artículos'}</span>
             </div>
@@ -94,7 +80,7 @@ export function CarritoCompra() {
                     )}
                     {!loading && !error && items.map(lib => (
                         <TarjetaCarrito
-                            key={lib.id}
+                            key={lib.idLibro}
                             imagen={lib.imagen}
                             titulo={lib.titulo}
                             autor={lib.autor}
@@ -102,7 +88,11 @@ export function CarritoCompra() {
                             disponibles={lib.disponibles}
                             cantidadSeleccionada={lib.cantidadSeleccionada}
                             subtotal={lib.subtotal}
-                            borra={() => borra(lib.id)}
+                            borra={async() => {
+                                useEliminarItemCarrito(lib.idLibro)
+                                await sleep(90); //espere hasta que el proceso de eliminar libro se complete
+                                recargar()}}
+                           // borra={() => borra(lib.idLibro)}
                         />
                     ))}
                 </section>
@@ -132,6 +122,6 @@ export function CarritoCompra() {
                     />
                 </aside>
             </div>
-        </div>
+        </main>
     )
 }

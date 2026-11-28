@@ -1,28 +1,25 @@
 import { useEffect, useState } from "react";
-import { agregarLibroAdministrador, recuperaDisponiblesPaginacion, recuperaporCriterio } from "../service/servicioLibros";
-import { DetallesLibroBack } from '../service/servicioLibros'
+import { agregarLibroAdministrador } from "../service/servicioLibros";
+import { mappearLibrosDTO } from '../service/servicioLibros'
 import { type LibroDTO } from '../models/LibroDTO'
+
 export function useTodosLibros(paginacion: number, criterio: string) {
-    const [libros, setLibros] = useState<any[]>([]);
+    const [libros, setLibros] = useState<LibroDTO[]>([]);
 
 
     useEffect(() => {
         async function recuperaPaginacion() {
-                const response = await recuperaDisponiblesPaginacion(
-                    {
-                        numeroPagina: paginacion,
-                        numeroLibros: 12
-                    })
+                const response = await mappearLibrosDTO.recuperaLibrosDTO(paginacion, 8);
 
                 if (response) {
-                    setLibros(response.content)
+                    setLibros(response)
                 }
         }
 
         async function recuperaCriterio() {
-            const response = await recuperaporCriterio(criterio)
+            const response = await mappearLibrosDTO.recuperaLibrosCriterioDTO(criterio)
             if (response) {
-                setLibros(response ||[])
+                setLibros(response || [])
             }
         }
 
@@ -45,7 +42,7 @@ export function useDetallesLibro(id: string){
         async function recuperaDetallesLibro() {
             if (!id) return;
 
-            const answer = await DetallesLibroBack(id)
+            const answer = await mappearLibrosDTO.recuperaDetallesLibroDTO(id);
 
             if (answer) {
                 setSeleccionado(answer)
@@ -59,6 +56,6 @@ export function useDetallesLibro(id: string){
     return seleccionado;
 }
 
-export async function addLibroAdmin(libro: LibroDTO) {
-    return agregarLibroAdministrador(libro);
+export async function addLibroAdmin(libro: LibroDTO, accessToken: string) {
+    return agregarLibroAdministrador(libro, accessToken);
 }

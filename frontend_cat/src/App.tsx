@@ -1,12 +1,10 @@
-import './App.css'
+import './App2.css'
 import { Buscador } from './components/BarraBuscadora'
 import { useEffect, useState } from 'react';
 import { TarjetaLibro } from './components/Tarjeta'
 import { Boton1 } from './components/Buttons'
 import loginimg from './assets/login.png'
 import { DetallesLibro } from './pages/DetallesLibro'
-import { useAuth0 } from "@auth0/auth0-react";
-import { guardarenBD } from './service/ServicioCliente'
 import favoritos from './assets/favoritos.png'
 import carritoCompra from './assets/carrito.png'
 import { Mostrarfavorito } from './pages/Favorito'
@@ -18,10 +16,12 @@ import { useTodosLibros } from './hooks/useLibro';
 import { useUsuario } from './hooks/useUsuario';
 import { PanelAdministracion } from './components/PanelAdministrador'
 import { AgregarLibro } from './pages/AgregarLibro'
+import { useIniciarSesion } from './hooks/useUsuario'
 
 export function App() {
   const [busqueda, setBusqueda] = useState('')
 
+  const { isLoading, isAuthenticated, registrar, desvincular, user, error, token } = useIniciarSesion();
   const location = useLocation()
   //instanciamos navigate 
   const navigate = useNavigate()
@@ -44,65 +44,52 @@ export function App() {
   }, [location.state]);
 
 
-  ///integracion de Auth0
-
-
-  const {
-    isLoading, // Loading state, the SDK needs to reach Auth0 on load
-    isAuthenticated,
-    error,
-    loginWithRedirect: login, // Starts the login flow
-    logout: auth0Logout, // Starts the logout flow
-    user, // User profile
-  } = useAuth0();
-
-  useEffect(() => {
-    if (isAuthenticated && user && user.sub && user.email && user.name) {
-      // Aquí mandamos a llamar tu función importada, pasándole el objeto que armamos
-      guardarenBD({
-        auth0ID: user.sub,
-        correoElectronico: user.email,
-        nombreUsuario: user.name,
-        rolUsuario: 'Cliente'
-      }).catch(error => console.error("Error al guardar:", error));
-    }
-  }, [isAuthenticated, user]);
-
-  const esAdmin = useUsuario(user?.sub || "");
-
-  const signup = () =>
-    login({ authorizationParams: { screen_hint: "signup" } });
-
-  const logout = () =>
-    auth0Logout({ logoutParams: { returnTo: window.location.origin } });
+  const esAdmin = useUsuario(user || []);
 
   if (isLoading) return "Loading...";
 
+  const mostrarToken = async () => {
+    try {
+      // 1. Ejecutas la función token() usando await para esperar el resultado
+      const accessToken = await token();
+
+      // 2. Muestras el texto real del token en el alert
+      console.log("Access token: " , accessToken);
+    } catch (error) {
+      console.log("No se pudo obtener el token: " , error);
+    }
+  }
 
   //Creamos la logica de si esta autenticado o no
   const usuarioExistente = () => {
-
     if (isAuthenticated && user) {
+      //Extraemos el arreglo de roles usando la misma URL exacta del namespace
+
       return (<>
-        <p>Bienvenido {user.email}</p>
+        {/*<p>Bienvenido {user.email}</p>*/}
         { /*<h1>User Profile</h1>
 
         <pre>{JSON.stringify(user, null, 2)}</pre>*/}
+        {/* Aquí muestras la foto de perfil */}
+        <img
+          src={user?.picture || "https://via.placeholder.com/40"}
+          className="usuario_loggeado "
+          onClick={mostrarToken}
+        />
 
-        <Boton1 onClick={() => logout()} nombreBoton="Salir" />
+        <Boton1 onClick={() => desvincular()} nombreBoton="Salir" />
       </>);
     } else {
       return (
         <>
           {error && <p>Error: {error.message}</p>}
-          <img src={loginimg} className="img-login" onClick={() => signup()} />
+          <img src={loginimg} className="img-login" onClick={() => registrar()} />
         </>);
     }
   }
 
 
   function Identificador() {
-
     if (esAdmin) {
       return (
         <>
@@ -122,58 +109,76 @@ export function App() {
         {/* === PANTALLA PRINCIPAL === */}
         {/* Le decimos que dibuje TODO esto cuando la URL sea "/" */}
         <Route path="/" element={
-          <>
-            <div className="pantalla-principal">
-              {Identificador()}
+          <div className="raiz-imagen">
 
+
+            {/*barra de busqueda */}
+            <div className="contenedor-barra">
+
+              <div className="acciones-cabecera">
+                <div className="marca-libreria">
+                  <span>Rodrigo Duque</span>
+                  <small>CATÁLOGO DE LIBROS</small>
+                </div>
+                {usuarioExistente()}
+
+                <img src={favoritos} className="img-fav" onClick={() => {
+                  if (isAuthenticated && user) {
+                    navigate("/favoritos")
+                  } else {
+                    alert("Registrate para entrar en este apartado...")
+                  }
+                }} />
+
+                <img src={carritoCompra} className="img-fav" onClick={() => {
+                  if (isAuthenticated && user) {
+                    navigate("/carritoCompra")
+                  } else {
+                    alert("Registrate para entrar en este apartado...")
+                  }
+                }} />
+              </div>
+
+              <div>
+                <Buscador
+                  textBusqueda={busqueda}
+                  textoEntrada={setBusqueda}
+                  Enter={async () => {
+                    setCriterio(busqueda)
+                  }}
+                />
+
+                <Boton1
+                  nombreBoton="Buscador"
+                  onClick={async () => {
+                    setCriterio(busqueda)
+                  }}
+                />
+              </div>
+
+
+
+            </div>
+
+            <div className="contenedor-libro-panel-administrador">
+              {Identificador()}
               <div className="contenedor-todoo">
 
-                <div className="contenedor-prin">
-
-                  <div style={{ marginRight: 'auto', color: 'black' }}>
-                    {usuarioExistente()}
-                  </div>
-
-                  <Buscador
-                    textBusqueda={busqueda}
-                    textoEntrada={setBusqueda}
-                    Enter={async () => {
-                      setCriterio(busqueda)
-                    }}
-                  />
-
-                  <Boton1
-                    nombreBoton="Buscador"
-                    onClick={async () => {
-                      setCriterio(busqueda)
-                    }}
-                  />
-                  <img src={favoritos} className="img-fav" onClick={() => {
-                    if (isAuthenticated && user) {
-                      navigate("/favoritos")
-                    } else {
-                      alert("Registrate para entrar en este apartado...")
-                    }
-                  }} />
-
-                  <img src={carritoCompra} className="img-fav" onClick={() => {
-                    if (isAuthenticated && user) {
-                      navigate("/carritoCompra")
-                    } else {
-                      alert("Registrate para entrar en este apartado...")
-                    }
-                  }} />
-
-                </div>
+                <header className="encabezado-coleccion">
+                  <span className="etiqueta-coleccion">UN LUGAR PARA CADA HISTORIA</span>
+                  <h1>Encuentra tu próxima lectura</h1>
+                  <p>Explora nuestra colección y déjate llevar por una nueva historia.</p>
+                </header>
 
                 <div className="grid-libros">
                   {libros?.map((libro) => (
                     <TarjetaLibro
                       numeroDisponible={libro.disponibles}
-                      key={libro.id}
+                      key={libro.idLibro}
                       precio={libro.precio}
+                      stockDisponible={libro.disponibles}
                       // Aquí navegas a los detalles del libro
-                      onClick={() => navigate('/libros/' + libro.id)}
+                      onClick={() => navigate('/libros/' + libro.idLibro)}
                       nombreLibro={libro.titulo}
                       imagen={libro.imaUrl}
                       autor={libro.autor}
@@ -199,7 +204,7 @@ export function App() {
               </div>
 
             </div>
-          </>
+          </div>
 
         } />
 

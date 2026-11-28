@@ -6,13 +6,13 @@ import './DetallesLibro.css'
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom'
 import { TarjetaLibro } from '../components/Tarjeta'
-import { AgregarLibFavorito } from '../service/SerrvicioFavorito'
-import { librosPorAutor } from '../service/servicioLibros'
-import { AgregarItemCarrito } from '../service/ServicioAgregarCarrito'
 import { CantidadProducto } from '../components/BarraBuscadora'
 //usamos el contexto que nos da AUTH0
 import { useAuth0 } from '@auth0/auth0-react'
 import { useDetallesLibro } from '../hooks/useLibro'
+import { mappearLibrosDTO } from '../service/servicioLibros'
+import { useAgregarCarrito } from '../hooks/useCarrito'
+import { useAgregarFavorito } from '../hooks/useFavorito'
 
 export function DetallesLibro() {
     //obtiene el id del libro directamente de la url
@@ -23,6 +23,8 @@ export function DetallesLibro() {
     const [busqueda, setBusqueda] = useState('');
 
     const [librosAutor, setLibrosAutor] = useState<any[]>([]);
+    const {agregarItem} = useAgregarCarrito()
+    const agregar = useAgregarFavorito();
 
     const [cantSeleccionado, setCantSeleccionado] = useState(1);
 
@@ -39,6 +41,7 @@ export function DetallesLibro() {
         if (cantSeleccionado > seleccionado.disponibles) {
             alert("lo sentimos, selecciona un valor menor al seleccionado")
             setCantSeleccionado(seleccionado.disponibles);
+            return;
         }
 
     }, [cantSeleccionado, seleccionado])
@@ -49,13 +52,10 @@ export function DetallesLibro() {
         if (!seleccionado?.autor) return;
 
         async function encuentraRecomendados() {
-            const respuesta = await librosPorAutor({
-                nombreAutor: seleccionado.autor,
-                cantidadLibros: 3
-            });
+            const respuesta = await mappearLibrosDTO.recuperaXAutor(seleccionado.autor);
 
             if (respuesta) {
-                setLibrosAutor(respuesta.content);
+                setLibrosAutor(respuesta);
             }
         }
 
@@ -79,7 +79,10 @@ export function DetallesLibro() {
         <div className="pagina-detalles">
 
             <div className="contenedor-barra-busqueda">
-                <p className="parrafo" onClick={() => navigate('/')}> Mi Sitio Web </p>
+                <button className="marca-detalles" onClick={() => navigate('/')} type="button">
+                    <span>Librería &amp; Co.</span>
+                    <small>CATÁLOGO DE LIBROS</small>
+                </button>
 
 
                 <Buscador
@@ -116,75 +119,70 @@ export function DetallesLibro() {
 
                     <div className="tarjeta-botones">
                         <p className="texto-compra">Disponible para compra</p>
-                        <p className="total-detalle">Total: ${seleccionado.precio} MXN</p>
+                        <p className="total-detalle">Precio por unidad</p>
+                        <p className="precio-compra">${seleccionado.precio} MXN</p>
                         <Boton1
                             nombreBoton="Agregar a Favorito"
-                            onClick={async () => {
-                                // 1. Verificamos la autenticación
-                                const estaAutenticado = revisaAutenticacion();
+                            onClick={
+                                async () => {
+                                    // 1. Verificamos la autenticación
+                                    const estaAutenticado = revisaAutenticacion();
 
-                                if (estaAutenticado) {
-                                    // 2. Si está autenticado, llamamos a la función
-                                    // Asegúrate de usar llaves {} si la función espera un objeto
-                                    const response = AgregarLibFavorito({
-                                        idLibroAgregar: seleccionado.id, // Usa ':' en lugar de '='
-                                        auth0ID: user?.sub || ""
-                                    });
+                                    if (estaAutenticado) {
+                                        // 2. Si está autenticado, llamamos a la función
+                                        // Asegúrate de usar llaves {} si la función espera un objeto
+                                        const response = await agregar(seleccionado.idLibro);
 
-                                    if ((await response).data) {
-                                        alert("Libro agregado correctamente")
+                                        if ((response)) {
+                                            alert("Libro agregado correctamente")
+                                        } else {
+                                            alert("ERROR: El libro ya existe dentro de tus favoritos")
+
+                                        }
+                                        // Opcional: navigate('/ruta-de-exito') si quieres redirigir después de agregar
                                     } else {
-                                        alert("ERROR: El libro ya existe dentro de tus favoritos")
-
+                                        // 3. Si NO está autenticado, no hace falta hacer nada aquí
+                                        // porque la función revisaAutenticacion ya lanzó el 'alert'
                                     }
-                                    // Opcional: navigate('/ruta-de-exito') si quieres redirigir después de agregar
-                                } else {
-                                    // 3. Si NO está autenticado, no hace falta hacer nada aquí 
-                                    // porque la función revisaAutenticacion ya lanzó el 'alert'
                                 }
-                            }}
+                            }
                         />
 
-                        <div>
+                        <div className="control-cantidad">
+                            <p className="etiqueta-cantidad">Cantidad</p>
 
                             <CantidadProducto
                                 textBusqueda={cantSeleccionado}
                                 textoEntrada={setCantSeleccionado}
                             />
 
-                            <p>Cantidad disponible dentro de stock {seleccionado.disponibles}</p>
+                            <p className="stock-disponible">{seleccionado.disponibles} disponibles</p>
                         </div>
 
 
                         <Boton1
                             nombreBoton="Agregar al Carrito"
                             onClick={async () => {
-                                // 1. Verificamos la autenticación
-                                const estaAutenticado = revisaAutenticacion();
 
-                                if (estaAutenticado) {
-                                    // 2. Si está autenticado, llamamos a la función
-                                    // Asegúrate de usar llaves {} si la función espera un objeto
-                                    console.log("Enviando peticion al backend")
-                                    const response = await AgregarItemCarrito({
+                                if (revisaAutenticacion()) {
+
+                                    console.log("enviando peticion al backend")
+
+                                    const response = await agregarItem({
                                         idUsuario: user?.sub || "",
-                                        idLibro: seleccionado.id,
+                                        idLibro: seleccionado.idLibro,
                                         cantidadxUnidad: cantSeleccionado,
                                         precioXUnidad: seleccionado.precio
                                     });
 
                                     if (response) {
-                                        alert("Libro agregado correctamente")
+                                        alert("libro agregado correctamente")
                                     } else {
-                                        alert("ERROR: El libro ya existe dentro de tu carrito de compras")
-
+                                        alert("NO se pudo agregar el libro")
                                     }
-                                    // Opcional: navigate('/ruta-de-exito') si quieres redirigir después de agregar
-                                } else {
-                                    // 3. Si NO está autenticado, no hace falta hacer nada aquí 
-                                    // porque la función revisaAutenticacion ya lanzó el 'alert'
                                 }
-                            }}
+                            }
+                            }
                         />
                     </div>
                 </section>
@@ -192,23 +190,25 @@ export function DetallesLibro() {
 
             {seleccionado && (
                 <>
-                    < section className="seccion-sinopsis">
+                    <section className="seccion-sinopsis">
                         <h2>Sinopsis</h2>
                         <p>{seleccionado.sinopsis}</p>
                     </section>
 
                     <section className="mas-libros">
-                        <h2>Conoce mas de: {seleccionado.autor}</h2>
+                        <span className="etiqueta-detalle">SIGUE EXPLORANDO</span>
+                        <h2>Más libros de {seleccionado.autor}</h2>
 
                         <div className="grid-libros">
 
                             {librosAutor.map((libro) => (
                                 <TarjetaLibro
                                     numeroDisponible={libro.disponibles}
-                                    key={libro.id}
+                                    key={libro.idLibro}
                                     precio={libro.precio}
+                                    stockDisponible={libro.disponibles}
                                     // Aquí navegas a los detalles del libro
-                                    onClick={() => navigate('/libros/' + libro.id)}
+                                    onClick={() => navigate('/libros/' + libro.idLibro)}
                                     nombreLibro={libro.titulo}
                                     imagen={libro.imaUrl}
                                     autor={libro.autor}

@@ -6,13 +6,13 @@
 .bttons{
     height: 35px;
     width: 100px;
-    background-color: brown;
+    background-color: #6045c5;
     color: rgb(255, 255, 255);
     border: 15px;
-    border-radius: 25px;
+    border-radius: 10px;
 }
 
 .bttons:hover{
-    transform: translateY(-3px);
+    transform: translateY(-1px);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
 }

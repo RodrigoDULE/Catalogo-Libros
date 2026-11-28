@@ -1,18 +1,20 @@
-import { useEffect, useState } from 'react';
-import { recuperaFavortios } from '../service/SerrvicioFavorito'
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth0 } from '@auth0/auth0-react';
 import { TarjetaLibroFavorito } from '../components/Tarjeta'
 import '../App.css'
 import { Boton1 } from '../components/Buttons'
 import { Buscador } from '../components/BarraBuscadora'
-import { borraLibroFavorito } from '../service/SerrvicioFavorito'
+import { useFavorito } from '../hooks/useFavorito';
+import './Favorito.css'
 
 export function Mostrarfavorito() {
 
-    const [librosFavorito, setLibrosfavoritos] = useState<any[]>([]);
+    //const [librosFavorito, setLibrosfavoritos] = useState<any[]>([]);
     const { isAuthenticated, user } = useAuth0();
     const [busqueda, setBusqueda] = useState("");
+    const [idBorra, setIdBorra] = useState("");
+    const librosFavorito = useFavorito(user?.sub ?? "",  idBorra);
 
     const navigate = useNavigate();
 
@@ -20,53 +22,19 @@ export function Mostrarfavorito() {
         navigate("/");
     }
 
-    useEffect(() => {
-        async function recuperaLibrosFavoritos() {
-
-            const response = await recuperaFavortios({ auth0ID: user?.sub || "" })
-            if (response) {
-                setLibrosfavoritos(response);
-            }
-        }
-
-        recuperaLibrosFavoritos()
-    }, [])
-
-    async function LibroBorrado(idUsuario: string, idLibro: string) {
-        const response = await borraLibroFavorito(
-            {
-                auth0ID: idUsuario,
-                idLibroAgregar: idLibro
-            }
-        )
-
-        if (response) {
-            alert("Libro borrado de favoritos correctamente")
-            const librosActualizados = await recuperaFavortios(
-                {
-                    auth0ID: user?.sub || ""
-                }
-            )
-
-            if (librosActualizados) {
-                setLibrosfavoritos(librosActualizados)
-            }
-        }
-    }
-
     return (
-        <div>
-            <div className="contenedor-barra-busqueda">
-                <p className="parrafo" onClick={() => navigate('/')}> Mi Sitio Web </p>
-
+        <main className="pagina-favoritos">
+            <div className="cabecera-favoritos">
+                <button className="marca-favoritos" onClick={() => navigate('/')} type="button">
+                    <span>Librería &amp; Co.</span>
+                    <small>CATÁLOGO DE LIBROS</small>
+                </button>
 
                 <Buscador
                     textBusqueda={busqueda}
                     textoEntrada={setBusqueda}
-
                     Enter={() => {
-                        navigate('/', { state: { busqueda } }) /*Nos posisionamos en la vista principal de la pagina */
-
+                        navigate('/', { state: { busqueda } })
                     }}
                 />
 
@@ -76,26 +44,29 @@ export function Mostrarfavorito() {
                 />
             </div>
 
-            <div className="grid-libros">
-                {librosFavorito.map(lib => (
-                    <>
+            <header className="encabezado-favoritos">
+                <span className="etiqueta-favoritos">TU SELECCIÓN PERSONAL</span>
+                <h1>Tus libros favoritos</h1>
+                <p>Las historias que guardaste para volver a disfrutar.</p>
+            </header>
+
+            <section className="coleccion-favoritos" aria-label="Libros favoritos">
+                <div className="grid-libros">
+                    {librosFavorito.map(lib => (
                         <TarjetaLibroFavorito
                             numeroDisponible={lib.disponibles}
-                            key={lib.id}
+                            key={lib.idLibro}
                             nombreLibro={lib.titulo}
                             precio={lib.precio}
                             imagen={lib.imaUrl}
                             autor={lib.autor}
-                            onClick={() => LibroBorrado(user?.sub || "", lib.id)}
+                            stockDisponible={lib.disponibles}
+                            onClick={() => setIdBorra(lib.idLibro)}
                         />
-
-                    </>
-                )
-                )}
-
-            </div>
-
-        </div>
+                    ))}
+                </div>
+            </section>
+        </main>
     )
 
 }
