@@ -1,5 +1,7 @@
 package com.example.catalogo.controladores;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -27,17 +29,30 @@ public class UsuarioControlador {
     }
     //porque voy a meter un usuario dentro de la bd
     @PostMapping("/registro")
-    public boolean getMethodName(@RequestBody UsuarioDTO param) {
+    public ResponseEntity<Boolean> getMethodName(@RequestBody UsuarioDTO param) {
         System.out.println("Parametro: " + param.auth0ID()); 
         System.out.println("Parametro: " + param.nombreUsuario()); 
         System.out.println("Parametro: " + param.correoElectronico()); 
         System.out.println("Parametro: " + param.rolUsuario()); 
-        return servicioUsuario.guardarUsuarioBD(param);
+        boolean respuesta =  servicioUsuario.guardarUsuarioBD(param);
+
+        if(respuesta){
+            return ResponseEntity.status(HttpStatus.CREATED).body(respuesta); //retrona el codigo de estado 201 que es creado
+        }
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(respuesta); //retrona el codigo de estado 409 conflicto
     }
 
     @GetMapping("/recuperaUsuario")
-    public UsuarioDTO getMethodName(@RequestParam String idUsuario) {
-        return servicioUsuario.recuperaUsuario(idUsuario);
+    public ResponseEntity<UsuarioDTO> getMethodName(@RequestParam String idUsuario) {
+        UsuarioDTO respuesta = servicioUsuario.recuperaUsuario(idUsuario);
+
+        if(respuesta != null){
+            return ResponseEntity.status(HttpStatus.OK).body(respuesta); //retorna 200 ok y al usuario
+        }else{
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(respuesta); //entrega codigo 409
+        }
+        
     }
     
     

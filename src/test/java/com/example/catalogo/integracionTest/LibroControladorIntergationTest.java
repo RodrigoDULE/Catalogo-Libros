@@ -7,6 +7,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -16,14 +17,13 @@ import static org.hamcrest.Matchers.hasSize;
 
 import jakarta.transaction.Transactional;
 
-
 /**
  * LibroControladorIntergationTest
+ * 
  * @author Rodrigo Duque León
  * @version 1.0
  * @since 2026
  */
-
 
 @SpringBootTest
 @AutoConfigureMockMvc // configura e inyecta el cliente mockito
@@ -47,7 +47,7 @@ public class LibroControladorIntergationTest {
         repositorioLibros.save(l1);
         repositorioLibros.save(l2);
 
-        mockMvc.perform(get("/api/controladorLibros")
+        mockMvc.perform(get("/api/controladorLibros/api/publica/todos")
                 .param("numeroPagina", "0")
                 .param("numeroLibros", "10")
                 .contentType(MediaType.APPLICATION_JSON))
@@ -64,7 +64,7 @@ public class LibroControladorIntergationTest {
         // Agregamos al repositorio temporal
         repositorioLibros.save(l);
 
-        mockMvc.perform(get("/api/controladorLibros/buscar")
+        mockMvc.perform(get("/api/controladorLibros/api/publica/buscar")
                 .param("criterio", "Juan")
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
@@ -80,11 +80,11 @@ public class LibroControladorIntergationTest {
 
         repositorioLibros.save(l1);
 
-        mockMvc.perform(get("/api/controladorLibros/seleccionado")
-                .param("idLibro", "1")
+        mockMvc.perform(get("/api/controladorLibros/api/publica/seleccionado")
+                .param("idLibro", l1.getIdLibro().toString())
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value("1"));
+                .andExpect(jsonPath("$.idLibro").value("1"));
     }
 
     @Test
@@ -97,18 +97,12 @@ public class LibroControladorIntergationTest {
         repositorioLibros.save(l2);
         repositorioLibros.save(l3);
 
-        mockMvc.perform(get("/api/controladorLibros/filtroxautor")
+        mockMvc.perform(get("/api/controladorLibros/api/publica/filtroxautor")
                 .param("nombreAutor", "Juan")
                 .param("cantidadLibros", "3")
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content", hasSize(3)))
                 .andExpect(jsonPath("$.content[0].autor").value("Juan"));
-    }
-
-    @Test 
-    void AgregarLibroAdministrador(){
-
-
     }
 }

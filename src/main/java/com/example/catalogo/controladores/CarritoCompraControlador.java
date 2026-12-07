@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 
 @RestController
@@ -28,20 +30,39 @@ public class CarritoCompraControlador {
     }
 
     @PostMapping("agregaCarrito")
-    public boolean agregaLibroCarrito(@RequestBody CarritoComprasDTO entity) {
+    public ResponseEntity<Boolean> agregaLibroCarrito(@RequestBody CarritoComprasDTO entity) {
 
-        return servicioCarritoCompras.agregaItemCarrito(entity);
+        boolean response = servicioCarritoCompras.agregaItemCarrito(entity);
+
+        if (response) {
+            return ResponseEntity.status(HttpStatus.OK).body(response);
+        }
+
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
     }
 
     @GetMapping("/recuperaLibros")
-    public List<UsuarioCarritoDTO> recuperaLibrosCarrito(@RequestParam String Auth0ID, @RequestParam int pagina,
+    public ResponseEntity<List<UsuarioCarritoDTO>> recuperaLibrosCarrito(@RequestParam String Auth0ID,
+            @RequestParam int pagina,
             @RequestParam int size) {
-        return servicioCarritoCompras.recuperaItemCarrito(Auth0ID, pagina, size);
+        List<UsuarioCarritoDTO> usuario = servicioCarritoCompras.recuperaItemCarrito(Auth0ID, pagina, size);
+        if (usuario != null) {
+            return ResponseEntity.status(HttpStatus.OK).body(usuario);
+        }
+
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(usuario);
+
     }
 
     @DeleteMapping("/borraLibroCarrito")
-    public boolean eliminaLibroCarrito(@RequestParam String Auth0ID, @RequestParam long idLibro) {
-        return servicioCarritoCompras.borraItemCarrito(Auth0ID, idLibro);
+    public ResponseEntity<Boolean> eliminaLibroCarrito(@RequestParam String Auth0ID, @RequestParam long idLibro) {
+        boolean response = servicioCarritoCompras.borraItemCarrito(Auth0ID, idLibro);
+
+        if (response) {
+            return ResponseEntity.status(HttpStatus.OK).body(response);
+        }
+
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response); 
     }
 
 }
