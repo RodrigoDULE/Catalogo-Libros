@@ -2,6 +2,8 @@ package com.example.catalogo.controladores;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,25 +29,44 @@ public class FavoritoControlador {
     }
 
     @PostMapping("/libfav")
-    public boolean agregarLibroFavorito(@RequestBody FavoritoDTO entity) {
+    public ResponseEntity<Boolean> agregarLibroFavorito(@RequestBody FavoritoDTO entity) {
 
         System.out.println("Dato recibido: " + entity.idLibroAgregar());
         System.out.println("Dato recibido: " + entity.auth0ID());
 
-        return servicioFavorito.agregaLibroFavorito(entity);
+        boolean esta = servicioFavorito.agregaLibroFavorito(entity);
+
+        if (esta) {
+            return ResponseEntity.status(HttpStatus.OK).body(esta);
+        }
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(esta);
     }
 
     @GetMapping("/recupera")
-    public List<LibroDTO> recuperaFavoritos(@RequestParam("auth0ID") String cliente) {
+    public ResponseEntity<List<LibroDTO>> recuperaFavoritos(@RequestParam("auth0ID") String cliente) {
         System.out.println("Email del cliente: " + cliente);
-        return servicioFavorito.recuperaFavoritos(cliente);
+        List<LibroDTO> response = servicioFavorito.recuperaFavoritos(cliente);
+
+        if (response != null) {
+            return ResponseEntity.status(HttpStatus.OK).body(response);
+        }
+
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);
+
     }
 
     @DeleteMapping("/eliminarLibro")
-    public boolean eliminarLibroFavorito(@RequestParam String auth0ID, @RequestParam String idLibroAgregar) {
-        System.out.println("Eliminar: " + auth0ID );
-        System.out.println("Eliminar: " + idLibroAgregar );
-        return servicioFavorito.borrarFavorito(auth0ID, idLibroAgregar);
+    public ResponseEntity<Boolean> eliminarLibroFavorito(@RequestParam String auth0ID, @RequestParam String idLibroAgregar) {
+        System.out.println("Eliminar: " + auth0ID);
+        System.out.println("Eliminar: " + idLibroAgregar);
+        boolean response  = servicioFavorito.borrarFavorito(auth0ID, idLibroAgregar);
+
+        if(response){
+            return ResponseEntity.status(HttpStatus.OK).body(response);
+        }
+
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
     }
 
 }

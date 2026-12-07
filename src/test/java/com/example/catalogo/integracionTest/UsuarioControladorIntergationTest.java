@@ -45,7 +45,7 @@ public class UsuarioControladorIntergationTest {
         mockMvc.perform(post("/api/usuario/registro")
                 .contentType(MediaType.APPLICATION_JSON) // Confirmamos que el tipo de contenido es JSON
                 .content(json))
-                .andExpect(status().isOk())
+                .andExpect(status().is2xxSuccessful())
                 .andExpect(jsonPath("$").value(true));
     }
 

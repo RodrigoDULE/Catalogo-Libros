@@ -19,6 +19,7 @@ import com.example.catalogo.servicio.entidades.Favorito;
 import com.example.catalogo.servicio.entidades.Libro;
 import com.example.catalogo.servicio.entidades.Usuario;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.hamcrest.Matchers.hasSize;
@@ -65,6 +66,7 @@ public class FavoritoControladoIntegratedTest {
                 """.formatted(idReal);
 
         mockMvc.perform(post("/agregarfavorito/libfav")
+                .with(jwt())
                 .contentType(MediaType.APPLICATION_JSON) // Confirmamos que el tipo de contenido es JSON
                 .content(cuerpoJson)) // 2. Insertamos el JSON en el body de la petición
                 .andExpect(status().isOk())
@@ -86,6 +88,7 @@ public class FavoritoControladoIntegratedTest {
         repositorioFavorito.save(fav);
 
         mockMvc.perform(get("/agregarfavorito/recupera")
+                .with(jwt())
                 .param("auth0ID", "Usuario1")
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
@@ -94,7 +97,7 @@ public class FavoritoControladoIntegratedTest {
     }
 
     @Test
-    void eliminarLibroFavoritoIntegrationTest() throws Exception{
+    void eliminarLibroFavoritoIntegrationTest() throws Exception {
         // deb haber un cliente y un libro dentro de la bd
         Libro li = new Libro("Rodrigo", null, 0, null, null, 0);
         Usuario user = new Usuario("Rodrigo", "null", "null", null);
@@ -102,14 +105,15 @@ public class FavoritoControladoIntegratedTest {
         fav.setLibros(li);
         user.setFavorito(fav);
         user.setauth0ID("Usuario1");
-        
+
         repositorioLibro.save(li);
         repositorioUsuario.save(user);
         repositorioFavorito.save(fav);
 
         mockMvc.perform(delete("/agregarfavorito/eliminarLibro")
+                .with(jwt())
                 .param("auth0ID", "Usuario1")
-                .param("idLibroAgregar", "1")
+                .param("idLibroAgregar", li.getIdLibro().toString())
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").value(true));

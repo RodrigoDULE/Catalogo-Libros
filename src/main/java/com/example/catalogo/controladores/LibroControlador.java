@@ -3,6 +3,8 @@ package com.example.catalogo.controladores;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 //import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -32,39 +34,86 @@ public class LibroControlador {
     }
 
     @GetMapping("/api/publica/todos")
-    public Page<LibroDTO> obtenerLibros(@RequestParam int numeroPagina, @RequestParam int numeroLibros) {
+    public ResponseEntity<Page<LibroDTO>> obtenerLibros(@RequestParam int numeroPagina,
+            @RequestParam int numeroLibros) {
 
         System.out.println("numero pagina: " + numeroPagina);
         System.out.println("numero de libros: " + numeroLibros);
 
+        if (numeroPagina < 0) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+        }
+
         Page<LibroDTO> libDispon = servicioLibro.librosDisponibles(numeroPagina, numeroLibros);
 
-        return libDispon;
+        if (libDispon.hasContent()) {
+            return ResponseEntity.status(HttpStatus.OK).body(libDispon);
+        }
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
 
     }
 
     @GetMapping("/api/publica/buscar")
-    public List<LibroDTO> obtenerLibrosporCriterio(@RequestParam("criterio") String criterio) {
+    public ResponseEntity<List<LibroDTO>> obtenerLibrosporCriterio(@RequestParam("criterio") String criterio) {
         System.out.println("Criterio: " + criterio + " recibido.");
+
+        if (criterio == "" || criterio == null) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+        }
+
         List<LibroDTO> libDispon = servicioLibro.encuentraPorCriterio(criterio);
 
-        return libDispon;
+        if (libDispon != null) {
+            return ResponseEntity.status(HttpStatus.OK).body(libDispon);
+        }
+
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
     }
 
     @GetMapping("/api/publica/seleccionado")
-    public LibroDTO obtenerDetallesLibro(@RequestParam("idLibro") String id) {
-        return servicioLibro.encuentraDetallesLibro(Long.parseLong(id));
+    public ResponseEntity<LibroDTO> obtenerDetallesLibro(@RequestParam("idLibro") String id) {
+
+        if (id == "" || id == null) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+        }
+
+        LibroDTO lib = servicioLibro.encuentraDetallesLibro(Long.parseLong(id));
+
+        if (lib != null) {
+            return ResponseEntity.status(HttpStatus.OK).body(lib);
+        }
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(lib);
     }
 
     @GetMapping("/api/publica/filtroxautor")
-    public Page<LibroDTO> obtenerFiltroxAutor(@RequestParam String nombreAutor, @RequestParam int cantidadLibros) {
-        return servicioLibro.recuperaLibrosAutor(nombreAutor, cantidadLibros);
+    public ResponseEntity<Page<LibroDTO>> obtenerFiltroxAutor(@RequestParam String nombreAutor,
+            @RequestParam int cantidadLibros) {
+        if (nombreAutor == null || nombreAutor == "") {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+        }
+        Page<LibroDTO> libDisponibles = servicioLibro.recuperaLibrosAutor(nombreAutor, cantidadLibros);
+
+        if (libDisponibles != null) {
+            return ResponseEntity.status(HttpStatus.OK).body(libDisponibles);
+
+        }
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
     }
 
     @PostMapping("/agregarLibroAdmin")
-    public boolean postMethodName(@RequestBody LibroAgregarAdmin entity) {
+    public ResponseEntity<Boolean> postMethodName(@RequestBody LibroAgregarAdmin entity) {
         System.out.println("Entidad Recibida del front" + entity);
-        return servicioLibro.agregaLibroAdmin(entity);
+        boolean bol = servicioLibro.agregaLibroAdmin(entity);
+
+        if (bol) {
+            return ResponseEntity.status(HttpStatus.OK).body(bol);
+        }
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(bol);
     }
 
     /*
