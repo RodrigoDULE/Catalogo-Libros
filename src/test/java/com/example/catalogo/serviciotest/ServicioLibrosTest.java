@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -86,6 +87,24 @@ public class ServicioLibrosTest {
         boolean agregado = servLibros.agregaLibroAdmin(nuevo);
 
         assertTrue(agregado);
+    }
+
+    @Test
+    void libroAleatorioTest(){
+        Libro libro = new Libro("null"," null", 0," null"," null", 0);
+        Libro libro2 = new Libro("2","2", 0," null"," null", 0);
+        
+        /*
+        List<Libro> listPrueba = new ArrayList<>();
+        listPrueba.add(libro2);
+        listPrueba.add(libro);
+        when(repoLibro.findByRandomLibro()).thenReturn(listPrueba);
+        */
+        when(repoLibro.findByRandomLibro()).thenReturn(List.of(libro, libro2));
+
+        List<LibroDTO> response = servLibros.libroAleatorio();
+
+        assertEquals(2, response.size());
     }
 
     

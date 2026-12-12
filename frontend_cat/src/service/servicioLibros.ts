@@ -68,6 +68,12 @@ export async function agregarLibroAdministrador(Libro: LibroDTO, accessToken: st
     return response.data;
 }
 
+export async function recuperaLibrosRecomnedados(){
+    const response = await axios.get("http://localhost:8080/api/controladorLibros/api/publica/recomendado");
+    
+    return response.data;
+}
+
 export const mappearLibrosDTO = {
 
     async recuperaLibrosDTO(numeroPagina: number, numeroLibros: number) {
@@ -105,5 +111,12 @@ export const mappearLibrosDTO = {
         const elementos = response ?? [];
         return mapearLibro.mappearItems(elementos.content);
 
+    },
+
+    async recuperarecomendacion(){
+        const response = await recuperaLibrosRecomnedados();
+
+        const elementos = response ?? [];
+        return mapearLibro.mappearItems(elementos);
     }
 };

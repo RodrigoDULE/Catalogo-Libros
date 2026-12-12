@@ -105,4 +105,21 @@ public class LibroControladorIntergationTest {
                 .andExpect(jsonPath("$.content", hasSize(3)))
                 .andExpect(jsonPath("$.content[0].autor").value("Juan"));
     }
+
+    @Test
+    void obtenerLibrosAleatoriosIntegration() throws Exception{
+        Libro l1 = new Libro("Rodrigo", "Juan", 0, null, null, 0);
+        Libro l3 = new Libro("Rodrigo1", "Juan", 0, null, null, 0);
+        Libro l2 = new Libro("Rodrigo2", "Juan", 0, null, null, 0);
+
+        repositorioLibros.save(l1);
+        repositorioLibros.save(l2);
+        repositorioLibros.save(l3);
+
+        mockMvc.perform(get("/api/controladorLibros/api/publica/recomendado")
+        .contentType(MediaType.APPLICATION_JSON))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$", hasSize(3)));
+        //.andExpect(jsonPath("$[1].titulo").value("Rodrigo"));
+    }
 }

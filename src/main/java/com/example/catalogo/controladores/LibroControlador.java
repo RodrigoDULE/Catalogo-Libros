@@ -116,6 +116,16 @@ public class LibroControlador {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(bol);
     }
 
+    @GetMapping("/api/publica/recomendado")
+    public ResponseEntity<List<LibroDTO>> libroRecomendado() {
+        List<LibroDTO> recomeDto = servicioLibro.libroAleatorio();
+        if (recomeDto == null || recomeDto.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(recomeDto);
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(recomeDto);
+    }
+    
+
     /*
      * Habia un error, el cual no dejaba insertar un nuevo libro, el error era
      * ocasionado porque la BD generaba id ya usados dentro de la misma

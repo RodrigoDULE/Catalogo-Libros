@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 
 .env*
+*storybook.log
+storybook-static
+.agents/
+.claude/
+stories/

@@ -15,8 +15,10 @@ import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { useTodosLibros } from './hooks/useLibro';
 import { useUsuario } from './hooks/useUsuario';
 import { PanelAdministracion } from './components/PanelAdministrador'
+import { RecomendacionLibro } from './components/PanelLibroRecomendado'
 import { AgregarLibro } from './pages/AgregarLibro'
 import { useIniciarSesion } from './hooks/useUsuario'
+import { useRecomendado } from './hooks/useLibro'
 
 export function App() {
   const [busqueda, setBusqueda] = useState('')
@@ -30,6 +32,9 @@ export function App() {
   const [criterio, setCriterio] = useState("");
   const [paginacion, setPaginacion] = useState(0);
   const libros = useTodosLibros(paginacion, criterio);
+  const { recomendados, indice } = useRecomendado();
+
+  let recomeLibroDTO = recomendados[indice];
 
   useEffect(() => {
     // 1. Leemos si nos mandaron una búsqueda por el navigate
@@ -54,9 +59,9 @@ export function App() {
       const accessToken = await token();
 
       // 2. Muestras el texto real del token en el alert
-      console.log("Access token: " , accessToken);
+      console.log("Access token: ", accessToken);
     } catch (error) {
-      console.log("No se pudo obtener el token: " , error);
+      console.log("No se pudo obtener el token: ", error);
     }
   }
 
@@ -160,6 +165,8 @@ export function App() {
 
             </div>
 
+
+
             <div className="contenedor-libro-panel-administrador">
               {Identificador()}
               <div className="contenedor-todoo">
@@ -169,6 +176,17 @@ export function App() {
                   <h1>Encuentra tu próxima lectura</h1>
                   <p>Explora nuestra colección y déjate llevar por una nueva historia.</p>
                 </header>
+
+                {recomeLibroDTO && (
+                  <RecomendacionLibro
+                    clickNotificacion={() => navigate('/libros/' + recomeLibroDTO.idLibro)}
+                    precio={recomeLibroDTO.precio}
+                    imagen="null"
+                    titulo={recomeLibroDTO.titulo}
+                    autor={recomeLibroDTO.autor}
+                    stockDisponible={recomeLibroDTO.disponibles}
+                  />
+                )} 
 
                 <div className="grid-libros">
                   {libros?.map((libro) => (

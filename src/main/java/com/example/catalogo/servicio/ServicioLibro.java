@@ -96,12 +96,31 @@ public class ServicioLibro {
         return librosfrontend;
     }
 
-    public boolean agregaLibroAdmin(LibroAgregarAdmin entity){
-        if(entity== null) return false;
+    public boolean agregaLibroAdmin(LibroAgregarAdmin entity) {
+        if (entity == null)
+            return false;
 
-        Libro nuevo = new Libro(entity.titulo(),entity.autor(), entity.precio(), entity.imaUrl(), entity.sinopsis(), entity.disponibles());
+        Libro nuevo = new Libro(entity.titulo(), entity.autor(), entity.precio(), entity.imaUrl(), entity.sinopsis(),
+                entity.disponibles());
         repositorioLibros.save(nuevo);
 
         return true;
+    }
+
+    public List<LibroDTO> libroAleatorio() {
+        List<Libro> recomendado = repositorioLibros.findByRandomLibro();
+
+        if (recomendado.isEmpty() || recomendado == null) {
+            return null;
+        }
+        List<LibroDTO> librosfrontend = new ArrayList<>();
+        recomendado.forEach(lib -> {
+            System.out.println("Libro enviado a la petición: " + lib);
+            // por cada libro que este contenido en libDispon
+            librosfrontend.add(new LibroDTO(lib.getIdLibro(), lib.getnomLib(), lib.getAutorLibro(), lib.getPrecio(),
+                    lib.getImagen(), lib.getSinopsis(), lib.getDisponibles()));
+        });
+
+        return librosfrontend;
     }
 }

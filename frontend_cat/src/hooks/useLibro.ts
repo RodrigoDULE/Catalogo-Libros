@@ -9,11 +9,11 @@ export function useTodosLibros(paginacion: number, criterio: string) {
 
     useEffect(() => {
         async function recuperaPaginacion() {
-                const response = await mappearLibrosDTO.recuperaLibrosDTO(paginacion, 8);
+            const response = await mappearLibrosDTO.recuperaLibrosDTO(paginacion, 12);
 
-                if (response) {
-                    setLibros(response)
-                }
+            if (response) {
+                setLibros(response)
+            }
         }
 
         async function recuperaCriterio() {
@@ -23,9 +23,9 @@ export function useTodosLibros(paginacion: number, criterio: string) {
             }
         }
 
-        if(criterio === ""){
+        if (criterio === "") {
             recuperaPaginacion()
-        }else{
+        } else {
             recuperaCriterio()
         }
 
@@ -35,7 +35,7 @@ export function useTodosLibros(paginacion: number, criterio: string) {
     return libros;
 }
 
-export function useDetallesLibro(id: string){
+export function useDetallesLibro(id: string) {
     const [seleccionado, setSeleccionado] = useState<any>(null);
 
     useEffect(() => {
@@ -58,4 +58,36 @@ export function useDetallesLibro(id: string){
 
 export async function addLibroAdmin(libro: LibroDTO, accessToken: string) {
     return agregarLibroAdministrador(libro, accessToken);
+}
+
+export function useRecomendado() {
+    const [recomendados, setRecomendados] = useState<LibroDTO[]>([]);
+   // const [libroActual, setLibroActual] = useState<LibroDTO>();
+    const [indice, setIndice] = useState(0);
+    useEffect(() => {
+
+        async function cargarRecomendado() {
+            const response = await mappearLibrosDTO.recuperarecomendacion();
+            if (response) {
+                setRecomendados(response ?? []);
+            }
+        }
+
+        cargarRecomendado();
+    }, []);
+
+    useEffect(() => {
+        if(recomendados.length < 2) return;
+        
+        // setInterval no bloquea el hilo esperando que termine su ejecucion, es asincrono y corre en segundo plano, cada que se cumple el tiempo, 
+        //  motor de typescript mete la funcion dentro de una cola de tareas que se ejecuta cuando el hilo este libre  
+        const tiempoTrans = window.setInterval(() => {
+            setIndice(actual => (actual+1) % recomendados.length);
+        }, 5000)    
+
+        return () => window.clearInterval(tiempoTrans); 
+    } ,[recomendados])
+
+    return { recomendados, indice };
+
 }
