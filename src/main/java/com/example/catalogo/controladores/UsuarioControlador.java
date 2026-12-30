@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 
 @RestController
-@RequestMapping("api/usuario")
+@RequestMapping("/usuario")
 @CrossOrigin(origins = "http://localhost:5173")
 public class UsuarioControlador {
     

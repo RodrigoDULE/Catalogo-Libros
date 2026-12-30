@@ -7,7 +7,7 @@ import type { DatosItemCarrtio } from '../models/DatosItemCarrito';
 export async function AgregarItemCarrito(itemAgregar: DatosItemCarrtio, accessToken: string) {
 
   //hay una gran diferencia entre poner comillas simples y comillas invertidas, las simples hacen que todo sea un texto, y las invertidas hacen inyecciones de variables como es en este caso
-  const response = await axios.post("http://localhost:8080/api/carritoCompra/agregaCarrito", itemAgregar, { headers: { Authorization: `Bearer ${accessToken}` } });
+  const response = await axios.post("/carritoCompra/agregaCarrito", itemAgregar, { headers: { Authorization: `Bearer ${accessToken}` } });
 
   return response.data
 }
@@ -17,7 +17,7 @@ export async function RecuperaLibrosCarrito(carrito: {
   pagina: number,
   size: number
 }, accessToken: string) {
-  const response = await axios.get("http://localhost:8080/api/carritoCompra/recuperaLibros", { params: carrito, headers:{Authorization: `Bearer ${accessToken}`} })
+  const response = await axios.get("/carritoCompra/recuperaLibros", { params: carrito, headers:{Authorization: `Bearer ${accessToken}`} })
 
   return response.data;
 }
@@ -51,7 +51,7 @@ export async function borraItemCarrito(carrito: {
   Auth0ID: string,
   idLibro: number
 }, accessToken: string) {
-  const response = await axios.delete("http://localhost:8080/api/carritoCompra/borraLibroCarrito", { params: carrito, headers:{Authorization: `Bearer ${accessToken}`} });
+  const response = await axios.delete("/carritoCompra/borraLibroCarrito", { params: carrito, headers:{Authorization: `Bearer ${accessToken}`} });
 
   return response.data;
 }

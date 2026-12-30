@@ -1,12 +1,7 @@
 import './App2.css'
-import { Buscador } from './components/BarraBuscadora'
 import { useEffect, useState } from 'react';
 import { TarjetaLibro } from './components/Tarjeta'
-import { Boton1 } from './components/Buttons'
-import loginimg from './assets/login.png'
 import { DetallesLibro } from './pages/DetallesLibro'
-import favoritos from './assets/favoritos.png'
-import carritoCompra from './assets/carrito.png'
 import { Mostrarfavorito } from './pages/Favorito'
 import { Paginacion } from './components/Paginacion'
 import { CarritoCompra } from './pages/CarritoCompra'
@@ -14,16 +9,17 @@ import { CarritoCompra } from './pages/CarritoCompra'
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { useTodosLibros } from './hooks/useLibro';
 import { useUsuario } from './hooks/useUsuario';
-import { PanelAdministracion } from './components/PanelAdministrador'
+import { PanelAdministracion } from './components/AgregarLibroAdmin'
 import { RecomendacionLibro } from './components/PanelLibroRecomendado'
 import { AgregarLibro } from './pages/AgregarLibro'
 import { useIniciarSesion } from './hooks/useUsuario'
 import { useRecomendado } from './hooks/useLibro'
+import { ComponenteCompleto } from './components/PanelIntegracionBusqueda'
+import { PieDePagina } from './components/PiePagina';
 
 export function App() {
-  const [busqueda, setBusqueda] = useState('')
 
-  const { isLoading, isAuthenticated, registrar, desvincular, user, error, token } = useIniciarSesion();
+  const { isLoading, user } = useIniciarSesion();
   const location = useLocation()
   //instanciamos navigate 
   const navigate = useNavigate()
@@ -53,46 +49,6 @@ export function App() {
 
   if (isLoading) return "Loading...";
 
-  const mostrarToken = async () => {
-    try {
-      // 1. Ejecutas la función token() usando await para esperar el resultado
-      const accessToken = await token();
-
-      // 2. Muestras el texto real del token en el alert
-      console.log("Access token: ", accessToken);
-    } catch (error) {
-      console.log("No se pudo obtener el token: ", error);
-    }
-  }
-
-  //Creamos la logica de si esta autenticado o no
-  const usuarioExistente = () => {
-    if (isAuthenticated && user) {
-      //Extraemos el arreglo de roles usando la misma URL exacta del namespace
-
-      return (<>
-        {/*<p>Bienvenido {user.email}</p>*/}
-        { /*<h1>User Profile</h1>
-
-        <pre>{JSON.stringify(user, null, 2)}</pre>*/}
-        {/* Aquí muestras la foto de perfil */}
-        <img
-          src={user?.picture || "https://via.placeholder.com/40"}
-          className="usuario_loggeado "
-          onClick={mostrarToken}
-        />
-
-        <Boton1 onClick={() => desvincular()} nombreBoton="Salir" />
-      </>);
-    } else {
-      return (
-        <>
-          {error && <p>Error: {error.message}</p>}
-          <img src={loginimg} className="img-login" onClick={() => registrar()} />
-        </>);
-    }
-  }
-
 
   function Identificador() {
     if (esAdmin) {
@@ -108,7 +64,17 @@ export function App() {
   }
 
   return (
-    <main style={{ backgroundColor: 'white' }}>
+    <main
+      style={{ backgroundColor: 'white' }}
+      onClickCapture={(event) => {
+        if (event.target instanceof Element && event.target.closest('button')) {
+          const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : 'smooth';
+          window.scrollTo({ top: 0, behavior });
+        }
+      }}
+    >
       <Routes>
 
         {/* === PANTALLA PRINCIPAL === */}
@@ -116,77 +82,30 @@ export function App() {
         <Route path="/" element={
           <div className="raiz-imagen">
 
+            <ComponenteCompleto />
 
-            {/*barra de busqueda */}
-            <div className="contenedor-barra">
-
-              <div className="acciones-cabecera">
-                <div className="marca-libreria">
-                  <span>Rodrigo Duque</span>
-                  <small>CATÁLOGO DE LIBROS</small>
-                </div>
-                {usuarioExistente()}
-
-                <img src={favoritos} className="img-fav" onClick={() => {
-                  if (isAuthenticated && user) {
-                    navigate("/favoritos")
-                  } else {
-                    alert("Registrate para entrar en este apartado...")
-                  }
-                }} />
-
-                <img src={carritoCompra} className="img-fav" onClick={() => {
-                  if (isAuthenticated && user) {
-                    navigate("/carritoCompra")
-                  } else {
-                    alert("Registrate para entrar en este apartado...")
-                  }
-                }} />
-              </div>
-
-              <div>
-                <Buscador
-                  textBusqueda={busqueda}
-                  textoEntrada={setBusqueda}
-                  Enter={async () => {
-                    setCriterio(busqueda)
-                  }}
-                />
-
-                <Boton1
-                  nombreBoton="Buscador"
-                  onClick={async () => {
-                    setCriterio(busqueda)
-                  }}
-                />
-              </div>
-
-
-
-            </div>
-
-
+            {recomeLibroDTO && (
+              <RecomendacionLibro
+                clickNotificacion={() => navigate('/libros/' + recomeLibroDTO.idLibro)}
+                precio={recomeLibroDTO.precio}
+                imagen={recomeLibroDTO.imaUrl}
+                titulo={recomeLibroDTO.titulo}
+                autor={recomeLibroDTO.autor}
+                stockDisponible={recomeLibroDTO.disponibles}
+                sinopsis={recomeLibroDTO.sinopsis}
+              />
+            )}
 
             <div className="contenedor-libro-panel-administrador">
               {Identificador()}
               <div className="contenedor-todoo">
 
                 <header className="encabezado-coleccion">
-                  <span className="etiqueta-coleccion">UN LUGAR PARA CADA HISTORIA</span>
+                  <span className="etiqueta-coleccion">CATÁLOGO DE LA TIENDITA FEMINISTA</span>
                   <h1>Encuentra tu próxima lectura</h1>
                   <p>Explora nuestra colección y déjate llevar por una nueva historia.</p>
                 </header>
 
-                {recomeLibroDTO && (
-                  <RecomendacionLibro
-                    clickNotificacion={() => navigate('/libros/' + recomeLibroDTO.idLibro)}
-                    precio={recomeLibroDTO.precio}
-                    imagen="null"
-                    titulo={recomeLibroDTO.titulo}
-                    autor={recomeLibroDTO.autor}
-                    stockDisponible={recomeLibroDTO.disponibles}
-                  />
-                )} 
 
                 <div className="grid-libros">
                   {libros?.map((libro) => (
@@ -224,6 +143,8 @@ export function App() {
             </div>
           </div>
 
+
+
         } />
 
         {/* === PANTALLA DE DETALLES === */}
@@ -234,6 +155,8 @@ export function App() {
         <Route path="/agregarLibro" element={<AgregarLibro />} />
 
       </Routes>
+
+      <PieDePagina />
     </main>
   );
 }

@@ -48,19 +48,30 @@ public class ServicioLibro {
         return librosfrontend;
     }
 
-    public List<LibroDTO> encuentraPorCriterio(String criterio) {
-        List<Libro> disponibles = repositorioLibros.findByNomLibContainingIgnoreCase(criterio);
+    public Page<LibroDTO> encuentraPorCriterio(String criterio, int pagina, int noLibros) {
+
+        //configuracion de page
+        Pageable configuracion = PageRequest.of(pagina, noLibros);
+        Page<Libro> disponibles = repositorioLibros.findByNomLibContainingIgnoreCase(criterio, configuracion);
         if (disponibles.isEmpty()) {
-            return Collections.emptyList(); // retornamos una lista vacia
+            return null; // retornamos una lista vacia
         }
-        List<LibroDTO> librosfrontend = new ArrayList<>();
-        disponibles.forEach(lib -> {
+
+        // 3. Convertimos la Page<Libro> a Page<LibroDTO> usando .map()
+        Page<LibroDTO> librosfrontend = disponibles.map(lib -> {
             System.out.println("Libro enviado a la petición: " + lib);
-            // por cada libro que este contenido en libDispon
-            librosfrontend.add(new LibroDTO(lib.getIdLibro(), lib.getnomLib(), lib.getAutorLibro(), lib.getPrecio(),
-                    lib.getImagen(), lib.getSinopsis(), lib.getDisponibles()));
+
+            return new LibroDTO(
+                    lib.getIdLibro(),
+                    lib.getnomLib(),
+                    lib.getAutorLibro(),
+                    lib.getPrecio(),
+                    lib.getImagen(),
+                    lib.getSinopsis(),
+                    lib.getDisponibles());
         });
 
+        // 4. Retornamos la nueva página
         return librosfrontend;
     }
 

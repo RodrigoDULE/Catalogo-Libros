@@ -10,9 +10,9 @@ export function Paginacion({botonRetroceso, botonSiguiente, numeroPagina}: pagin
 
     return(
         <div className="paginacion-contenedor">
-            <button onClick={botonRetroceso}> Ant </button>
+            <button onClick={botonRetroceso}>  Anterior </button>
                 <p>{numeroPagina}</p>
-            <button onClick={botonSiguiente}> Sig </button>
+            <button onClick={botonSiguiente}> Siguiente </button>
         </div>
 
     )

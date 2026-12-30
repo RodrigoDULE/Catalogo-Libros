@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController // regresa unicamente formato JSON
-@RequestMapping("/api/controladorLibros")
+@RequestMapping("/libros")
 @CrossOrigin(origins = "http://localhost:5173") // para que el localhost del front pueda hacer peticiones al back
 public class LibroControlador {
 
@@ -33,7 +33,7 @@ public class LibroControlador {
         this.servicioLibro = servicioLibro;
     }
 
-    @GetMapping("/api/publica/todos")
+    @GetMapping("/publica/todos")
     public ResponseEntity<Page<LibroDTO>> obtenerLibros(@RequestParam int numeroPagina,
             @RequestParam int numeroLibros) {
 
@@ -54,15 +54,15 @@ public class LibroControlador {
 
     }
 
-    @GetMapping("/api/publica/buscar")
-    public ResponseEntity<List<LibroDTO>> obtenerLibrosporCriterio(@RequestParam("criterio") String criterio) {
+    @GetMapping("/publica/buscar")
+    public ResponseEntity<Page<LibroDTO>> obtenerLibrosporCriterio(@RequestParam("criterio") String criterio, @RequestParam("pagina") int pagina, @RequestParam("noLibros") int noLibros) {
         System.out.println("Criterio: " + criterio + " recibido.");
 
         if (criterio == "" || criterio == null) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
         }
 
-        List<LibroDTO> libDispon = servicioLibro.encuentraPorCriterio(criterio);
+        Page<LibroDTO> libDispon = servicioLibro.encuentraPorCriterio(criterio, pagina, noLibros);
 
         if (libDispon != null) {
             return ResponseEntity.status(HttpStatus.OK).body(libDispon);
@@ -72,7 +72,7 @@ public class LibroControlador {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(null);
     }
 
-    @GetMapping("/api/publica/seleccionado")
+    @GetMapping("/publica/seleccionado")
     public ResponseEntity<LibroDTO> obtenerDetallesLibro(@RequestParam("idLibro") String id) {
 
         if (id == "" || id == null) {
@@ -88,7 +88,7 @@ public class LibroControlador {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(lib);
     }
 
-    @GetMapping("/api/publica/filtroxautor")
+    @GetMapping("/publica/filtroxautor")
     public ResponseEntity<Page<LibroDTO>> obtenerFiltroxAutor(@RequestParam String nombreAutor,
             @RequestParam int cantidadLibros) {
         if (nombreAutor == null || nombreAutor == "") {
@@ -116,7 +116,7 @@ public class LibroControlador {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(bol);
     }
 
-    @GetMapping("/api/publica/recomendado")
+    @GetMapping("/publica/recomendado")
     public ResponseEntity<List<LibroDTO>> libroRecomendado() {
         List<LibroDTO> recomeDto = servicioLibro.libroAleatorio();
         if (recomeDto == null || recomeDto.isEmpty()) {

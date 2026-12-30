@@ -1,18 +1,20 @@
+@import '../palette.css';
+
 .contendor-principal{
-    background-color: bisque;
+    background-color: var(--palette-surface-tint);
     padding: 25px;
 }
 
 .bttons{
     height: 35px;
     width: 100px;
-    background-color: #6045c5;
-    color: rgb(255, 255, 255);
+    background-color: var(--palette-primary);
+    color: var(--palette-surface);
     border: 15px;
     border-radius: 10px;
 }
 
 .bttons:hover{
     transform: translateY(-1px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 24px rgba(75, 0, 99, 0.12);
 }

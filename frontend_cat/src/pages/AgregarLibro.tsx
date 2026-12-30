@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
 import { type LibroDTO } from '../models/LibroDTO'
 import { addLibroAdmin } from '../hooks/useLibro'
-import guardarLibro from  '../assets/guardarLibro.jpg'
+import guardarLibro from '../assets/guardarLibro.jpg'
 import './AgregarLibro.css'
 const libroInicial: LibroDTO = {
     idLibro: '',
@@ -60,7 +60,8 @@ export function AgregarLibro() {
                 />
 
                 <p className="titulos">Imagen URL</p>
-                <input type="text"
+                <input type="file"
+                    accept="image/*"
                     className="campos-texto"
                     placeholder="Imagen URL..."
                     value={libroEnviar?.imaUrl}
@@ -84,14 +85,14 @@ export function AgregarLibro() {
 
                 />
                 <br></br>
-                <button className="boton"onClick={() => {
+                <button className="boton" onClick={() => {
 
                     void handle()
                 }}> Guardar Libro</button>
             </div>
 
             <div className="panel_imagen">
-                <img src={guardarLibro}/>
+                <img src={guardarLibro} />
             </div>
         </div>
     )

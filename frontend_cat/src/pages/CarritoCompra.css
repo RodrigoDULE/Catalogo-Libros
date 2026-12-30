@@ -3,6 +3,7 @@
     padding: 24px clamp(16px, 5vw, 72px) 56px;
     box-sizing: border-box;
     color: #30264b;
+    margin-top: -20px;
     background:
         radial-gradient(ellipse at 50% -15%, rgba(224, 214, 255, 0.72), transparent 48%),
         linear-gradient(180deg, #faf8fd 0%, #fff 50%, #faf9fc 100%);

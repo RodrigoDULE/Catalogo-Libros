@@ -1,4 +1,3 @@
-import './PanelAdministrador.css'
 
 interface administracion{
     totalLibros: number;

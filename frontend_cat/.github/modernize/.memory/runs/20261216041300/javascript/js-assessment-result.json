@@ -1,0 +1,143 @@
+{
+  "input_name": "JavaScript/TypeScript dependency updates",
+  "analysis_method": "npm-check-updates",
+  "status": "success",
+  "result": {
+    "finding": "21 dependency update(s) available",
+    "confidence": "high",
+    "evidence": [
+      "C:\\Users\\rodri\\Desktop\\Catalogo-Libros\\frontend_cat\\.github\\modernize\\.memory\\runs\\20261216041300\\javascript\\js-assessment-report.md"
+    ],
+    "values": [
+      {
+        "category": "Updates",
+        "package": "@storybook/addon-a11y",
+        "current": "^11.0.4",
+        "latest": "^11.0.6"
+      },
+      {
+        "category": "Updates",
+        "package": "@storybook/addon-docs",
+        "current": "^11.0.4",
+        "latest": "^11.0.6"
+      },
+      {
+        "category": "Updates",
+        "package": "@storybook/addon-vitest",
+        "current": "^11.0.4",
+        "latest": "^11.0.6"
+      },
+      {
+        "category": "Updates",
+        "package": "@storybook/react-vite",
+        "current": "^11.0.4",
+        "latest": "^11.0.6"
+      },
+      {
+        "category": "Updates",
+        "package": "eslint-plugin-storybook",
+        "current": "^11.0.4",
+        "latest": "^11.0.6"
+      },
+      {
+        "category": "Updates",
+        "package": "storybook",
+        "current": "^11.0.4",
+        "latest": "^11.0.6"
+      },
+      {
+        "category": "Updates",
+        "package": "@auth0/auth0-react",
+        "current": "^2.24.1",
+        "latest": "^2.31.0"
+      },
+      {
+        "category": "Updates",
+        "package": "@types/react",
+        "current": "^19.2.17",
+        "latest": "^19.3.4"
+      },
+      {
+        "category": "Updates",
+        "package": "@types/react-dom",
+        "current": "^19.2.3",
+        "latest": "^19.3.0"
+      },
+      {
+        "category": "Updates",
+        "package": "@vitejs/plugin-react",
+        "current": "^6.0.4",
+        "latest": "^6.3.1"
+      },
+      {
+        "category": "Updates",
+        "package": "axios",
+        "current": "^1.19.0",
+        "latest": "^1.22.0"
+      },
+      {
+        "category": "Updates",
+        "package": "eslint",
+        "current": "^10.8.0",
+        "latest": "^10.17.0"
+      },
+      {
+        "category": "Updates",
+        "package": "globals",
+        "current": "^17.7.0",
+        "latest": "^17.15.0"
+      },
+      {
+        "category": "Updates",
+        "package": "react",
+        "current": "^19.2.8",
+        "latest": "^19.3.1"
+      },
+      {
+        "category": "Updates",
+        "package": "react-dom",
+        "current": "^19.2.8",
+        "latest": "^19.3.1"
+      },
+      {
+        "category": "Updates",
+        "package": "react-router-dom",
+        "current": "^7.9.6",
+        "latest": "^7.18.7"
+      },
+      {
+        "category": "Updates",
+        "package": "typescript-eslint",
+        "current": "^8.65.0",
+        "latest": "^8.76.0"
+      },
+      {
+        "category": "Updates",
+        "package": "vite",
+        "current": "^8.2.0",
+        "latest": "^8.4.4"
+      },
+      {
+        "category": "Updates",
+        "package": "@types/node",
+        "current": "^24.13.3",
+        "latest": "^26.6.12"
+      },
+      {
+        "category": "Updates",
+        "package": "typescript",
+        "current": "~6.0.2",
+        "latest": "~7.0.2"
+      },
+      {
+        "category": "Updates",
+        "package": "eslint-plugin-react-refresh",
+        "current": "^0.5.3",
+        "latest": "^0.5.8"
+      }
+    ]
+  },
+  "execution_time_seconds": 0,
+  "timestamp": "2026-12-16T04:12:57.845Z",
+  "run_id": "20261216041300"
+}
