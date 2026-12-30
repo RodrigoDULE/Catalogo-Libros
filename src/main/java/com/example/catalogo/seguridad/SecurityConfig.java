@@ -29,7 +29,7 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable()) // Desactivar CSRF ya que usamos tokens
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/controladorLibros/api/publica/**").permitAll() // Rutas públicas (Login/Registro)
+                        .requestMatchers("/libros/publica/**").permitAll() // Rutas públicas (Login/Registro)
                         .requestMatchers("/api/usuario/**", "/error").permitAll() // Rutas públicas (Login/Registro)
                         .requestMatchers(HttpMethod.POST, "/api/controladorLibros/agregarLibroAdmin")
                         .hasAuthority("ROLE_administrador")

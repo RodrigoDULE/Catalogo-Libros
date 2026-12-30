@@ -1,5 +1,6 @@
 .pagina-detalles {
     min-height: 100vh;
+    margin-top: -20px;
     padding: 24px clamp(16px, 5vw, 72px) 56px;
     box-sizing: border-box;
     color: #30264b;

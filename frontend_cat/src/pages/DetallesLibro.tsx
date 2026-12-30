@@ -1,6 +1,5 @@
 import { useParams } from 'react-router-dom';
 import '../App.css'
-import { Buscador } from '../components/BarraBuscadora'
 import { Boton1, } from '../components/Buttons'
 import './DetallesLibro.css'
 import { useEffect, useState } from 'react';
@@ -13,14 +12,13 @@ import { useDetallesLibro } from '../hooks/useLibro'
 import { mappearLibrosDTO } from '../service/servicioLibros'
 import { useAgregarCarrito } from '../hooks/useCarrito'
 import { useAgregarFavorito } from '../hooks/useFavorito'
+import { ComponenteCompleto } from '../components/PanelIntegracionBusqueda'
 
 export function DetallesLibro() {
     //obtiene el id del libro directamente de la url
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate()
     const seleccionado = useDetallesLibro(id || "");
-
-    const [busqueda, setBusqueda] = useState('');
 
     const [librosAutor, setLibrosAutor] = useState<any[]>([]);
     const {agregarItem} = useAgregarCarrito()
@@ -78,27 +76,7 @@ export function DetallesLibro() {
     return (
         <div className="pagina-detalles">
 
-            <div className="contenedor-barra-busqueda">
-                <button className="marca-detalles" onClick={() => navigate('/')} type="button">
-                    <span>Librería &amp; Co.</span>
-                    <small>CATÁLOGO DE LIBROS</small>
-                </button>
-
-
-                <Buscador
-                    textBusqueda={busqueda}
-                    textoEntrada={setBusqueda}
-
-                    Enter={() => {
-                        navigate('/', { state: { busqueda } }) /*Nos posisionamos en la vista principal de la pagina */
-                    }}
-                />
-
-                <Boton1
-                    nombreBoton="Buscador"
-                    onClick={() => navigate('/', { state: { busqueda } })}
-                />
-            </div>
+             <ComponenteCompleto/>
 
             {seleccionado && (
                 <section className="contenedor-tarjetas">

@@ -1,12 +1,11 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth0 } from '@auth0/auth0-react';
-import { Buscador } from '../components/BarraBuscadora'
 import { Boton1 } from '../components/Buttons'
 import { useAgregarCarrito, useCarrito } from '../hooks/useCarrito'
 import { TarjetaCarrito } from '../components/Tarjeta'
 import './CarritoCompra.css'
 import '../App.css'
+import { ComponenteCompleto } from '../components/PanelIntegracionBusqueda';
 
 
 export function CarritoCompra() {
@@ -14,7 +13,6 @@ export function CarritoCompra() {
     const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
     const navigate = useNavigate()
     const { isAuthenticated, user } = useAuth0();
-    const [busqueda, setBusqueda] = useState("")
     // const[paginacion, setPaginacion] = useState(0);
     if (!isAuthenticated) {
         navigate("/")
@@ -35,25 +33,7 @@ export function CarritoCompra() {
     return (
         <main className="contenedor-principal-carrito">
 
-            <div className="cabecera-carrito">
-                <button className="marca-carrito" onClick={() => navigate('/')} type="button">
-                    <span>Librería &amp; Co.</span>
-                    <small>CATÁLOGO DE LIBROS</small>
-                </button>
-
-                <Buscador
-                    textBusqueda={busqueda}
-                    textoEntrada={setBusqueda}
-                    Enter={() => {
-                        navigate('/', { state: { busqueda } })
-                    }}
-                />
-
-                <Boton1
-                    nombreBoton="Buscador"
-                    onClick={() => navigate('/', { state: { busqueda } })}
-                />
-            </div>
+            <ComponenteCompleto/>
 
             <div className="carrito-encabezado">
                 <div>

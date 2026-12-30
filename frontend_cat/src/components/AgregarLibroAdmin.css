@@ -1,22 +1,24 @@
+@import '../palette.css';
+
 .panel-principal {
     border-radius: 5px;
     width: 25%;
     height: auto;
-    background-color: rgb(255, 255, 255);
+    background-color: var(--palette-surface);
     box-sizing: border-box;
     padding: 12px;
-    border: 1px solid #d267fc56;
-    box-shadow: 1px solid rgba(0, 0, 0, 0.178);
+    border: 1px solid var(--palette-border);
+    box-shadow: 0 5px 14px rgba(75, 0, 99, 0.12);
 
 }
 
 .panel-informacion {
     border: 50px;
     border-radius: 5px;
-    background-color: rgba(80, 4, 110, 0.178);
+    background-color: rgba(214, 154, 216, 0.22);
     margin-top: 20px;
     padding: 12px;
-    border: 1px solid #d267fc56;
+    border: 1px solid var(--palette-border);
 }
 
 .boton-agregar-libro {
@@ -24,10 +26,10 @@
     border-radius: 5px;
     height: 30px;
     width: 100%;
-    background-color: rgb(86, 18, 112);
-    border-color: aqua;
+    background-color: var(--palette-primary);
+    border-color: var(--palette-primary);
     margin-top: 10px;
-    color: rgb(253, 253, 253);
+    color: var(--palette-surface);
 }
 
 
@@ -35,3 +37,4 @@
     text-align: center;
     text-shadow: 0ch;
 }
+

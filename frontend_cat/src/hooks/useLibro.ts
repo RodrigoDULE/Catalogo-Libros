@@ -9,7 +9,7 @@ export function useTodosLibros(paginacion: number, criterio: string) {
 
     useEffect(() => {
         async function recuperaPaginacion() {
-            const response = await mappearLibrosDTO.recuperaLibrosDTO(paginacion, 12);
+            const response = await mappearLibrosDTO.recuperaLibrosDTO(paginacion, 8);
 
             if (response) {
                 setLibros(response)
@@ -17,7 +17,7 @@ export function useTodosLibros(paginacion: number, criterio: string) {
         }
 
         async function recuperaCriterio() {
-            const response = await mappearLibrosDTO.recuperaLibrosCriterioDTO(criterio)
+            const response = await mappearLibrosDTO.recuperaLibrosCriterioDTO(criterio, paginacion, 8)
             if (response) {
                 setLibros(response || [])
             }

@@ -28,7 +28,7 @@ public class Libro {
     private String imagen;
 
 
-    @Column(name= "sinopsis_libro")
+    @Column(name= "sinopsis_libro", columnDefinition = "TEXT")
     private String sinopsis;
 
     @Column(name="enStock")

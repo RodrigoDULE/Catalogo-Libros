@@ -19,7 +19,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 
 @RestController
-@RequestMapping("/api/carritoCompra")
+@RequestMapping("/carritoCompra")
 @CrossOrigin(origins = "http://localhost:5173")
 public class CarritoCompraControlador {
 
@@ -29,7 +29,7 @@ public class CarritoCompraControlador {
         this.servicioCarritoCompras = servicioCarritoCompras;
     }
 
-    @PostMapping("agregaCarrito")
+    @PostMapping("/agregaCarrito")
     public ResponseEntity<Boolean> agregaLibroCarrito(@RequestBody CarritoComprasDTO entity) {
 
         boolean response = servicioCarritoCompras.agregaItemCarrito(entity);

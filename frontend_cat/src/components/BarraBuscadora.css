@@ -1,33 +1,37 @@
+@import '../palette.css';
+
 .barra{
     height: 35px;
     width: 250px;
-    background-color: white(0, 0, 0);
-    color: black(201, 0, 0);
-    border-radius: 50px; /*le da redondes al componente*/
+    background-color: var(--palette-surface);
+    color: var(--palette-primary);
+    border-radius: 8px; /*le da redondes al componente*/
     border-width: 2px;
     border-style: solid;
-    border-color: rgb(168, 168, 168);
+    border-color: rgba(75, 0, 99, 0.1);
+    margin-left: 10px;
+    margin-right: 10px;
 }
 
 .barra:hover{
     transform: translateY(-3px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 12px 24px rgba(75, 0, 99, 0.12);
 }
 
 .barraNumerica{
     margin-top: 10px;
     height: 35px;
     width: 250px;
-    background-color: white;
-    color: black;
+    background-color: var(--palette-surface);
+    color: var(--palette-primary);
     border: 25px; /*Quita las esquinas feas del html*/
     border-radius: 50px; /*le da redondes al componente*/
     border-width: 2px;
     border-style: solid;
-    border-color: rgb(168, 168, 168);
+    border-color: var(--palette-border);
 }
 
 .barraNumerica:hover{
     transform: translateY(-3px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 12px 24px rgba(75, 0, 99, 0.12);
 }

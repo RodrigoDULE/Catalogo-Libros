@@ -38,13 +38,13 @@ export const TarjetaLibro = ({ onClick, precio, nombreLibro, imagen, autor, nume
 
     return (
         <div className={colorTerjeta()} onClick={onClick} > {/*podemos dar click sobre la tarjeta*/}
+            <div style={{ borderRadius: "3px", background: "#cbbefaa1", border: "1px solid #b0a0f892", width: "150px", alignContent: "center", height: "25px" }}>
+                <p > Disponibles: {stockDisponible}</p>
+            </div>
             <img src={imagen} className="imagen" />
             <div className="info-libro">
                 <h3 className="nombre-libro">{nombreLibro}</h3>
                 <p className="autor"> {autor}</p>
-                <div style={{borderRadius: "5px", background: "#cbbefa", border: "1px solid #b0a0f8", width: "150px", marginLeft: "30%"}}>
-                    <p > Disponibles: {stockDisponible}</p>
-                </div>
                 <p className="precio">${precio} MXN</p>
             </div>
         </div>

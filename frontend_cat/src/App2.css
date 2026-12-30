@@ -1,11 +1,15 @@
+@import './palette.css';
+
 .raiz-imagen {
     position: relative;
+    width: calc(100% + 40px);
     min-height: 100vh;
+    margin: -20px;
     padding: 24px clamp(16px, 5vw, 72px) 56px;
     box-sizing: border-box;
     background:
-        radial-gradient(ellipse at 50% -15%, rgba(224, 214, 255, 0.72), transparent 48%),
-        linear-gradient(180deg, #faf8fd 0%, #fff 50%, #faf9fc 100%);
+        radial-gradient(ellipse at 50% -15%, rgba(214, 154, 216, 0.18), transparent 48%),
+        linear-gradient(180deg, var(--palette-surface-soft) 0%, var(--palette-surface) 50%, var(--palette-surface-soft) 100%);
 }
 
 .contenedor-barra {
@@ -19,9 +23,9 @@
     margin: 0 auto 48px;
     padding: 14px 18px;
     background: rgba(255, 255, 255, 0.9);
-    border: 1px solid #eee9f5;
+    border: 1px solid var(--palette-border);
     border-radius: 18px;
-    box-shadow: 0 12px 35px rgba(52, 36, 95, 0.08);
+    box-shadow: 0 12px 35px rgba(75, 0, 99, 0.08);
     backdrop-filter: blur(16px);
 }
 
@@ -33,28 +37,6 @@
     min-height: 38px;
 }
 
-.marca-libreria {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    margin-right: auto;
-    color: #34245f;
-    line-height: 1.15;
-}
-
-.marca-libreria span {
-    font-size: 0.95rem;
-    font-weight: 750;
-    letter-spacing: -0.02em;
-}
-
-.marca-libreria small {
-    color: #8d829e;
-    font-size: 0.58rem;
-    font-weight: 650;
-    letter-spacing: 0.12em;
-}
-
 .contenedor-barra .barra {
     flex: 1 1 auto;
     min-width: 0;
@@ -63,16 +45,16 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0 16px;
-    color: #34245f;
-    background: #faf9fc;
-    border: 1px solid #e9e3f1;
+    color: var(--palette-primary);
+    background: var(--palette-surface-soft);
+    border: 1px solid var(--palette-border);
     border-radius: 13px;
     transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .contenedor-barra .barra:focus {
-    border-color: #a994df;
-    box-shadow: 0 0 0 4px rgba(169, 148, 223, 0.16);
+    border-color: var(--palette-accent);
+    box-shadow: 0 0 0 4px rgba(214, 154, 216, 0.2);
     outline: none;
 }
 
@@ -88,48 +70,31 @@
     min-width: 104px;
     height: 44px;
     padding: 0 18px;
-    color: #fff;
+    color: var(--palette-surface);
     font: inherit;
     font-size: 0.86rem;
     font-weight: 650;
-    background: #6045a5;
-    border: 1px solid #6045a5;
+    background: var(--palette-primary);
+    border: 1px solid var(--palette-primary);
     border-radius: 13px;
     cursor: pointer;
-    box-shadow: 0 5px 12px rgba(96, 69, 165, 0.17);
+    box-shadow: 0 5px 12px rgba(75, 0, 99, 0.17);
     transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
 .contenedor-barra .bttons:hover {
-    background: #4f378f;
-    box-shadow: 0 8px 18px rgba(96, 69, 165, 0.22);
+    background: var(--palette-primary-hover);
+    box-shadow: 0 8px 18px rgba(75, 0, 99, 0.22);
     transform: translateY(-1px);
 }
 
 .contenedor-barra .bttons:focus-visible,
-.contenedor-barra .img-login:focus-visible,
 .contenedor-barra .img-fav:focus-visible,
 .contenedor-barra .usuario_loggeado:focus-visible {
-    outline: 3px solid #c5b3ff;
+    outline: 3px solid var(--palette-accent);
     outline-offset: 3px;
 }
 
-.contenedor-barra > .acciones-cabecera .bttons {
-    min-width: 68px;
-    height: 36px;
-    padding: 0 12px;
-    color: #6045a5;
-    background: #f5f1fb;
-    border-color: #eee8f7;
-    box-shadow: none;
-}
-
-.contenedor-barra > .acciones-cabecera .bttons:hover {
-    background: #eee8f8;
-    box-shadow: none;
-}
-
-.contenedor-barra .img-login,
 .contenedor-barra .img-fav,
 .contenedor-barra .usuario_loggeado {
     flex: 0 0 36px;
@@ -137,18 +102,17 @@
     height: 36px;
     box-sizing: border-box;
     padding: 7px;
-    background: #f7f4fb;
-    border: 1px solid #eee8f5;
+    background: var(--palette-surface-soft);
+    border: 1px solid var(--palette-border);
     border-radius: 11px;
     object-fit: contain;
     cursor: pointer;
     transition: background-color 160ms ease, transform 160ms ease;
 }
 
-.contenedor-barra .img-login:hover,
 .contenedor-barra .img-fav:hover,
 .contenedor-barra .usuario_loggeado:hover {
-    background: #eee8f8;
+    background: var(--palette-surface-tint);
     transform: translateY(-1px);
 }
 
@@ -157,7 +121,10 @@
     align-items: flex-start;
     gap: clamp(18px, 2.5vw, 32px);
     width: min(100%, 1440px);
-    margin: 0 auto;
+    /*margin: 0 auto;*/
+    margin: 32px auto 0;
+    padding: 28px 0;
+    border-top: 1px solid var(--palette-border);
 }
 
 .contenedor-todoo {
@@ -167,22 +134,22 @@
 
 .encabezado-coleccion {
     max-width: 700px;
-    margin: 0 auto 30px;
-    text-align: center;
+    text-align: left;
 }
 
 .etiqueta-coleccion {
     display: inline-block;
     margin-bottom: 10px;
-    color: #8068b5;
+    color: var(--palette-muted);
     font-size: 0.68rem;
     font-weight: 750;
     letter-spacing: 0.16em;
 }
 
+
 .encabezado-coleccion h1 {
     margin: 0;
-    color: #30264b;
+    color: var(--palette-primary);
     font-size: clamp(1.8rem, 4vw, 2.75rem);
     font-weight: 650;
     letter-spacing: -0.045em;
@@ -191,7 +158,7 @@
 
 .encabezado-coleccion p {
     margin: 12px 0 0;
-    color: #777184;
+    color: var(--palette-muted);
     font-size: 0.98rem;
     line-height: 1.6;
 }
@@ -199,10 +166,9 @@
 .grid-libros {
     gap: 22px;
     margin-top: 0;
-}
-
-.usuario_loggeado{
-    border: 1px ;
+     margin: 32px auto 0;
+    padding: 28px 0;
+    border-top: 1px solid var(--palette-border);
 }
 
 @media (max-width: 800px) {
@@ -244,7 +210,6 @@
         gap: 7px;
     }
 
-    .contenedor-barra .img-login,
     .contenedor-barra .img-fav,
     .contenedor-barra .usuario_loggeado {
         flex-basis: 32px;
@@ -262,14 +227,6 @@
         padding: 0 12px;
     }
 
-    .marca-libreria span {
-        font-size: 0.82rem;
-    }
-
-    .marca-libreria small {
-        font-size: 0.5rem;
-    }
-
     .encabezado-coleccion p {
         font-size: 0.9rem;
     }
@@ -278,7 +235,6 @@
 @media (prefers-reduced-motion: reduce) {
     .contenedor-barra .barra,
     .contenedor-barra .bttons,
-    .contenedor-barra .img-login,
     .contenedor-barra .img-fav {
         transition: none;
     }

@@ -5,7 +5,7 @@ export function AgregarLibFavorito(LibroDTO: {
     idLibroAgregar: string
     auth0ID: string
 }, AccessToken: string) {
-    const respuesta = axios.post("http://localHost:8080/agregarfavorito/libfav", LibroDTO, {headers : {Authorization: `Bearer ${AccessToken}`}})
+    const respuesta = axios.post("/agregarfavorito/libfav", LibroDTO, {headers : {Authorization: `Bearer ${AccessToken}`}})
 
     return respuesta;
 }
@@ -14,7 +14,7 @@ export function AgregarLibFavorito(LibroDTO: {
 export async function recuperaFavortios(ClienteDTO: {
     auth0ID: string
 }, accessToken: string) {
-    const response = await axios.get("http://localhost:8080/agregarfavorito/recupera", 
+    const response = await axios.get("/agregarfavorito/recupera", 
         {params: ClienteDTO, headers : {Authorization: `Bearer ${accessToken}`}});
 
     return response.data;
@@ -24,7 +24,7 @@ export async function borraLibroFavorito(LibroDTO:{
     auth0ID: string
     idLibroAgregar: string
 }, AccessToken: string) {
-    const response = await axios.delete("http://localhost:8080/agregarfavorito/eliminarLibro",
+    const response = await axios.delete("/agregarfavorito/eliminarLibro",
          {params: LibroDTO, headers : {Authorization: `Bearer ${AccessToken}`}})
 
     return response.data;

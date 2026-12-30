@@ -9,12 +9,12 @@ export function guardarenBD(usuario: {
     nombreUsuario: string,      // En lugar de nombre
     rolUsuario: 'Cliente'
 }){
-    return axios.post('http://localhost:8080/api/usuario/registro', usuario);
+    return axios.post('/usuario/registro', usuario);
 }
 
 export async function recuperarUsuario(usuario: {
     idUsuario: string
 }){
-    const response = await axios.get("http://localhost:8080/api/usuario/recuperaUsuario", {params: usuario});
+    const response = await axios.get("/usuario/recuperaUsuario", {params: usuario});
     return response.data; 
 }

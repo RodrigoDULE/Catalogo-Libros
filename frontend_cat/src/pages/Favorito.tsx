@@ -3,16 +3,14 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth0 } from '@auth0/auth0-react';
 import { TarjetaLibroFavorito } from '../components/Tarjeta'
 import '../App.css'
-import { Boton1 } from '../components/Buttons'
-import { Buscador } from '../components/BarraBuscadora'
 import { useFavorito } from '../hooks/useFavorito';
 import './Favorito.css'
+import { ComponenteCompleto } from '../components/PanelIntegracionBusqueda';
 
 export function Mostrarfavorito() {
 
     //const [librosFavorito, setLibrosfavoritos] = useState<any[]>([]);
     const { isAuthenticated, user } = useAuth0();
-    const [busqueda, setBusqueda] = useState("");
     const [idBorra, setIdBorra] = useState("");
     const librosFavorito = useFavorito(user?.sub ?? "",  idBorra);
 
@@ -24,25 +22,7 @@ export function Mostrarfavorito() {
 
     return (
         <main className="pagina-favoritos">
-            <div className="cabecera-favoritos">
-                <button className="marca-favoritos" onClick={() => navigate('/')} type="button">
-                    <span>Librería &amp; Co.</span>
-                    <small>CATÁLOGO DE LIBROS</small>
-                </button>
-
-                <Buscador
-                    textBusqueda={busqueda}
-                    textoEntrada={setBusqueda}
-                    Enter={() => {
-                        navigate('/', { state: { busqueda } })
-                    }}
-                />
-
-                <Boton1
-                    nombreBoton="Buscador"
-                    onClick={() => navigate('/', { state: { busqueda } })}
-                />
-            </div>
+            <ComponenteCompleto/>
 
             <header className="encabezado-favoritos">
                 <span className="etiqueta-favoritos">TU SELECCIÓN PERSONAL</span>

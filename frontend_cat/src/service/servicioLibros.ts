@@ -8,7 +8,7 @@ export async function recuperaDisponiblesPaginacion(pagina: {
 }
 ) {
     try {
-        const lisbrosRes = axios.get("http://localhost:8080/api/controladorLibros/api/publica/todos", {params: pagina});
+        const lisbrosRes = axios.get("/libros/publica/todos", {params: pagina});
 
         return (await lisbrosRes).data;
     } catch (error) {
@@ -16,11 +16,13 @@ export async function recuperaDisponiblesPaginacion(pagina: {
     }
 }
 
-export async function recuperaporCriterio(criterio: string) {
+export async function recuperaporCriterio(criterio: string, pagina: number, noLibros: number) {
     try {
-        const respuesta = await axios.get("http://localhost:8080/api/controladorLibros/api/publica/buscar", {
+        const respuesta = await axios.get("/libros/publica/buscar", {
             params: {
                 criterio: criterio,
+                pagina: pagina, 
+                noLibros: noLibros
             }
 
         });
@@ -35,7 +37,7 @@ export async function recuperaporCriterio(criterio: string) {
 export async function DetallesLibroBack(id: string){
     try {
 
-        const detalleLibro = await axios.get("http://localhost:8080/api/controladorLibros/api/publica/seleccionado", {
+        const detalleLibro = await axios.get("/libros/publica/seleccionado", {
             params: {
                 idLibro: id
             }
@@ -52,7 +54,7 @@ export async function librosPorAutor(Autor:{
     cantidadLibros: number;
 }) {
 
-    const res = await axios.get("http://localhost:8080/api/controladorLibros/api/publica/filtroxautor", {params: Autor})
+    const res = await axios.get("/libros/publica/filtroxautor", {params: Autor})
     return res.data;
 }
 
@@ -60,7 +62,7 @@ export async function librosPorAutor(Autor:{
 //necesitamos agregarle logica de administrador
 export async function agregarLibroAdministrador(Libro: LibroDTO, accessToken: string) {
     const response = await axios.post(
-        "http://localhost:8080/api/controladorLibros/agregarLibroAdmin",
+        "/libros/agregarLibroAdmin",
         Libro,
         { headers: { Authorization: `Bearer ${accessToken}` } }
     );
@@ -69,7 +71,7 @@ export async function agregarLibroAdministrador(Libro: LibroDTO, accessToken: st
 }
 
 export async function recuperaLibrosRecomnedados(){
-    const response = await axios.get("http://localhost:8080/api/controladorLibros/api/publica/recomendado");
+    const response = await axios.get("/libros/publica/recomendado");
     
     return response.data;
 }
@@ -83,10 +85,10 @@ export const mappearLibrosDTO = {
         return mapearLibro.mappearItems(elementos.content);
     },
 
-    async recuperaLibrosCriterioDTO(criterio: string){
-        const response = await recuperaporCriterio(criterio);
+    async recuperaLibrosCriterioDTO(criterio: string, pagina: number, noLibros: number){
+        const response = await recuperaporCriterio(criterio, pagina, noLibros);
 
-        const elementos = response ?? [];
+        const elementos = response.content ?? [];
         return mapearLibro.mappearItems(elementos);
     },
 
